@@ -113,18 +113,20 @@ def pack_nudge(found):
     return ""
 
 
-def uncovered_stack(found, root, cwd):
+def uncovered_stack(found, root, cwd, session=""):
     """Detected stack technologies (catalog names only) with no installed skill and no recorded decision; ≤ 3."""
     if os.environ.get("EOS_LEARN", "").lower() == "off" or str(project_config(cwd).get("learn", "")).lower() == "off":
         return []
     try:
-        from _learn import CATALOG, covered, installed_skill_names, recorded
+        from _learn import CATALOG, covered, installed_skill_names, mark_seen, recorded
         names = {e["name"] for e in CATALOG}
         techs = [t for t in dict.fromkeys(found) if t in names]
         if not techs:
             return []
         skills, done = installed_skill_names(root), recorded(root)
-        return [t for t in techs if t not in done and not covered(t, skills)][:3]
+        out = [t for t in techs if t not in done and not covered(t, skills)][:3]
+        mark_seen(session, out)  # the prompt hook won't raise these again this session
+        return out
     except Exception:
         return []
 
@@ -157,7 +159,7 @@ def main():
     nudge = pack_nudge(found)
     if nudge:
         lines.append(nudge)
-    unlearned = uncovered_stack(found, root, data.get("cwd") or root)
+    unlearned = uncovered_stack(found, root, data.get("cwd") or root, str(data.get("session_id") or ""))
     if unlearned:
         lines.append(f"Stack technologies with no installed skill: {', '.join(unlearned)}. "
                      "Offer /eos:learn <tech> for the one this task needs.")

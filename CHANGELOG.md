@@ -2,6 +2,17 @@
 
 Update any time with `eos update` (or re-run the install command). Claude Code tells you when a new version is out.
 
+## 0.8.1 — 2026-11-29
+
+`/eos:learn` fixes from review:
+- When two technologies are flagged, the nudge now gives a `/eos:learn` command for each.
+- No nudge when your prompt is itself `/eos:learn …`.
+- The session briefing and the prompt hook share state, so a technology is raised once per session.
+- Decisions in `.claude/CLAUDE.md` count too. CLAUDE.md is read as UTF-8 whatever your locale, so a recorded decision is never missed.
+- Coverage uses the plugins Claude Code actually has installed (not stale cached versions) and finds skills nested one level deeper.
+- The nudge prints before state is saved, with a per-process temp file, so a busy disk or two sessions at once never swallow it.
+- CI now runs the hook tests on Python 3.8.
+
 ## 0.8.0 — 2026-11-29
 
 **New: `/eos:learn`, a harness that grows from your work.** Mention a technology no installed skill covers ("add a SvelteKit page with Drizzle") and a new prompt hook tells the agent to run `/eos:learn`. It searches with find-skills, vets the candidates (vendor or well-known author, installs, stars, recent pushes, no install scripts or fetch-and-execute), asks you once, and on yes runs `eos add` so every machine gets the skill. The choice is noted under `## eos learnings` in the project's CLAUDE.md, so you're never asked twice, and the agent proposes one-line lessons for the same section when it learns something non-obvious about the project.

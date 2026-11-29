@@ -235,6 +235,60 @@ def test_brief_skips_recorded_and_off():
     assert "/eos:learn" not in brief(proj, home)
 
 
+# ---------- Deferred minors from the final review ----------
+
+def test_hook_names_every_command():
+    ctx = nudge("a SvelteKit page with Drizzle", home=tmpdir())
+    assert "/eos:learn SvelteKit" in ctx and "/eos:learn Drizzle" in ctx, ctx
+
+
+def test_hook_silent_when_prompt_is_learn_command():
+    assert nudge("/eos:learn Drizzle", home=tmpdir()) == ""
+
+
+def test_hook_prints_even_if_state_cannot_be_saved():
+    home = tmpdir()
+    os.makedirs(os.path.join(home, "eos-learn-state.json.%d.tmp" % 0), exist_ok=True)
+    os.makedirs(os.path.join(home, "eos-learn-state.json"))  # a directory: loading and saving both fail
+    assert "/eos:learn Drizzle" in nudge("add a Drizzle migration", home=home)
+
+
+def test_recorded_reads_dot_claude_claude_md():
+    proj = tmpdir()
+    write(os.path.join(proj, ".claude", "CLAUDE.md"), "## eos learnings\n- Drizzle → declined (2026-11-29)\n")
+    assert recorded(proj) == {"Drizzle"}, recorded(proj)
+
+
+def test_recorded_survives_non_utf8_locale():
+    home, proj = tmpdir(), tmpdir()
+    write(os.path.join(proj, "CLAUDE.md"), "## eos learnings\n- Drizzle → declined (2026-11-29)\n")
+    env = {"LC_ALL": "C", "LANG": "C", "PYTHONUTF8": "0", "PYTHONCOERCECLOCALE": "0"}
+    assert nudge("add a Drizzle migration", cwd=proj, home=home, env=env) == ""
+
+
+def test_plugin_skills_come_from_installed_plugins_only():
+    home = tmpdir()
+    live = os.path.join(home, "plugins", "cache", "mk", "orm", "2.0.0")
+    os.makedirs(os.path.join(live, "skills", "databases", "drizzle-kit"))  # nested one level deeper
+    write(os.path.join(live, "skills", "databases", "drizzle-kit", "SKILL.md"), "---\nname: drizzle-kit\n---\n")
+    os.makedirs(os.path.join(home, "plugins", "cache", "mk", "old", "0.1.0", "skills", "svelte-old"))  # stale
+    write(os.path.join(home, "plugins", "installed_plugins.json"),
+          json.dumps({"version": 2, "plugins": {"orm@mk": [{"scope": "user", "installPath": live}]}}))
+    os.environ["CLAUDE_CONFIG_DIR"] = home
+    names = installed_skill_names(None)
+    assert covered("Drizzle", names) and not covered("Svelte", names), names
+
+
+def test_brief_and_hook_share_session_state():
+    proj, home = tmpdir(), tmpdir()
+    write(os.path.join(proj, "package.json"), json.dumps({"dependencies": {"drizzle-orm": "1"}}))
+    e = {**os.environ, "CLAUDE_CONFIG_DIR": home, "CLAUDE_PROJECT_DIR": proj, "EOS_UPDATE_CHECK": "off"}
+    r = subprocess.run([sys.executable, BRIEF], input=json.dumps({"cwd": proj, "session_id": "same"}),
+                       capture_output=True, text=True, env=e, timeout=10)
+    assert "/eos:learn" in r.stdout, r.stdout
+    assert nudge("add a Drizzle migration", session="same", cwd=proj, home=home) == ""
+
+
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
 
 if __name__ == "__main__":
