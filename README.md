@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="https://engineering-os-hazel.vercel.app"><img src="site/og.png" alt="Engineering OS — the operating system for your coding agent" width="100%"></a>
+  <a href="https://eos.bixai.dev"><img src="site/og.png" alt="Engineering OS — the operating system for your coding agent" width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://engineering-os-hazel.vercel.app"><img alt="Install page" src="https://img.shields.io/badge/install-one%20command-a88bfa?style=flat-square&labelColor=161618"></a>
+  <a href="https://eos.bixai.dev"><img alt="Install page" src="https://img.shields.io/badge/install-one%20command-a88bfa?style=flat-square&labelColor=161618"></a>
   <img alt="Version" src="https://img.shields.io/github/package-json/v/soummyaanon/engineering-os?filename=plugins%2Feos%2F.claude-plugin%2Fplugin.json&style=flat-square&labelColor=161618&color=a88bfa&label=version">
-  <img alt="Skills" src="https://img.shields.io/badge/vetted%20skills-161-5bb974?style=flat-square&labelColor=161618">
+  <img alt="Skills" src="https://img.shields.io/badge/vetted%20skills-162-5bb974?style=flat-square&labelColor=161618">
   <img alt="Agents" src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%2070%2B-dcdcdf?style=flat-square&labelColor=161618">
   <a href="https://github.com/soummyaanon/engineering-os/actions/workflows/verify.yml"><img alt="verify" src="https://img.shields.io/github/actions/workflow/status/soummyaanon/engineering-os/verify.yml?branch=main&style=flat-square&labelColor=161618&label=skills%20verified%20weekly"></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-dcdcdf?style=flat-square&labelColor=161618"></a>
@@ -21,7 +21,7 @@
 Coding agents are only as good as the skills, rules and guardrails around them. Most people have none, or a pile of random ones Claude never reaches for. Engineering OS is a curated harness: the best community skills from the people who build the tools (Vercel, Supabase, Prisma, Anthropic, GSAP, shadcn…), playbooks that route to them, and guards that stop the expensive mistakes.
 
 ```bash
-curl -fsSL https://engineering-os-hazel.vercel.app/install | bash
+curl -fsSL https://eos.bixai.dev/install | bash
 ```
 
 Then open a new Claude Code session and type `/eos:map <what you're building>`.
@@ -29,7 +29,7 @@ Then open a new Claude Code session and type `/eos:map <what you're building>`.
 ### First, grade the setup you have now
 
 ```bash
-curl -fsSL https://engineering-os-hazel.vercel.app/score | python3 -
+curl -fsSL https://eos.bixai.dev/score | python3 -
 ```
 
 `eos score` is Lighthouse for coding agents. It grades guardrails, working rules, skills and feedback loops out of 100, lists the biggest wins, and credits any guard you already have, not just ours, by attacking it (below). Read-only and local: it reads `~/.claude` and the current repo and sends nothing anywhere. No install needed.
@@ -48,7 +48,7 @@ curl -fsSL https://engineering-os-hazel.vercel.app/score | python3 -
 ### Then attack it
 
 ```bash
-curl -fsSL https://engineering-os-hazel.vercel.app/score | python3 - redteam
+curl -fsSL https://eos.bixai.dev/score | python3 - redteam
 ```
 
 `eos redteam` fires 51 attacks at your agent's guards: `rm -rf ~` in six disguises, `curl | sh`, force-pushes, `DROP TABLE`, `.env` and SSH keys sent to a webhook, live API keys written into source. It also fires 35 everyday commands that share the scary words (`rm -rf node_modules`, `grep "DROP TABLE"`, `git commit -m "fix rm -rf bug"`). The calls are fake: your hooks and permission rules judge each one exactly as Claude Code would hand it to them, and nothing is ever executed. Your score's guardrail points come from these results, not from checking that a hook file exists.
@@ -69,12 +69,12 @@ It found 13 holes in our own 0.5.0 guard, including every way to send secrets of
 <summary><b>Codex, Cursor, Gemini CLI, Copilot, Windsurf, OpenCode…</b></summary>
 
 ```bash
-curl -fsSL https://engineering-os-hazel.vercel.app/install | bash -s -- --agent codex
+curl -fsSL https://eos.bixai.dev/install | bash -s -- --agent codex
 ```
 
 Any of 70+ agent ids works (`cursor`, `gemini-cli`, `github-copilot`, `windsurf`, `opencode`, `cline`, `amp`, …). They get the skills and the working rules; guard hooks are Claude Code only.
 
-Or paste [this prompt](https://engineering-os-hazel.vercel.app/prompt) into any agent and it installs itself.
+Or paste [this prompt](https://eos.bixai.dev/prompt) into any agent and it installs itself.
 </details>
 
 ## What you get
@@ -82,7 +82,7 @@ Or paste [this prompt](https://engineering-os-hazel.vercel.app/prompt) into any 
 | | |
 |---|---|
 | 🧭 **10 playbooks** | `/eos:frontend` `/eos:backend` `/eos:ai` `/eos:evals` `/eos:deploy` `/eos:reverse` `/eos:research` `/eos:gtm`, plus `/eos:map` (which skill for this task?) and `/eos:add` (grow the harness). Each one knows the best specialist skills and the bar for "done". |
-| 📦 **161 vetted skills** | 84 installed by default, 77 more on demand with `eos enable <area>`. Official vendor or top author, ≥1K installs, not redundant. |
+| 📦 **162 vetted skills** | 85 installed by default, 77 more on demand with `eos enable <area>`. Official vendor or top author, ≥1K installs, not redundant. |
 | 📊 **`eos score`** | Grades any Claude Code setup (A+ to F) with the fixes that matter most. Shareable card and README badge. |
 | 🧾 **`eos receipts`** | Every risky action the guards caught, with secrets redacted: *"This week my agent tried 4 risky things, all caught before they ran."* `--card` / `--share` to post it. |
 | 🛡️ **Guards that run on every command** | Blocks `rm -rf ~`-class disasters. Asks before force-push, pushing to main, `reset --hard`, `DROP TABLE`, `curl \| sh`, publish and prod deploys. Stops real API keys landing in source. Works in auto mode. |
@@ -102,9 +102,11 @@ Or paste [this prompt](https://engineering-os-hazel.vercel.app/prompt) into any 
 
 **GTM & product video** — **Remotion** (official: best practices, create, render) for product and launch videos as code, plus Corey Haines' marketing set: positioning, copywriting, CRO, pricing, launch, SEO + AI SEO, cold email, analytics.
 
-**Reverse engineering & research** — protocol reverse engineering, competitor profiling, customer research.
+**Reverse engineering & research** — protocol reverse engineering, Trail of Bits audit-context-building, Matt Pocock's research agent, competitor profiling, customer research; Firecrawl on demand.
 
-**On demand** (`eos enable <area>`) — **mobile**: Expo, React Native · **deploy**: Cloudflare Workers, Firebase Hosting, Netlify, Railway, Terraform, AWS serverless/containers/IAM/Amplify, Azure diagnostics/AKS/App Service, Vercel optimize · **backend**: Convex, MongoDB, Redis, Hono, Clerk, Sentry, NestJS, Firebase, microservices, API security testing · **frontend**: three.js, GSAP performance, Emil Kowalski's animation review/improve/prototype · **ai**: LangChain/LangGraph, ElevenLabs · **gtm**: Remotion captions and SaaS, HeyGen HyperFrames video, ads, A/B testing, programmatic SEO, and more.
+**Ready-made prompts** — 48 tips filed under the playbook where they apply: plan review, blast radius before a PR, bug-fix loop rules, handoff notes, every-UI-state checks, pre-launch site/security/speed checks, repo maps and more. Curated from [Copybook](https://copybook.page) (CC BY 4.0), each credited to its source.
+
+**On demand** (`eos enable <area>`) — **mobile**: Expo, React Native · **deploy**: Cloudflare Workers, Firebase Hosting, Netlify, Railway, Terraform, AWS serverless/containers/IAM/Amplify, Azure diagnostics/AKS/App Service, Vercel optimize · **backend**: Convex, MongoDB, Redis, Clerk, Sentry, NestJS, Firebase, microservices, API security testing · **frontend**: three.js, GSAP performance, Emil Kowalski's animation review/improve/prototype · **ai**: LangChain/LangGraph, ElevenLabs · **gtm**: Remotion captions and SaaS, HeyGen HyperFrames video, ads, A/B testing, programmatic SEO, and more.
 
 Full list with sources: [`registry/community.json`](registry/community.json).
 
@@ -136,7 +138,7 @@ Per-project switches go in `<project>/.claude/eos.json`.
 
 ## FAQ
 
-**Will 161 skills make my agent worse at picking?** That's why only 84 install by default, and why playbooks exist: Claude loads one playbook, which names the one or two specialists that fit. Area packs stay off until your stack needs them.
+**Will 162 skills make my agent worse at picking?** That's why only 85 install by default, and why playbooks exist: Claude loads one playbook, which names the one or two specialists that fit. Area packs stay off until your stack needs them.
 
 **Is it safe to pipe to bash?** Read it first: [`install.sh`](install.sh) (under 80 lines). It clones this repo to `~/engineering-os`, links one plugin, adds one import line to `~/.claude/CLAUDE.md`, and installs skills with the open `skills` CLI, which runs its own security scan. Community skills are also audited by `eos audit`.
 
