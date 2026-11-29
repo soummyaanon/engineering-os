@@ -72,6 +72,84 @@ def test_recorded_without_claude_md():
     assert recorded("/definitely/not/here") == set()
 
 
+# ---------- Task 2: UserPromptSubmit hook ----------
+
+import json  # noqa: E402
+import subprocess  # noqa: E402
+import time  # noqa: E402
+
+NUDGE = os.path.join(HOOKS, "learn_nudge.py")
+
+
+def nudge(prompt, session="s1", cwd=None, home=None, env=None):
+    """Run the hook like Claude Code does; return its additionalContext ('' when silent)."""
+    e = {**os.environ, "CLAUDE_CONFIG_DIR": home or os.environ["CLAUDE_CONFIG_DIR"], **(env or {})}
+    e.pop("CLAUDE_PROJECT_DIR", None)
+    data = json.dumps({"session_id": session, "prompt": prompt, "cwd": cwd or tmpdir(),
+                       "hook_event_name": "UserPromptSubmit"})
+    r = subprocess.run([sys.executable, NUDGE], input=data, capture_output=True, text=True, env=e, timeout=10)
+    assert r.returncode == 0, r.stderr
+    assert r.stderr == "", r.stderr
+    if not r.stdout.strip():
+        return ""
+    out = json.loads(r.stdout)
+    assert out["hookSpecificOutput"]["hookEventName"] == "UserPromptSubmit"
+    return out["hookSpecificOutput"]["additionalContext"]
+
+
+def test_hook_nudges_once_per_session():
+    home, proj = tmpdir(), tmpdir()
+    first = nudge("build the dashboard in SvelteKit", cwd=proj, home=home)
+    assert "/eos:learn SvelteKit" in first, first
+    assert nudge("build the dashboard in SvelteKit", cwd=proj, home=home) == ""
+    assert "/eos:learn SvelteKit" in nudge("SvelteKit again", session="s2", cwd=proj, home=home)
+
+
+def test_hook_respects_recorded_decisions():
+    home, proj = tmpdir(), tmpdir()
+    write(os.path.join(proj, "CLAUDE.md"), "## eos learnings\n- SvelteKit → declined (2026-11-29)\n")
+    assert nudge("build the dashboard in SvelteKit", cwd=proj, home=home) == ""
+
+
+def test_hook_off_switches():
+    home, proj = tmpdir(), tmpdir()
+    assert nudge("use SvelteKit", cwd=proj, home=home, env={"EOS_LEARN": "off"}) == ""
+    write(os.path.join(proj, ".claude", "eos.json"), json.dumps({"learn": "off"}))
+    assert nudge("use SvelteKit", cwd=proj, home=home) == ""
+
+
+def test_hook_names_at_most_two():
+    home = tmpdir()
+    ctx = nudge("SvelteKit with Drizzle on Fly.io", home=home)
+    assert "SvelteKit and Drizzle" in ctx and "Fly.io" not in ctx, ctx
+
+
+def test_hook_silent_when_covered():
+    home = tmpdir()
+    os.makedirs(os.path.join(home, "skills", "drizzle-orm-patterns"))
+    assert nudge("add a Drizzle migration", home=home) == ""
+
+
+def test_hook_survives_corrupt_state():
+    home = tmpdir()
+    write(os.path.join(home, "eos-learn-state.json"), "{not json")
+    assert "/eos:learn Drizzle" in nudge("add a Drizzle migration", home=home)
+    with open(os.path.join(home, "eos-learn-state.json")) as f:
+        assert json.load(f)["s1"] == ["Drizzle"]
+
+
+def test_hook_survives_missing_cwd():
+    assert "/eos:learn Drizzle" in nudge("Drizzle please", cwd="/definitely/not/here", home=tmpdir())
+
+
+def test_hook_is_fast():
+    home = tmpdir()
+    t0 = time.time()
+    for i in range(20):
+        nudge("add a Drizzle migration and a React page", session=f"p{i}", home=home)
+    assert (time.time() - t0) / 20 < 0.2, (time.time() - t0) / 20
+
+
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
 
 if __name__ == "__main__":

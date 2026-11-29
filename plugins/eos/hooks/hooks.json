@@ -1,5 +1,5 @@
 {
-  "description": "Engineering OS core hooks: session briefing, destructive-command guard, secret guard, opt-in autoformat, desktop notifications.",
+  "description": "Engineering OS core hooks: session briefing, eos learn nudges, destructive-command guard, secret guard, opt-in autoformat, desktop notifications.",
   "hooks": {
     "SessionStart": [
       {
@@ -9,6 +9,18 @@
             "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/session_brief.py\"",
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/learn_nudge.py\"",
+            "timeout": 5
           }
         ]
       }
