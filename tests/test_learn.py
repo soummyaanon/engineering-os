@@ -72,6 +72,56 @@ def test_recorded_without_claude_md():
     assert recorded("/definitely/not/here") == set()
 
 
+# ---------- Final review fixes: false positives, recorded() and covered() ----------
+
+ORDINARY = [
+    "React to this comment please", "Express your concern in the PR", "Swift reply needed.", "Resend the email",
+    "Sanity check this function", "Remix this paragraph", "Convex hull of the points", "Angular momentum is conserved",
+    "Railway station is closed", "Flask of water", "Clerk at the store", "Azure sky in the hero image",
+    "stripe the table rows", "we're off the rails here", "celery sticks", "sentry duty tonight",
+    "an electron microscope image", "drizzle outside, ship later", "a better auth flow is needed",
+    "make a browser extension icon", "cypress tree illustration", "the flutter of wings",
+    "an elixir of life", "Prometheus stole fire", "the wrangler hat", "Fine. Java is installed? no idea",
+    "Rust never sleeps. ok", "Go ahead and refactor", "Next, rename the file",
+]
+
+
+def test_ordinary_sentences_do_not_nudge():
+    bad = {s: mentioned(s) for s in ORDINARY if mentioned(s)}
+    assert not bad, bad
+
+
+def test_paths_identifiers_and_inline_code_do_not_nudge():
+    for s in ["see src/stripe/webhook.ts", "from node_modules/redux/index.js", "redis.exceptions.ConnectionError",
+              "the `stripe` var is undefined", "~~~\nimport stripe\n~~~", "Traceback:\n    File app.py, in sentry_sdk\n"]:
+        assert mentioned(s) == [], (s, mentioned(s))
+
+
+def test_real_mentions_still_match():
+    assert mentioned("add Stripe checkout to the Rails app") == ["Stripe", "Ruby on Rails"], mentioned("add Stripe checkout to the Rails app")
+    assert mentioned("We use Express. Add an endpoint") == ["Express"]
+    assert mentioned("set up drizzle-orm with Postgres") == ["Drizzle", "Postgres"]
+    assert mentioned("Swift: why does this SwiftUI view leak?") == ["SwiftUI"]
+    assert mentioned("move the site to Next.js.") == ["Next.js"]
+
+
+def test_recorded_ignores_lessons_and_partial_names():
+    proj = tmpdir()
+    write(os.path.join(proj, "CLAUDE.md"), "## eos learnings\n"
+          "- lesson: Stripe webhooks need the raw body -> use express.raw\n"
+          "- React Native → declined (2026-11-29)\n- Rails → declined (2026-11-29)\n"
+          "- Vercel AI SDK -> vercel/ai@ai-sdk (added 2026-11-29)\n")
+    assert recorded(proj) == {"React Native", "Ruby on Rails", "Vercel AI SDK"}, recorded(proj)
+
+
+def test_covered_ignores_migration_skills_and_short_names():
+    names = {"migrating-langchain-to-pydantic-ai", "remotion-render", "go-to-market", "c-review"}
+    for tech in ["LangChain", "Render", "Go", ".NET"]:
+        assert covered(tech, names) is False, tech
+    assert covered("React", {"vercel-react-best-practices"}) is True
+    assert covered("Postgres", {"supabase-postgres-best-practices"}) is True
+
+
 # ---------- Task 2: UserPromptSubmit hook ----------
 
 import json  # noqa: E402
@@ -130,6 +180,13 @@ def test_hook_silent_when_covered():
     assert nudge("add a Drizzle migration", home=home) == ""
 
 
+def test_hook_goes_quiet_once_skill_is_added():
+    home = tmpdir()
+    assert "/eos:learn Drizzle" in nudge("add a Drizzle migration", session="a", home=home)
+    os.makedirs(os.path.join(home, "skills", "drizzle-orm-patterns"))
+    assert nudge("add a Drizzle migration", session="b", home=home) == ""
+
+
 def test_hook_survives_corrupt_state():
     home = tmpdir()
     write(os.path.join(home, "eos-learn-state.json"), "{not json")
@@ -139,7 +196,7 @@ def test_hook_survives_corrupt_state():
 
 
 def test_hook_survives_missing_cwd():
-    assert "/eos:learn Drizzle" in nudge("Drizzle please", cwd="/definitely/not/here", home=tmpdir())
+    assert "/eos:learn Drizzle" in nudge("use Drizzle please", cwd="/definitely/not/here", home=tmpdir())
 
 
 def test_hook_is_fast():

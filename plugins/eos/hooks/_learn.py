@@ -27,7 +27,7 @@ _RAW = [
     ("Tailwind", "frontend", ["tailwind", "tailwindcss"], False, []),
     ("shadcn/ui", "frontend", ["shadcn"], False, []),
     ("Radix", "frontend", ["radix ui", "radix-ui"], False, []),
-    ("Material UI", "frontend", ["material ui", "material-ui", "mui"], False, []),
+    ("Material UI", "frontend", ["material ui", "material-ui", ("MUI", True)], False, []),
     ("Chakra UI", "frontend", ["chakra ui", "chakra-ui"], False, []),
     ("Framer Motion", "frontend", ["framer motion", "framer-motion"], False, ["animation-vocabulary"]),
     ("GSAP", "frontend", ["gsap"], False, []),
@@ -37,17 +37,17 @@ _RAW = [
     ("TanStack Query", "frontend", ["tanstack query", "react query", "react-query"], False, []),
     ("TanStack Router", "frontend", ["tanstack router", "tanstack start"], False, []),
     ("Zustand", "frontend", ["zustand"], False, []),
-    ("Redux", "frontend", ["redux"], False, []),
+    ("Redux", "frontend", [("Redux", True), "redux toolkit"], False, []),
     ("Pinia", "frontend", ["pinia"], False, []),
     ("Vite", "frontend", ["Vite", "vitejs"], True, []),
     ("Webpack", "frontend", ["webpack"], False, []),
     ("Vitest", "frontend", ["vitest"], False, []),
     ("Jest", "frontend", ["Jest"], True, []),
     ("Playwright", "frontend", ["playwright"], False, []),
-    ("Cypress", "frontend", ["cypress"], False, []),
-    ("Electron", "frontend", ["electron"], False, []),
+    ("Cypress", "frontend", [("Cypress", True)], False, []),
+    ("Electron", "frontend", [("Electron", True), "electron.js", "electronjs"], False, []),
     ("Tauri", "frontend", ["tauri"], False, []),
-    ("Chrome extension", "frontend", ["chrome extension", "browser extension"], False, []),
+    ("Chrome extension", "frontend", ["chrome extension", "chrome extensions"], False, []),
     ("Shopify", "frontend", ["shopify", "liquid theme"], False, ["shopify-liquid-themes"]),
     ("WordPress", "frontend", ["wordpress"], False, []),
     # mobile
@@ -57,7 +57,7 @@ _RAW = [
     ("Swift", "mobile", ["Swift"], True, []),
     ("Kotlin", "mobile", ["kotlin"], False, []),
     ("Jetpack Compose", "mobile", ["jetpack compose"], False, []),
-    ("Flutter", "mobile", ["flutter"], False, []),
+    ("Flutter", "mobile", [("Flutter", True)], False, []),
     ("Ionic", "mobile", ["Ionic", "capacitorjs"], True, []),
     # backend: languages and frameworks
     ("Node.js", "backend", ["node.js", "nodejs"], False, []),
@@ -74,20 +74,20 @@ _RAW = [
     ("Django", "backend", ["django"], False, []),
     ("Flask", "backend", ["Flask"], True, []),
     ("Pydantic", "backend", ["pydantic"], False, []),
-    ("Celery", "backend", ["celery"], False, []),
+    ("Celery", "backend", [("Celery", True)], False, []),
     ("Go", "backend", ["golang", "go modules", "go module"], False, []),
     ("Gin", "backend", ["gin-gonic", "gin framework"], False, []),
     ("Rust", "backend", ["Rust"], True, []),
     ("Axum", "backend", ["axum"], False, []),
     ("Actix", "backend", ["actix"], False, []),
     ("Tokio", "backend", ["tokio"], False, []),
-    ("Ruby on Rails", "backend", ["rails", "ruby on rails"], False, []),
+    ("Ruby on Rails", "backend", [("Rails", True), "ruby on rails"], False, []),
     ("Laravel", "backend", ["laravel"], False, []),
     ("PHP", "backend", ["PHP"], True, []),
     ("Spring Boot", "backend", ["spring boot", "springboot"], False, []),
     ("Java", "backend", ["Java"], True, []),
     (".NET", "backend", [".NET", "ASP.NET", "C#"], True, []),
-    ("Elixir", "backend", ["elixir", "phoenix framework"], False, []),
+    ("Elixir", "backend", [("Elixir", True), "phoenix framework"], False, []),
     # backend: data
     ("Postgres", "backend", ["postgres", "postgresql"], False, []),
     ("MySQL", "backend", ["mysql"], False, []),
@@ -95,7 +95,7 @@ _RAW = [
     ("MongoDB", "backend", ["mongodb", "mongoose"], False, []),
     ("Redis", "backend", ["redis"], False, []),
     ("Prisma", "backend", ["prisma"], False, []),
-    ("Drizzle", "backend", ["drizzle", "drizzle-orm"], False, []),
+    ("Drizzle", "backend", [("Drizzle", True), "drizzle-orm", "drizzle orm"], False, []),
     ("SQLAlchemy", "backend", ["sqlalchemy"], False, []),
     ("TypeORM", "backend", ["typeorm"], False, []),
     ("Supabase", "backend", ["supabase"], False, []),
@@ -112,18 +112,18 @@ _RAW = [
     ("BullMQ", "backend", ["bullmq"], False, []),
     ("Upstash", "backend", ["upstash"], False, []),
     # backend: services
-    ("Stripe", "backend", ["stripe"], False, []),
+    ("Stripe", "backend", [("Stripe", True), "stripe api", "stripe checkout", "stripe webhook", "stripe webhooks"], False, []),
     ("Clerk", "backend", ["Clerk"], True, []),
     ("Auth0", "backend", ["auth0"], False, []),
-    ("Better Auth", "backend", ["better auth", "better-auth"], False, []),
+    ("Better Auth", "backend", [("Better Auth", True), "better-auth"], False, []),
     ("NextAuth", "backend", ["nextauth", "auth.js"], False, []),
     ("Resend", "backend", ["Resend"], True, []),
     ("Twilio", "backend", ["twilio"], False, []),
-    ("Sentry", "backend", ["sentry"], False, []),
+    ("Sentry", "backend", [("Sentry", True), "sentry sdk"], False, []),
     ("PostHog", "backend", ["posthog"], False, []),
-    ("OpenTelemetry", "backend", ["opentelemetry", "otel"], False, []),
+    ("OpenTelemetry", "backend", ["opentelemetry", ("OTel", True)], False, []),
     ("Datadog", "backend", ["datadog"], False, []),
-    ("Grafana", "backend", ["grafana", "prometheus"], False, []),
+    ("Grafana", "backend", ["grafana", ("Prometheus", True)], False, []),
     ("Sanity", "backend", ["Sanity", "sanity.io"], True, []),
     ("Contentful", "backend", ["contentful"], False, []),
     ("Strapi", "backend", ["strapi"], False, []),
@@ -137,7 +137,7 @@ _RAW = [
     ("AWS", "deploy", ["AWS", "aws lambda", "amazon web services"], True, []),
     ("Azure", "deploy", ["Azure"], True, []),
     ("Google Cloud", "deploy", ["google cloud", "gcp", "cloud run"], False, []),
-    ("Cloudflare", "deploy", ["cloudflare", "wrangler"], False, []),
+    ("Cloudflare", "deploy", ["cloudflare", "wrangler.toml", "wrangler cli"], False, []),
     ("Vercel", "deploy", ["vercel"], False, []),
     ("Netlify", "deploy", ["netlify"], False, []),
     ("Fly.io", "deploy", ["fly.io", "flyctl"], False, []),
@@ -164,36 +164,62 @@ _RAW = [
     ("ElevenLabs", "ai", ["elevenlabs"], False, []),
     ("Langfuse", "ai", ["langfuse"], False, []),
     # data / docs
-    ("Pandas", "data", ["pandas"], False, []),
+    ("Pandas", "data", [("Pandas", True), "pandas dataframe"], False, []),
     ("Jupyter", "data", ["jupyter"], False, []),
     ("dbt", "data", ["dbt"], False, []),
-    ("Airflow", "data", ["airflow"], False, []),
+    ("Airflow", "data", [("Airflow", True)], False, []),
     ("Remotion", "gtm", ["remotion"], False, []),
 ]
 
-CATALOG = [{"name": n, "domain": d, "aliases": a, "cs": cs, "covered_by": cb} for n, d, a, cs, cb in _RAW]
+def _alias(a, cs):
+    return a if isinstance(a, tuple) else (a, cs)
+
+
+CATALOG = [{"name": n, "domain": d, "aliases": [_alias(a, cs)[0] for a in al], "cs": cs, "covered_by": cb,
+            "_aliases": [_alias(a, cs) for a in al]} for n, d, al, cs, cb in _RAW]
 _BY_NAME = {e["name"]: e for e in CATALOG}
-_FENCE = re.compile(r"```.*?(```|\Z)", re.S)
+
+# Pasted code is not a mention: fenced blocks (``` or ~~~), inline code spans, indented lines (stack traces).
+_CODE = [re.compile(r"```.*?(```|\Z)", re.S), re.compile(r"~~~.*?(~~~|\Z)", re.S),
+         re.compile(r"`[^`\n]*`"), re.compile(r"^(?: {4,}|\t).*$", re.M)]
+# A mention is a word on its own: not part of a path, module, identifier or package name.
+_BEFORE, _AFTER = r"(?<![\w./\\@-])", r"(?![\w/\\@-]|\.[\w/])"
+_SENTENCE_START = re.compile(r"(^|[.!?:;\n]|^\s*[-*>#]+)\s*[\"'(\[]*$")
 
 
 def _pattern(alias, cs):
-    return re.compile(r"(?<![\w])" + re.escape(alias) + r"(?![\w])", 0 if cs else re.I)
+    return re.compile(_BEFORE + re.escape(alias) + _AFTER, 0 if cs else re.I)
 
 
 for _e in CATALOG:
-    _e["_re"] = [_pattern(a, _e["cs"]) for a in _e["aliases"]]
+    # Case-sensitive bare words ("React", "Swift", "Express") are ordinary English at the start of a sentence;
+    # only count them there when the alias itself carries a signal (React.js, .NET, Vue 3).
+    _e["_re"] = [(_pattern(a, cs), cs and a.isalpha()) for a, cs in _e["_aliases"]]
 
 
 def by_name(name):
     return _BY_NAME[name]
 
 
+def _strip_code(prompt):
+    text = (prompt or "")[:8000]
+    for r in _CODE:
+        text = r.sub(" ", text)
+    return text
+
+
 def mentioned(prompt):
-    """Catalog names the prompt mentions, in order of first appearance. Fenced code (pasted logs) is ignored."""
-    text = _FENCE.sub(" ", (prompt or "")[:8000])
+    """Catalog names the prompt mentions, in order of first appearance. Pasted code is ignored."""
+    text = _strip_code(prompt)
     hits = []
     for e in CATALOG:
-        pos = [m.start() for r in e["_re"] for m in [r.search(text)] if m]
+        pos = []
+        for r, weak_at_start in e["_re"]:
+            for m in r.finditer(text):
+                if weak_at_start and _SENTENCE_START.search(text[:m.start()]):
+                    continue
+                pos.append(m.start())
+                break
         if pos:
             hits.append((min(pos), e["name"]))
     return [n for _, n in sorted(hits)]
@@ -204,9 +230,10 @@ def _norm(s):
 
 
 def _windows(skill):
-    """Every run of 1-3 consecutive name segments, normalised: 'vercel-react-native-skills' -> 'reactnative', …"""
+    """Runs of 1-3 name segments starting at the first or second segment (after a vendor prefix), normalised:
+    'vercel-react-native-skills' -> {'vercel', 'vercelreact', …, 'react', 'reactnative', …}."""
     parts = [_norm(p) for p in re.split(r"[-_.]", skill) if p]
-    return {"".join(parts[i:j]) for i in range(len(parts)) for j in range(i + 1, min(i + 3, len(parts)) + 1)}
+    return {"".join(parts[i:j]) for i in range(min(2, len(parts))) for j in range(i + 1, min(i + 3, len(parts)) + 1)}
 
 
 def _claude_home():
@@ -230,8 +257,9 @@ def covered(name, skills):
     e = _BY_NAME[name]
     if any(s in skills for s in e["covered_by"]):
         return True
-    wanted = {_norm(a) for a in e["aliases"] + [name]} - {""}
-    return any(wanted & _windows(s) for s in skills)
+    wanted = {w for w in (_norm(a) for a in e["aliases"]) if len(w) >= 3}
+    # migrating-<x>-to-<y> skills are about leaving x, not using it
+    return any(wanted & _windows(s) for s in skills if not s.startswith("migrating-"))
 
 
 def _learnings_section(project_root):
@@ -246,9 +274,21 @@ def _learnings_section(project_root):
     return m.group(1) if m else ""
 
 
+_HEADS = {}
+for _e in CATALOG:
+    for _k in [_e["name"]] + _e["aliases"]:
+        _HEADS.setdefault(" ".join(_k.lower().split()), _e["name"])
+
+
 def recorded(project_root):
-    """Technologies with a decision line (`- <Tech> → …`) in the project's `## eos learnings` section."""
-    lines = [ln for ln in _learnings_section(project_root).splitlines() if "→" in ln or "->" in ln]
-    head = " ".join(re.split(r"→|->", ln, 1)[0] for ln in lines)
-    return {e["name"] for e in CATALOG
-            if re.search(r"(?<![\w])" + re.escape(e["name"]) + r"(?![\w])", head, re.I)}
+    """Technologies with a decision line (`- <Tech> → …`) in the project's `## eos learnings` section.
+    The whole text before the arrow must be the technology's name or an alias; `lesson:` lines never count."""
+    done = set()
+    for ln in _learnings_section(project_root).splitlines():
+        parts = re.split(r"→|->", ln, 1)
+        if len(parts) < 2 or "lesson:" in ln.lower():
+            continue
+        head = " ".join(parts[0].strip().lstrip("-*").strip().strip("`*").lower().split())
+        if head in _HEADS:
+            done.add(_HEADS[head])
+    return done
