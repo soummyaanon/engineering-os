@@ -9,6 +9,22 @@ on:
   workflow_dispatch:
 
 jobs:
+  python38:
+    # Hooks run on whatever python3 the user has; keep them working on the oldest version we claim.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.8"
+      - name: Hooks and CLI compile on 3.8
+        run: python -m py_compile plugins/eos/hooks/*.py bin/eos bin/eos_score.py
+      - name: Hook tests on 3.8
+        run: |
+          python tests/test_bash_guard.py
+          python tests/test_learn.py
+
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20

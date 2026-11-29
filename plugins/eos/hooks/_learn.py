@@ -2,6 +2,7 @@
 already decided. Stdlib only, Python 3.8+. Used by learn_nudge.py (UserPromptSubmit) and session_brief.py.
 """
 import glob
+import json
 import os
 import re
 
@@ -244,10 +245,30 @@ def _dirs(pattern):
     return {os.path.basename(p) for p in glob.glob(pattern) if os.path.isdir(p)}
 
 
+def _plugin_roots(home):
+    """Install paths of the plugins Claude Code actually has installed (not stale cached versions)."""
+    try:
+        with open(os.path.join(home, "plugins", "installed_plugins.json"), encoding="utf-8") as f:
+            data = json.load(f)
+        entries = data.get("plugins", data) if isinstance(data, dict) else {}
+        return [i["installPath"] for v in entries.values() for i in (v if isinstance(v, list) else [v])
+                if isinstance(i, dict) and i.get("installPath")]
+    except Exception:
+        return glob.glob(os.path.join(home, "plugins", "cache", "*", "*", "*"))
+
+
+def _plugin_skills(root):
+    """Skill names under <plugin>/skills, one or two levels deep (skills/<name>/ or skills/<group>/<name>/)."""
+    found = {os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(root, "skills", "*", "SKILL.md"))}
+    found |= {os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(root, "skills", "*", "*", "SKILL.md"))}
+    return found or _dirs(os.path.join(root, "skills", "*"))
+
+
 def installed_skill_names(project_root):
     home = _claude_home()
     names = _dirs(os.path.join(home, "skills", "*"))
-    names |= _dirs(os.path.join(home, "plugins", "cache", "*", "*", "*", "skills", "*"))
+    for root in _plugin_roots(home):
+        names |= _plugin_skills(root)
     if project_root:
         names |= _dirs(os.path.join(project_root, ".claude", "skills", "*"))
     return names
@@ -263,15 +284,20 @@ def covered(name, skills):
 
 
 def _learnings_section(project_root):
+    """The `## eos learnings` section of <project>/CLAUDE.md and <project>/.claude/CLAUDE.md (UTF-8, any locale)."""
     if not project_root:
         return ""
-    try:
-        with open(os.path.join(project_root, "CLAUDE.md"), errors="ignore") as f:
-            text = f.read(200_000)
-    except Exception:
-        return ""
-    m = re.search(r"^##\s+eos learnings\s*$(.*?)(?=^##\s|\Z)", text, re.M | re.S | re.I)
-    return m.group(1) if m else ""
+    sections = []
+    for rel in ("CLAUDE.md", os.path.join(".claude", "CLAUDE.md")):
+        try:
+            with open(os.path.join(project_root, rel), encoding="utf-8", errors="ignore") as f:
+                text = f.read(200_000)
+        except Exception:
+            continue
+        m = re.search(r"^##\s+eos learnings\s*$(.*?)(?=^##\s|\Z)", text, re.M | re.S | re.I)
+        if m:
+            sections.append(m.group(1))
+    return "\n".join(sections)
 
 
 _HEADS = {}
@@ -292,3 +318,38 @@ def recorded(project_root):
         if head in _HEADS:
             done.add(_HEADS[head])
     return done
+
+
+# ---------- per-session state shared by the prompt hook and the session brief ----------
+
+MAX_SESSIONS = 50
+
+
+def state_path():
+    return os.path.join(_claude_home(), "eos-learn-state.json")
+
+
+def load_state():
+    try:
+        with open(state_path(), encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def mark_seen(session, techs):
+    """Remember techs already raised in this session. Best effort: a failed save only means one repeat nudge."""
+    if not session or not techs:
+        return
+    try:
+        state = load_state()
+        seen = set(state.pop(str(session), []))
+        state[str(session)] = sorted(seen | set(techs))
+        keep = dict(list(state.items())[-MAX_SESSIONS:])
+        tmp = "%s.%d.tmp" % (state_path(), os.getpid())
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(keep, f)
+        os.replace(tmp, state_path())
+    except Exception:
+        pass
