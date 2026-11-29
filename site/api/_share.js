@@ -2,8 +2,8 @@
 // A share link carries only numbers; nothing is stored server-side. Codes are validated strictly
 // (digits, dots, dashes, bounded, internally consistent) before anything is rendered.
 
-export const SITE = "https://engineering-os-hazel.vercel.app";
-export const SCORE_CMD = "curl -fsSL engineering-os-hazel.vercel.app/score | python3 -";
+export const SITE = "https://eos.bixai.dev";
+export const SCORE_CMD = "curl -fsSL eos.bixai.dev/score | python3 -";
 export const REDTEAM_CMD = SCORE_CMD + " redteam";
 
 const GRADES = [[95, "A+"], [90, "A"], [80, "B"], [70, "C"], [60, "D"], [0, "F"]];

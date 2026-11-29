@@ -7,7 +7,7 @@
       "core": [
         "vercel-labs/skills@find-skills",
         "anthropics/skills@skill-creator",
-        "Forward-Future/loop-library@loop-library",
+        "Forward-Future/loopy@loop-library",
         "walkinglabs/learn-harness-engineering@harness-creator",
         "addyosmani/agent-skills@security-and-hardening",
         "addyosmani/agent-skills@observability-and-instrumentation",
@@ -113,7 +113,6 @@
         "convex/agent-skills@convex",
         "mongodb/agent-skills@mongodb-query-optimizer",
         "redis/agent-skills@redis-core",
-        "honojs/skills@hono",
         "clerk/skills@clerk-setup",
         "clerk/skills@clerk-nextjs-patterns",
         "getsentry/sentry-for-ai@sentry-sdk-setup",
@@ -132,7 +131,6 @@
         "Prisma",
         "Supabase",
         "Convex",
-        "Hono",
         "NestJS",
         "Firebase"
       ]
@@ -221,7 +219,9 @@
         "coreyhaines31/marketingskills@reverse-engineer-marketing"
       ],
       "optional": [],
-      "plugins": []
+      "plugins": [
+        "audit-context-building@trailofbits"
+      ]
     },
     "gtm": {
       "description": "Positioning, pricing, copy, launch, SEO, outbound, analytics",
@@ -273,14 +273,18 @@
       "description": "Source-backed research, competitors, customers",
       "core": [
         "coreyhaines31/marketingskills@competitor-profiling",
-        "coreyhaines31/marketingskills@customer-research"
+        "coreyhaines31/marketingskills@customer-research",
+        "mattpocock/skills@research"
       ],
-      "optional": [],
+      "optional": [
+        "firecrawl/cli@firecrawl"
+      ],
       "plugins": []
     }
   },
   "marketplaces": {
     "claude-plugins-official": "anthropics/claude-plugins-official",
-    "typesafe-ai": "typesafe-ai/skills"
+    "typesafe-ai": "typesafe-ai/skills",
+    "trailofbits": "trailofbits/skills"
   }
 }

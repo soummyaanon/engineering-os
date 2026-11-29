@@ -77,3 +77,17 @@ Report what you verified and how. If you couldn't run it (no dev server, missing
 - Stale closures in effects/handlers → correct dependency arrays; prefer event handlers over effects.
 - Z-index wars → define a small z-index scale in tokens.
 - "Works on my screen" → you only checked 1440px. Check 360px.
+
+## 6. Ready-made prompts
+
+Adapted from [Copybook](https://copybook.page) (CC BY 4.0); each file in `tips/` credits its source. When a row fits, read that file and use its prompt as written. Show the user before adding any of it to their CLAUDE.md or AGENTS.md.
+
+| When | Tip |
+|---|---|
+| New feature: design loading, empty, error and success before building | [`tips/every-ui-state-with-design.md`](tips/every-ui-state-with-design.md) |
+| Before shipping a component: render it in every state | [`tips/component-stress-test.md`](tips/component-stress-test.md) |
+| Screens that only work when everything goes right | [`tips/happy-path-debt-found-and-fixed.md`](tips/happy-path-debt-found-and-fixed.md) |
+| The page looks AI-made | [`tips/unslop-prompt.md`](tips/unslop-prompt.md) |
+| Full UI/UX audit of an existing app | [`tips/ui-ux-audit-as-a-senior-designer.md`](tips/ui-ux-audit-as-a-senior-designer.md) |
+| Hierarchy or density problems; rebuild on strict tokens | [`tips/screenshot-first-ui-rebuild.md`](tips/screenshot-first-ui-rebuild.md) |
+| Turn sites the user likes into a DESIGN.md | [`tips/design-md-from-sites-you-like.md`](tips/design-md-from-sites-you-like.md) |

@@ -1,0 +1,22 @@
+# Engineering OS
+
+> A curated harness for coding agents (Claude Code, Codex, Cursor and 70+ others): 162 vetted skills, 48 ready-made prompts, playbooks that route to them, and safety guards that stop risky commands. Free, MIT licensed, installs with one command.
+
+Install (Claude Code): `curl -fsSL https://eos.bixai.dev/install | bash`
+Install (other agents): `curl -fsSL https://eos.bixai.dev/install | bash -s -- --agent <agent-id>`
+Grade an existing agent setup without installing: `curl -fsSL https://eos.bixai.dev/score | python3 -`
+
+## What it installs
+
+- Playbooks: /eos:frontend, /eos:backend, /eos:ai, /eos:evals, /eos:deploy, /eos:reverse, /eos:research, /eos:gtm, plus /eos:map (which skill fits a task) and /eos:add (find, vet and add a skill).
+- 162 vetted skills from official vendors and well-known authors (Vercel, Supabase, Prisma, Anthropic, Stripe, AWS, Azure, Trail of Bits…): 85 by default, 77 on demand with `eos enable <area>`.
+- 48 ready-made prompts filed under the playbooks (plan review, bug-fix loop rules, pre-launch checks, handoff notes…), adapted from Copybook under CC BY 4.0.
+- Guards for Claude Code: bash-guard and secret-guard, tested by `eos redteam` (51 attacks, 35 harmless look-alikes).
+
+## Links
+
+- [Source and README](https://github.com/soummyaanon/engineering-os)
+- [Installer script](https://eos.bixai.dev/install)
+- [Self-install prompt for any agent](https://eos.bixai.dev/prompt)
+- [Skill registry](https://github.com/soummyaanon/engineering-os/blob/main/registry/community.json)
+- [Changelog](https://github.com/soummyaanon/engineering-os/blob/main/CHANGELOG.md)

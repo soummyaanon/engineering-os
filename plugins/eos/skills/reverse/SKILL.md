@@ -33,6 +33,7 @@ Ask yourself what the target is and whether the user is entitled to probe it:
 3. **History**: `git log --stat --since=6.months`, `git shortlog -sn`, `git log -S '<symbol>'` for when/why something appeared; hotspots = files with most churn (`git log --format= --name-only | sort | uniq -c | sort -rn | head`).
 4. **Run it** and run the tests; a failing test suite is information.
 5. For big repos, fan out read-only exploration (Explore / `feature-dev:code-explorer` agents) per subsystem and merge the conclusions.
+   Before a security audit, threat model or risky change to code nobody understands, run Trail of Bits' `audit-context-building` plugin (`/audit-context-building:audit-context <path>`): it maps what each function assumes, guarantees and calls, and lists the assumptions nothing enforces.
 6. **Deliverable**: `ARCHITECTURE.md`-style map — components, data flow diagram (mermaid), key entrypoints with `file:line`, external dependencies, how to run/test/deploy, and a "dragons" list (surprising or fragile code). Offer to turn it into the project's CLAUDE.md.
 
 ## 3. Network & API (web apps)
@@ -64,3 +65,17 @@ Recreate *patterns and quality*, not a copy of someone else's brand: measure spa
 - Keep a running `findings.md`: **Observed** (facts with evidence) vs **Inferred** (hypotheses, confidence) vs **Unknown**. Never present an inference as an observation.
 - Prefer the cheapest experiment that could falsify the current hypothesis.
 - End with the deliverable for the track plus "open questions" — what you couldn't determine and how one would find out.
+
+## Ready-made prompts
+
+Adapted from [Copybook](https://copybook.page) (CC BY 4.0); each file in `tips/` credits its source. When a row fits, read that file and use its prompt as written. Show the user before adding any of it to their CLAUDE.md or AGENTS.md.
+
+| When | Tip |
+|---|---|
+| Non-trivial task in an unfamiliar repo: read, plan, stop for approval | [`tips/investigate-and-plan-prompt.md`](tips/investigate-and-plan-prompt.md) |
+| Messy project: explain how it connects (ASCII diagrams) before fixing | [`tips/whole-project-audit.md`](tips/whole-project-audit.md) |
+| Tangled code: wiring diagram first, then fixes one at a time | [`tips/untangle-goal.md`](tips/untangle-goal.md) |
+| The team's words for modules don't match the code's names | [`tips/repo-map-words-vs-names.md`](tips/repo-map-words-vs-names.md) |
+| A clickable module map that stays current | [`tips/clickable-repo-map.md`](tips/clickable-repo-map.md) |
+| Dead code, duplicates, unused dependencies, forgotten jobs | [`tips/vibe-coding-cleanup-prompts.md`](tips/vibe-coding-cleanup-prompts.md) |
+| Cleanup pass that prefers deleting | [`tips/delete-first-project-prompt.md`](tips/delete-first-project-prompt.md) |

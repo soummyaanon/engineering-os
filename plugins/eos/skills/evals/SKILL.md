@@ -53,3 +53,7 @@ Separate retrieval evals (did the right chunk appear in top-k? recall@k, MRR) fr
 - Judge with no rubric ("is this good?") → noise.
 - Changing cases and prompt at the same time → you can't attribute the change.
 - Treating a 2-point move on 20 cases as signal.
+
+## Ready-made prompt
+
+To check whether a skill or prompt edit actually helped (10 real tasks, yes/no questions, a blind judge), use [`tips/skill-score-by-yes-no-questions.md`](tips/skill-score-by-yes-no-questions.md). Adapted from [Copybook](https://copybook.page), CC BY 4.0. It reads past session history, so get the user's OK first.

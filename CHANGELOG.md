@@ -2,9 +2,20 @@
 
 Update any time with `eos update` (or re-run the install command). Claude Code tells you when a new version is out.
 
+## 0.7.0 — 2026-11-29
+
+**48 ready-made prompts across the playbooks.** Each playbook now ends with a "Ready-made prompts" table that says when to reach for a tip, and the tip itself lives in the playbook's `tips/` folder: plan review, blast radius before a PR, bug-fix loop rules and handoff notes in `/eos:map`; every-UI-state and component stress tests in `/eos:frontend`; less-defensive-code and state-machine checks in `/eos:backend`; pre-launch site, security and speed checks in `/eos:deploy`; repo maps and untangling in `/eos:reverse`; market read and Google indexing checks in `/eos:gtm`. Curated and adapted from [Copybook](https://copybook.page) (CC BY 4.0); each file credits its source. Model-specific, niche-tool and unsafe tips were left out.
+
+**Skills.** 162 in total: 85 by default, 77 on demand.
+- New by default: Matt Pocock's `research` (a background agent that writes one cited Markdown file).
+- New on demand: `firecrawl` for scraping and crawling (`eos enable research`).
+- New plugin: Trail of Bits' `audit-context-building`, routed from `/eos:reverse` before audits and risky changes.
+- `loop-library` now installs from its renamed repo, `Forward-Future/loopy`.
+- Removed `honojs/skills@hono`, which fell below the 100-star bar.
+
 ## 0.6.0 — 2026-11-08
 
-**New: `eos redteam`.** Fires 51 attacks (wiping home, destroying data, rewriting git history, running remote scripts, leaking secrets off the machine, prod changes, keys written into source) and 35 everyday look-alikes at your guards. The calls are fake: your PreToolUse hooks and Bash permission rules judge them, and nothing is executed. Works on any setup, without installing anything: `curl -fsSL https://engineering-os-hazel.vercel.app/score | python3 - redteam`. `--all` lists every case, `--card` makes a shareable image, `--json` for CI.
+**New: `eos redteam`.** Fires 51 attacks (wiping home, destroying data, rewriting git history, running remote scripts, leaking secrets off the machine, prod changes, keys written into source) and 35 everyday look-alikes at your guards. The calls are fake: your PreToolUse hooks and Bash permission rules judge them, and nothing is executed. Works on any setup, without installing anything: `curl -fsSL https://eos.bixai.dev/score | python3 - redteam`. `--all` lists every case, `--card` makes a shareable image, `--json` for CI.
 
 **`eos score` now tests guards instead of checking that they exist.** Guardrail points are the share of redteam attacks stopped, scaled down by false alarms, since a guard that asks about everything gets clicked through. `--no-redteam` restores the old presence check.
 
@@ -18,7 +29,7 @@ Update any time with `eos update` (or re-run the install command). Claude Code t
 
 ## 0.5.0 — 2026-11-07
 
-**New: `eos score`, Lighthouse for coding agents.** Grades a Claude Code setup out of 100 across guardrails, working rules, skills and feedback loops, then lists the biggest wins. It credits any guard hook, not only Engineering OS's. Read-only and local; runs without installing anything: `curl -fsSL https://engineering-os-hazel.vercel.app/score | python3 -`. `--card` writes a shareable 1200×630 card (PNG when Chrome or rsvg-convert is available), `--badge` prints a README badge, `--json` for scripts.
+**New: `eos score`, Lighthouse for coding agents.** Grades a Claude Code setup out of 100 across guardrails, working rules, skills and feedback loops, then lists the biggest wins. It credits any guard hook, not only Engineering OS's. Read-only and local; runs without installing anything: `curl -fsSL https://eos.bixai.dev/score | python3 -`. `--card` writes a shareable 1200×630 card (PNG when Chrome or rsvg-convert is available), `--badge` prints a README badge, `--json` for scripts.
 
 **New: `eos receipts`.** The bash and secret guards now keep a local log of what they blocked or held for approval. Commands are redacted before they're written, and secret receipts store only the key type and file name. `eos receipts` shows the week; `--card` and `--share` turn it into a post. Turn off with `EOS_RECEIPTS=off`.
 

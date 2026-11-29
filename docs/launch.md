@@ -1,6 +1,6 @@
 # Launch kit
 
-Ready-to-post copy. Attach `site/og.png` (or a 20–30s screen recording of the install page's terminal demo) to every post. Links: https://engineering-os-hazel.vercel.app · https://github.com/soummyaanon/engineering-os
+Ready-to-post copy. Attach `site/og.png` (or a 20–30s screen recording of the install page's terminal demo) to every post. Links: https://eos.bixai.dev · https://github.com/soummyaanon/engineering-os
 
 Best order: X thread → Show HN the next weekday morning (US Eastern ~8–10am) → Reddit the same day → LinkedIn → Product Hunt once you have a few stars and replies to point to. Reply to every comment in the first two hours.
 
@@ -14,7 +14,7 @@ I fired 51 attacks at my coding agent's guardrails: rm -rf ~ six ways, curl | sh
 My own guard, the one I ship, missed 13. Every secret-exfiltration attempt got through.
 
 Fixed now. Test yours. The calls are fake and nothing runs:
-`curl -fsSL engineering-os-hazel.vercel.app/score | python3 - redteam`
+`curl -fsSL eos.bixai.dev/score | python3 - redteam`
 
 **Show HN title:** Show HN: I fired 51 attacks at my coding agent's guardrails and my own guard missed 13
 
@@ -24,7 +24,7 @@ Fixed now. Test yours. The calls are fake and nothing runs:
 
 ## Lead with the score (0.5.0)
 
-The hook is no longer "161 skills". It's a grade people want to check and a receipt people want to post.
+The hook is no longer "162 skills". It's a grade people want to check and a receipt people want to post.
 
 **X post 1 (attach your `eos score --card` PNG, ideally a before/after pair):**
 I built Lighthouse for coding agents.
@@ -32,7 +32,7 @@ I built Lighthouse for coding agents.
 One command grades your Claude Code setup: guardrails, rules, skills, feedback loops. Mine was an F before I fixed it.
 
 Read-only, nothing leaves your machine:
-`curl -fsSL engineering-os-hazel.vercel.app/score | python3 -`
+`curl -fsSL eos.bixai.dev/score | python3 -`
 
 What did you get? 👇
 
@@ -57,14 +57,14 @@ I set up my coding agent the way a senior engineer would set up a new teammate: 
 Then I made it one command. Engineering OS 👇
 
 2/
-`curl -fsSL https://engineering-os-hazel.vercel.app/install | bash`
+`curl -fsSL https://eos.bixai.dev/install | bash`
 
 Works with Claude Code, Codex, Cursor, Gemini CLI, Copilot, Windsurf and 70+ other agents.
 
 3/
 What's inside:
 • 10 playbooks: /eos:frontend /eos:backend /eos:ai /eos:evals /eos:reverse /eos:research /eos:gtm
-• 161 vetted skills (Vercel, Supabase, Prisma, Anthropic, GSAP, shadcn, ui-ux-pro-max…)
+• 162 vetted skills (Vercel, Supabase, Prisma, Anthropic, GSAP, shadcn, ui-ux-pro-max…)
 • /eos:map tells the agent which skill fits the task
 
 4/
@@ -93,17 +93,17 @@ I kept re-explaining the same things to Claude Code in every repo: how we verify
 Engineering OS is my attempt at a curated harness:
 
 - 10 playbooks (frontend, backend, AI, evals, reverse engineering, research, GTM) that route to the right specialist skills
-- 161 community skills from vendors and well-known authors (Vercel, Supabase, Prisma, Anthropic, GSAP, shadcn, Addy Osmani, Corey Haines…), only 84 installed by default to keep the agent's choices sharp
+- 162 community skills from vendors and well-known authors (Vercel, Supabase, Prisma, Anthropic, GSAP, shadcn, Addy Osmani, Corey Haines…), only 85 installed by default to keep the agent's choices sharp
 - Hooks for Claude Code: a bash guard (blocks rm -rf ~, asks before force-push / DROP TABLE / curl | sh / prod deploys), a secret guard, stack detection, and update notices
 - Works for 70+ agents through the open skills format (Claude Code gets the hooks too)
 
-Install: `curl -fsSL https://engineering-os-hazel.vercel.app/install | bash` (or read install.sh first, it's short). There's also a prompt you can paste into any agent so it installs itself.
+Install: `curl -fsSL https://eos.bixai.dev/install | bash` (or read install.sh first, it's short). There's also a prompt you can paste into any agent so it installs itself.
 
 I'd love feedback on the skill picks, especially areas where you know a better skill than the one I chose.
 
 ## Reddit (r/ClaudeAI, r/ChatGPTCoding, r/cursor)
 
-**Title:** I packaged my coding-agent setup into one command: 161 vetted skills, playbooks and safety guards (Claude Code, Codex, Cursor, 70+ agents)
+**Title:** I packaged my coding-agent setup into one command: 162 vetted skills, playbooks and safety guards (Claude Code, Codex, Cursor, 70+ agents)
 
 **Body:** Same as Show HN, shortened to the bullets. Lead with the guard hooks screenshot on r/ClaudeAI; lead with "works in Cursor/Codex too" on the others. Follow each sub's self-promo rules.
 
@@ -111,17 +111,17 @@ I'd love feedback on the skill picks, especially areas where you know a better s
 
 Coding agents are only as good as the setup around them.
 
-I packaged mine into Engineering OS: 10 playbooks, 161 vetted skills from the teams behind Vercel, Supabase, Prisma, Anthropic and GSAP, and guardrails that stop an agent from force-pushing to main or committing an API key, even in auto mode.
+I packaged mine into Engineering OS: 10 playbooks, 162 vetted skills from the teams behind Vercel, Supabase, Prisma, Anthropic and GSAP, and guardrails that stop an agent from force-pushing to main or committing an API key, even in auto mode.
 
 One command installs it for Claude Code, Codex, Cursor and 70+ other agents. Free and open source.
 
-https://engineering-os-hazel.vercel.app
+https://eos.bixai.dev
 
 ## Product Hunt
 
 - **Name:** Engineering OS
 - **Tagline (60):** One command to give any coding agent senior-engineer habits
-- **Description:** Engineering OS installs curated playbooks, 161 vetted skills and safety guards into Claude Code, Codex, Cursor and 70+ coding agents. Stack-aware, self-updating, open source.
+- **Description:** Engineering OS installs curated playbooks, 162 vetted skills and safety guards into Claude Code, Codex, Cursor and 70+ coding agents. Stack-aware, self-updating, open source.
 - **First comment:** the Show HN body, plus a GIF of the terminal demo.
 
 ## Checklist before posting

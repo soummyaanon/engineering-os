@@ -19,11 +19,11 @@ for (const bad of ["", "x", "101-1.1.1.1", "50-100.100.100.101", "50-1.1.1", "50
 }
 
 // page: og tags, escaping, redirect on junk
-const get = (path) => page(new Request("https://engineering-os-hazel.vercel.app" + path));
+const get = (path) => page(new Request("https://eos.bixai.dev" + path));
 let res = await get("/api/s?s=97-100.100.90.100-51.51.0");
 let html = await res.text();
 assert.equal(res.status, 200);
-assert.match(html, /<meta property="og:image" content="https:\/\/engineering-os-hazel\.vercel\.app\/api\/og\?s=97-100\.100\.90\.100-51\.51\.0">/);
+assert.match(html, /<meta property="og:image" content="https:\/\/eos\.bixai\.dev\/api\/og\?s=97-100\.100\.90\.100-51\.51\.0">/);
 assert.match(html, /summary_large_image/);
 assert.match(html, /<title>Coding agent setup: A\+ \(97\/100\)<\/title>/);
 res = await get("/api/s?r=" + RT);

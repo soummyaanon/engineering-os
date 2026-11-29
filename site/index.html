@@ -3,19 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Engineering OS</title>
-<meta name="description" content="One command sets up Claude Code, Codex, Cursor or any coding agent with vetted skills, safety guards and playbooks for frontend, backend, AI, reverse engineering, research and go-to-market.">
-<meta property="og:title" content="Engineering OS">
-<meta property="og:description" content="The operating system for your coding agent. One command, every project.">
+<title>Engineering OS — skills, guards and playbooks for Claude Code, Codex and Cursor</title>
+<meta name="description" content="One command sets up Claude Code, Codex, Cursor or any coding agent with 162 vetted skills, 48 ready-made prompts, safety guards and playbooks for frontend, backend, AI, deploy, research and go-to-market. Free and open source.">
+<link rel="canonical" href="https://eos.bixai.dev/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Soumyaranjan Panda">
+<meta property="og:site_name" content="Engineering OS">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Engineering OS — the operating system for your coding agent">
+<meta property="og:description" content="162 vetted skills, 48 ready-made prompts, safety guards and playbooks for Claude Code, Codex, Cursor and 70+ agents. One command, every project.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://engineering-os-hazel.vercel.app">
-<meta property="og:image" content="https://engineering-os-hazel.vercel.app/og.png">
+<meta property="og:url" content="https://eos.bixai.dev/">
+<meta property="og:image" content="https://eos.bixai.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Engineering OS: a terminal routing a task across 162 skills while a guard stops a force-push">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Engineering OS">
-<meta name="twitter:description" content="Vetted skills, safety guards and playbooks for Claude Code, Codex, Cursor and 70+ agents. One command.">
-<meta name="twitter:image" content="https://engineering-os-hazel.vercel.app/og.png">
+<meta name="twitter:title" content="Engineering OS — the operating system for your coding agent">
+<meta name="twitter:description" content="162 vetted skills, 48 ready-made prompts, safety guards and playbooks for Claude Code, Codex, Cursor and 70+ agents. One command.">
+<meta name="twitter:image" content="https://eos.bixai.dev/og.png">
+<meta name="twitter:image:alt" content="Engineering OS: a terminal routing a task across 162 skills while a guard stops a force-push">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Engineering OS",
+  "alternateName": "eos",
+  "url": "https://eos.bixai.dev/",
+  "description": "A curated harness for coding agents: 162 vetted skills, 48 ready-made prompts, playbooks that route to them, and safety guards that stop risky commands. Installs with one command.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS, Linux",
+  "softwareVersion": "0.7.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "image": "https://eos.bixai.dev/og.png",
+  "downloadUrl": "https://eos.bixai.dev/install",
+  "installUrl": "https://eos.bixai.dev/install",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Soumyaranjan Panda", "url": "https://soumyapanda.dev" },
+  "sameAs": ["https://github.com/soummyaanon/engineering-os"]
+}
+</script>
 <meta name="theme-color" content="#161618">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161618'/%3E%3Cpath d='M16 5l9 5.5v11L16 27l-9-5.5v-11z' fill='none' stroke='%23a88bfa' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M16 11l4.5 2.7v5.5L16 22l-4.5-2.8v-5.5z' fill='%23a88bfa'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -237,7 +264,7 @@
   @media (max-width: 820px) {
     .page { padding: 0 16px; }
     .nav-links a:not(.gh) { display: none; }
-    .hero { grid-template-columns: 1fr; padding: 40px 0 28px; }
+    .hero { grid-template-columns: minmax(0, 1fr); padding: 40px 0 28px; }
     .hero-meta { text-align: left; display: flex; flex-wrap: wrap; gap: 0 16px; }
     .hero p { font-size: 16.5px; }
     .win { grid-template-columns: minmax(0, 1fr); grid-template-rows: 36px auto 26px; height: auto; }
@@ -258,8 +285,8 @@
     .mfiles { display: block; margin-top: 18px; }
     .mfiles .chips { gap: 6px; }
     .mfiles button.chip { cursor: pointer; font-size: 12px; padding: 6px 9px; }
-    .band { grid-template-columns: 1fr; gap: 20px; padding-top: 64px; }
-    .grid3 { grid-template-columns: 1fr; }
+    .band { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 64px; }
+    .grid3 { grid-template-columns: minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before { animation: none !important; transition: none !important; }
@@ -287,7 +314,8 @@
     </div>
     <div class="hero-meta" aria-label="What gets installed">
       <div><b>10</b> playbooks</div>
-      <div><b>161</b> vetted skills</div>
+      <div><b>162</b> vetted skills</div>
+      <div><b>48</b> ready-made prompts</div>
       <div><b>4</b> guards</div>
       <div><b>70+</b> agents</div>
     </div>
@@ -355,9 +383,10 @@
 
       <div class="status">
         <span class="live">ready</span>
-        <span class="opt">eos 0.6.0 · auto-update notices</span>
+        <span class="opt">eos 0.7.0 · auto-update notices</span>
         <span>10 playbooks</span>
-        <span class="opt">161 skills</span>
+        <span class="opt">162 skills</span>
+        <span class="opt">48 prompts</span>
         <span>4 guards</span>
         <span class="opt">MIT</span>
       </div>
@@ -374,13 +403,13 @@
       <p class="lead">Lighthouse for coding agents. Grades guardrails, working rules, skills and feedback loops, then tells you the biggest wins. Read-only, nothing leaves your machine, works without installing anything.</p>
     </div>
     <div>
-      <div class="cmdline"><pre><span class="ps">$ </span>curl -fsSL engineering-os-hazel.vercel.app/score | python3 -</pre><button class="copy" type="button" id="copy-score">Copy</button></div>
+      <div class="cmdline"><pre><span class="ps">$ </span>curl -fsSL eos.bixai.dev/score | python3 -</pre><button class="copy" type="button" id="copy-score">Copy</button></div>
 <pre class="codeblock" style="margin-top:14px"><span class="c"># after installing</span>
 <span class="p">$</span> eos score --card     <span class="c"># shareable 1200×630 card</span>
 <span class="p">$</span> eos score --badge    <span class="c"># README badge with your grade</span>
 <span class="p">$</span> eos receipts         <span class="c"># what the guards stopped this week</span></pre>
       <p class="lead" style="margin-top:22px">Then attack it. <code>redteam</code> fires 51 fake attacks at your guards (<code>rm -rf ~</code>, <code>curl | sh</code>, <code>.env</code> sent to a webhook, live keys in source) and 35 harmless look-alikes. Your hooks judge each one; nothing is executed.</p>
-      <div class="cmdline" style="margin-top:12px"><pre><span class="ps">$ </span>curl -fsSL engineering-os-hazel.vercel.app/score | python3 - redteam</pre><button class="copy" type="button" id="copy-redteam">Copy</button></div>
+      <div class="cmdline" style="margin-top:12px"><pre><span class="ps">$ </span>curl -fsSL eos.bixai.dev/score | python3 - redteam</pre><button class="copy" type="button" id="copy-redteam">Copy</button></div>
     </div>
   </section>
 
@@ -393,12 +422,27 @@
       <div class="cell"><code>/eos:frontend</code><p>Anthropic frontend-design, Emil Kowalski, ui-ux-pro-max, impeccable, shadcn, GSAP, Vitest, a11y.</p></div>
       <div class="cell"><code>/eos:backend</code><p>Prisma, Supabase, Neon, Upstash, auth and payments. Nothing is done until it's been hit for real.</p></div>
       <div class="cell"><code>/eos:ai</code><p>Claude API, Vercel AI SDK, agents, MCP servers and RAG, with <code>/eos:evals</code> test sets.</p></div>
-      <div class="cell"><code>/eos:reverse</code><p>Map unknown codebases, undocumented APIs, protocols and competitor products.</p></div>
-      <div class="cell"><code>/eos:deploy</code><p>Vercel, AWS and Azure official skills, CI/CD, rollbacks and post-deploy checks.</p></div>
-      <div class="cell"><code>/eos:research</code><p>Decision-ready briefs with dated citations and a parallel researcher agent.</p></div>
+      <div class="cell"><code>/eos:reverse</code><p>Map unknown codebases, undocumented APIs, protocols and competitor products, with Trail of Bits' audit context.</p></div>
+      <div class="cell"><code>/eos:deploy</code><p>Vercel, AWS and Azure official skills, CI/CD, rollbacks and pre-launch site, security and speed checks.</p></div>
+      <div class="cell"><code>/eos:research</code><p>Decision-ready briefs with dated citations, parallel researcher agents, and Firecrawl on demand.</p></div>
       <div class="cell"><code>/eos:gtm</code><p>Positioning, pricing, launch, and product videos as code with Remotion.</p></div>
       <div class="cell"><code>/eos:evals</code><p>Real test sets for prompts, agents and RAG, with regression checks in CI.</p></div>
       <div class="cell"><code>/eos:add</code><p>Need a skill? It finds the best one, vets it, and installs it everywhere you work.</p></div>
+    </div>
+  </section>
+
+  <section class="band" id="prompts" aria-labelledby="h-prompts">
+    <div>
+      <h2 id="h-prompts">48 prompts, filed where you need them</h2>
+      <p class="lead">Each playbook ends with ready-made prompts for the moments that keep going wrong. The agent reaches for the right one when the moment comes, and asks before adding rules to your CLAUDE.md.</p>
+    </div>
+    <div class="grid3">
+      <div class="cell"><code>bug-fix loop rules</code><p>The same fix failed twice. Stop, say what was tried, and fix every copy of the pattern at once.</p></div>
+      <div class="cell"><code>plan review, 5 methods</code><p>Plan written, no code yet: first principles, red team, ablation, Occam's razor, loose coupling.</p></div>
+      <div class="cell"><code>blast radius</code><p>A multi-file change is done. Map what it touches before the commit or PR.</p></div>
+      <div class="cell"><code>every UI state</code><p>Design loading, empty, error and success before building, then stress-test each one.</p></div>
+      <div class="cell"><code>pre-launch checks</code><p>20 page items, 25 things behind the pages, speed with before-and-after numbers.</p></div>
+      <div class="cell"><code>handoff notes</code><p>Work won't finish this session. Leave a HANDOFF.md the next agent can pick up cold.</p></div>
     </div>
   </section>
 
@@ -432,12 +476,13 @@
     <a href="/install">read install.sh</a>
     <a href="/prompt">plain-text prompt</a>
     <span>needs git, node, python3</span>
+    <span>prompts adapted from <a href="https://copybook.page">Copybook</a>, CC BY 4.0</span>
   </footer>
 </div>
 
 <script>
 (() => {
-  const host = location.host || "engineering-os-hazel.vercel.app";
+  const host = location.host || "eos.bixai.dev";
   const installUrl = "https://" + host + "/install";
   const $ = (id) => document.getElementById(id);
   const agentSel = $("agent");
@@ -453,7 +498,7 @@
     "install.sh": { kind: "command", label: "Command" },
     "prompt.md": { kind: "prompt", label: "Prompt" },
     "CLAUDE.md": pb("Working rules", "Loaded in every project, for every agent.", ["Understand before changing; smallest correct change", "Evidence before claims: run it before saying done", "Branch, small commits, never force-push unasked"]),
-    "skills/map.md": pb("/eos:map <task>", "Tells the agent which skill or agent fits the task, then gets going.", ["Routes across 161 vetted skills and your plugins", "Process first (plan, debug, verify), then domain", "Try: <code>/eos:map build a pricing page</code>"]),
+    "skills/map.md": pb("/eos:map <task>", "Tells the agent which skill or agent fits the task, then gets going.", ["Routes across 162 vetted skills and your plugins", "Process first (plan, debug, verify), then domain", "Try: <code>/eos:map build a pricing page</code>"]),
     "skills/add.md": pb("/eos:add <need>", "Finds the best community skill for a need, or writes a new one with skill-creator.", ["Vets by source, installs and redundancy", "Records it in the registry so every machine gets it", "Can also add a hook or a whole new domain"]),
     "skills/frontend.md": pb("/eos:frontend", "Build, polish and verify web UI.", ["Vercel React and Next.js rules, shadcn, ui-ux-pro-max, GSAP", "impeccable for critique and polish, plus a11y and perf audits", "Screenshots at mobile and desktop before calling it done"]),
     "skills/backend.md": pb("/eos:backend", "APIs, databases, auth, payments and reliability.", ["Prisma, Supabase, Neon, Upstash, FastAPI, Better Auth, Stripe", "Authz on every resource, idempotent webhooks, safe migrations", "Hits the endpoint for real: happy path, bad input, wrong user"]),
@@ -461,14 +506,17 @@
     "skills/evals.md": pb("/eos:evals", "Test sets for prompts, agents and RAG.", ["20–50 real cases, code checks before LLM judges", "Compares versions and catches regressions in CI"]),
     "skills/reverse.md": pb("/eos:reverse", "Understand systems you didn't build.", ["Codebase archaeology into an ARCHITECTURE.md", "Undocumented APIs into an OpenAPI spec", "Protocols, binaries (authorized) and product teardowns"]),
     "skills/deploy.md": pb("/eos:deploy", "Ship to Vercel, AWS, Azure, Cloudflare and friends.", ["Picks the platform, or keeps the one you already use", "Official Vercel, AWS (deployment, CDK) and Azure skills", "Pre-deploy checklist, CI/CD, rollback, post-deploy verification"]),
-    "skills/research.md": pb("/eos:research", "Decision-ready research with dated citations.", ["Frames the decision before searching", "Primary sources and parallel researcher agents", "Brief: recommendation, options table, evidence, risks"]),
+    "skills/research.md": pb("/eos:research", "Decision-ready research with dated citations.", ["Frames the decision before searching", "Primary sources, parallel researcher agents, Firecrawl on demand", "Brief: recommendation, options table, evidence, risks"]),
     "skills/gtm.md": pb("/eos:gtm", "Go-to-market for the things you build.", ["ICP, positioning, pricing, launch and demo playbooks", "Product and launch videos as code with Remotion", "Routes to copywriting, CRO, launch, cold email, analytics"]),
+    "tips/bug-fix-loop-rules.md": pb("Bug-fix loop rules", "When the same fix fails twice. One of 48 ready-made prompts filed under the playbooks.", ["Stop after two failed fixes and say what was tried", "Change only code tied to this bug; list the rest", "Fix every copy of the pattern at once, review only this round"]),
+    "tips/pre-launch-checks.md": pb("Pre-launch checks", "Before a site goes live. Filed under /eos:deploy.", ["20 page items: design, mobile, UI states, flows, metadata", "25 things behind the pages: secrets, auth, abuse, payments", "Speed: Lighthouse before and after, median of three runs"]),
     "hooks/bash-guard.py": pb("bash-guard", "Runs before every shell command, even in auto mode.", ["Blocks <code>rm -rf ~</code> and disk wipes", "Asks before force-push, push to main, <code>reset --hard</code>, DROP TABLE, <code>curl | sh</code>, publish, prod deploy", "Lets <code>rm -rf node_modules</code> through"]),
     "hooks/secret-guard.py": pb("secret-guard", "Runs before every file write.", ["Catches real-looking API keys, private keys and DB passwords", "<code>.env</code> files are allowed and placeholders are ignored"]),
   };
   const TREE = [
     ["", ["install.sh", "prompt.md", "CLAUDE.md"]],
     ["skills", Object.keys(FILES).filter((f) => f.startsWith("skills/"))],
+    ["tips", Object.keys(FILES).filter((f) => f.startsWith("tips/"))],
     ["hooks", Object.keys(FILES).filter((f) => f.startsWith("hooks/"))],
   ];
   const base = (p) => p.split("/").pop();
@@ -571,13 +619,13 @@
     .catch(() => { promptText = "Couldn't load the prompt. Open /prompt to copy it."; if (active === "prompt.md") renderDoc(); });
 
   setActive(active);
-  wireCopy(document.getElementById("copy-score"), () => "curl -fsSL https://engineering-os-hazel.vercel.app/score | python3 -");
-  wireCopy(document.getElementById("copy-redteam"), () => "curl -fsSL https://engineering-os-hazel.vercel.app/score | python3 - redteam");
+  wireCopy(document.getElementById("copy-score"), () => "curl -fsSL https://eos.bixai.dev/score | python3 -");
+  wireCopy(document.getElementById("copy-redteam"), () => "curl -fsSL https://eos.bixai.dev/score | python3 - redteam");
 
   // ---------- terminal demo: one orchestrated sequence ----------
   const SCRIPT = [
     ["in", "/eos:map build a pricing page with stripe checkout"],
-    ["dim", "  routing across 161 skills…"],
+    ["dim", "  routing across 162 skills…"],
     ["ok", "  <b>✓</b> <em>eos:frontend</em>         layout, polish, verify at 390 / 1440"],
     ["ok", "  <b>✓</b> <em>eos:backend</em>          prisma, checkout session, idempotent webhooks"],
     ["ok", "  <b>✓</b> <em>stripe-best-practices</em>  <em>impeccable</em>  <em>cro</em>"],
