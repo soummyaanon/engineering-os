@@ -2,6 +2,13 @@
 
 Update any time with `eos update` (or re-run the install command). Claude Code tells you when a new version is out.
 
+## 0.8.0 — 2026-11-29
+
+**New: `/eos:learn`, a harness that grows from your work.** Mention a technology no installed skill covers ("add a SvelteKit page with Drizzle") and a new prompt hook tells the agent to run `/eos:learn`. It searches with find-skills, vets the candidates (vendor or well-known author, installs, stars, recent pushes, no install scripts or fetch-and-execute), asks you once, and on yes runs `eos add` so every machine gets the skill. The choice is noted under `## eos learnings` in the project's CLAUDE.md, so you're never asked twice, and the agent proposes one-line lessons for the same section when it learns something non-obvious about the project.
+- The hook is silent unless it has something to say, nudges each technology once per session, ignores pasted code blocks and everyday words ("react to", "go ahead"), and takes well under 200 ms.
+- The session briefing also lists detected stack technologies that no skill covers.
+- Off switches: `EOS_LEARN=off`, or `{"learn": "off"}` in `<project>/.claude/eos.json`.
+
 ## 0.7.0 — 2026-11-29
 
 **48 ready-made prompts across the playbooks.** Each playbook now ends with a "Ready-made prompts" table that says when to reach for a tip, and the tip itself lives in the playbook's `tips/` folder: plan review, blast radius before a PR, bug-fix loop rules and handoff notes in `/eos:map`; every-UI-state and component stress tests in `/eos:frontend`; less-defensive-code and state-machine checks in `/eos:backend`; pre-launch site, security and speed checks in `/eos:deploy`; repo maps and untangling in `/eos:reverse`; market read and Google indexing checks in `/eos:gtm`. Curated and adapted from [Copybook](https://copybook.page) (CC BY 4.0); each file credits its source. Model-specific, niche-tool and unsafe tips were left out.

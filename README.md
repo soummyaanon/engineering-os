@@ -81,7 +81,7 @@ Or paste [this prompt](https://eos.bixai.dev/prompt) into any agent and it insta
 
 | | |
 |---|---|
-| 🧭 **10 playbooks** | `/eos:frontend` `/eos:backend` `/eos:ai` `/eos:evals` `/eos:deploy` `/eos:reverse` `/eos:research` `/eos:gtm`, plus `/eos:map` (which skill for this task?) and `/eos:add` (grow the harness). Each one knows the best specialist skills and the bar for "done". |
+| 🧭 **11 playbooks** | `/eos:frontend` `/eos:backend` `/eos:ai` `/eos:evals` `/eos:deploy` `/eos:reverse` `/eos:research` `/eos:gtm`, plus `/eos:map` (which skill for this task?), `/eos:add` (grow the harness) and `/eos:learn` (mention a stack it doesn't know: it finds, vets and adds the best skill, then remembers the choice in your CLAUDE.md). Each one knows the best specialist skills and the bar for "done". |
 | 📦 **162 vetted skills** | 85 installed by default, 77 more on demand with `eos enable <area>`. Official vendor or top author, ≥1K installs, not redundant. |
 | 📊 **`eos score`** | Grades any Claude Code setup (A+ to F) with the fixes that matter most. Shareable card and README badge. |
 | 🧾 **`eos receipts`** | Every risky action the guards caught, with secrets redacted: *"This week my agent tried 4 risky things, all caught before they ran."* `--card` / `--share` to post it. |
@@ -121,7 +121,7 @@ eos score · eos redteam · eos receipts       # grade the setup, attack the gua
 eos update · eos status · eos verify · eos validate · eos audit · eos doctor
 ```
 
-Or just ask your agent: `/eos:add stripe webhooks`. It searches the open skills directory, vets the candidates, and records the pick so every machine you install on gets it.
+Or just ask your agent: `/eos:add stripe webhooks`. Mention a technology it has no skill for and it runs `/eos:learn` on its own: finds the best skill, vets it, asks you once, adds it to the registry, and notes the choice under `## eos learnings` in the project's CLAUDE.md. It searches the open skills directory, vets the candidates, and records the pick so every machine you install on gets it.
 
 ## Hooks
 
@@ -130,7 +130,8 @@ Or just ask your agent: `/eos:add stripe webhooks`. It searches the open skills 
 | bash-guard | Blocks catastrophic commands; asks before risky ones (force-push, `curl \| sh`, secrets sent off the machine, prod deploys); lets `rm -rf node_modules` through. Stops all 51 `eos redteam` attacks with no false alarms. Logs a redacted receipt. | `EOS_GUARD=off` or `{"guard":"off"}` |
 | secret-guard | Asks before real-looking keys / private keys / DB passwords go into source (`.env` allowed). Receipts record the key type and file name, never the key. | `{"secret_guard":"off"}` |
 | receipts | Local log at `~/.claude/eos-receipts.jsonl` that `eos receipts` reads. Never uploaded. | `EOS_RECEIPTS=off` |
-| session-brief | Stack detection, playbook routing, skill-pack and update notices | `EOS_UPDATE_CHECK=off` (updates only) |
+| session-brief | Stack detection, playbook routing, skill-pack and update notices, stack technologies with no skill | `EOS_UPDATE_CHECK=off` (updates only) |
+| learn-nudge | When a prompt names a technology no installed skill covers, tells the agent to run `/eos:learn` (once per session; never again once the project's CLAUDE.md records a decision) | `EOS_LEARN=off` or `{"learn":"off"}` |
 | autoformat | Formats edits with the project's own Prettier / Biome / Ruff / gofmt / rustfmt | opt-in `{"autoformat":true}` |
 | notify | macOS notification when the agent needs you | `EOS_NOTIFY=off` |
 

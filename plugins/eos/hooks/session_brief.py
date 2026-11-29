@@ -9,7 +9,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _eos import eos_home, read_input, update_notice  # noqa: E402
+from _eos import eos_home, project_config, read_input, update_notice  # noqa: E402
 
 JS_SIGNALS = {
     "next": ("Next.js", "frontend"), "react": ("React", "frontend"), "vue": ("Vue", "frontend"),
@@ -113,6 +113,22 @@ def pack_nudge(found):
     return ""
 
 
+def uncovered_stack(found, root, cwd):
+    """Detected stack technologies (catalog names only) with no installed skill and no recorded decision; ≤ 3."""
+    if os.environ.get("EOS_LEARN", "").lower() == "off" or str(project_config(cwd).get("learn", "")).lower() == "off":
+        return []
+    try:
+        from _learn import CATALOG, covered, installed_skill_names, recorded
+        names = {e["name"] for e in CATALOG}
+        techs = [t for t in dict.fromkeys(found) if t in names]
+        if not techs:
+            return []
+        skills, done = installed_skill_names(root), recorded(root)
+        return [t for t in techs if t not in done and not covered(t, skills)][:3]
+    except Exception:
+        return []
+
+
 def main():
     data = read_input()
     root = os.environ.get("CLAUDE_PROJECT_DIR") or data.get("cwd") or os.getcwd()
@@ -141,6 +157,10 @@ def main():
     nudge = pack_nudge(found)
     if nudge:
         lines.append(nudge)
+    unlearned = uncovered_stack(found, root, data.get("cwd") or root)
+    if unlearned:
+        lines.append(f"Stack technologies with no installed skill: {', '.join(unlearned)}. "
+                     "Offer /eos:learn <tech> for the one this task needs.")
     if is_git and not has_claude_md:
         lines.append("This repo has no CLAUDE.md; offer to create one (/init) if the user will work here repeatedly.")
     out = {"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": " ".join(lines)}}

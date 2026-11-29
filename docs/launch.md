@@ -63,7 +63,7 @@ Works with Claude Code, Codex, Cursor, Gemini CLI, Copilot, Windsurf and 70+ oth
 
 3/
 What's inside:
-• 10 playbooks: /eos:frontend /eos:backend /eos:ai /eos:evals /eos:reverse /eos:research /eos:gtm
+• 11 playbooks: /eos:frontend /eos:backend /eos:ai /eos:evals /eos:reverse /eos:research /eos:gtm /eos:learn
 • 162 vetted skills (Vercel, Supabase, Prisma, Anthropic, GSAP, shadcn, ui-ux-pro-max…)
 • /eos:map tells the agent which skill fits the task
 
@@ -92,7 +92,7 @@ I kept re-explaining the same things to Claude Code in every repo: how we verify
 
 Engineering OS is my attempt at a curated harness:
 
-- 10 playbooks (frontend, backend, AI, evals, reverse engineering, research, GTM) that route to the right specialist skills
+- 11 playbooks (frontend, backend, AI, evals, reverse engineering, research, GTM, learn) that route to the right specialist skills
 - 162 community skills from vendors and well-known authors (Vercel, Supabase, Prisma, Anthropic, GSAP, shadcn, Addy Osmani, Corey Haines…), only 85 installed by default to keep the agent's choices sharp
 - Hooks for Claude Code: a bash guard (blocks rm -rf ~, asks before force-push / DROP TABLE / curl | sh / prod deploys), a secret guard, stack detection, and update notices
 - Works for 70+ agents through the open skills format (Claude Code gets the hooks too)
@@ -111,7 +111,7 @@ I'd love feedback on the skill picks, especially areas where you know a better s
 
 Coding agents are only as good as the setup around them.
 
-I packaged mine into Engineering OS: 10 playbooks, 162 vetted skills from the teams behind Vercel, Supabase, Prisma, Anthropic and GSAP, and guardrails that stop an agent from force-pushing to main or committing an API key, even in auto mode.
+I packaged mine into Engineering OS: 11 playbooks, 162 vetted skills from the teams behind Vercel, Supabase, Prisma, Anthropic and GSAP, and guardrails that stop an agent from force-pushing to main or committing an API key, even in auto mode.
 
 One command installs it for Claude Code, Codex, Cursor and 70+ other agents. Free and open source.
 
