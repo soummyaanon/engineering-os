@@ -8,7 +8,7 @@ Grade an existing agent setup without installing: `curl -fsSL https://eos.bixai.
 
 ## What it installs
 
-- Playbooks: /eos:frontend, /eos:backend, /eos:ai, /eos:evals, /eos:deploy, /eos:reverse, /eos:research, /eos:gtm, plus /eos:map (which skill fits a task) and /eos:add (find, vet and add a skill).
+- Playbooks: /eos:frontend, /eos:backend, /eos:ai, /eos:evals, /eos:deploy, /eos:reverse, /eos:research, /eos:gtm, plus /eos:map (which skill fits a task), /eos:add (find, vet and add a skill) and /eos:learn (a hook spots technologies you mention that no skill covers; the agent finds, vets and adds the best one after one yes, and records the choice in the project's CLAUDE.md).
 - 162 vetted skills from official vendors and well-known authors (Vercel, Supabase, Prisma, Anthropic, Stripe, AWS, Azure, Trail of Bits…): 85 by default, 77 on demand with `eos enable <area>`.
 - 48 ready-made prompts filed under the playbooks (plan review, bug-fix loop rules, pre-launch checks, handoff notes…), adapted from Copybook under CC BY 4.0.
 - Guards for Claude Code: bash-guard and secret-guard, tested by `eos redteam` (51 attacks, 35 harmless look-alikes).
