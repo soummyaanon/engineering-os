@@ -150,6 +150,34 @@ def test_hook_is_fast():
     assert (time.time() - t0) / 20 < 0.2, (time.time() - t0) / 20
 
 
+# ---------- Task 3: SessionStart brief ----------
+
+BRIEF = os.path.join(HOOKS, "session_brief.py")
+
+
+def brief(proj, home, env=None):
+    e = {**os.environ, "CLAUDE_CONFIG_DIR": home, "CLAUDE_PROJECT_DIR": proj, "EOS_UPDATE_CHECK": "off", **(env or {})}
+    r = subprocess.run([sys.executable, BRIEF], input=json.dumps({"cwd": proj}), capture_output=True, text=True,
+                       env=e, timeout=10)
+    assert r.returncode == 0, r.stderr
+    return json.loads(r.stdout)["hookSpecificOutput"]["additionalContext"]
+
+
+def test_brief_lists_uncovered_stack():
+    proj, home = tmpdir(), tmpdir()
+    write(os.path.join(proj, "package.json"), json.dumps({"dependencies": {"drizzle-orm": "1"}}))
+    ctx = brief(proj, home)
+    assert "Stack technologies with no installed skill: Drizzle." in ctx and "/eos:learn" in ctx, ctx
+
+
+def test_brief_skips_recorded_and_off():
+    proj, home = tmpdir(), tmpdir()
+    write(os.path.join(proj, "package.json"), json.dumps({"dependencies": {"drizzle-orm": "1"}}))
+    assert "/eos:learn" not in brief(proj, home, env={"EOS_LEARN": "off"})
+    write(os.path.join(proj, "CLAUDE.md"), "## eos learnings\n- Drizzle → no vetted skill (2026-11-29)\n")
+    assert "/eos:learn" not in brief(proj, home)
+
+
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
 
 if __name__ == "__main__":
