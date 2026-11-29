@@ -15,6 +15,8 @@ These apply in every project. A project's own CLAUDE.md wins where they conflict
 - Before domain work, load the matching Engineering OS playbook: `eos:frontend`, `eos:backend`, `eos:ai`, `eos:deploy`, `eos:reverse`, `eos:gtm`, `eos:research`. Each routes to the best specialist skills for the task.
 - Unsure which skill fits? Load `eos:map` (the skill map).
 - When a task keeps recurring and no skill covers it, suggest capturing it with `eos:add`.
+- When the user names a technology no installed skill covers (an `[Engineering OS]` hook will say so), run `eos:learn <tech>`: find, vet, ask once, add, record.
+- When you learn a non-obvious project fact (a fix failed twice, the user corrected you, a hidden setup step), propose one `- lesson:` line for the `## eos learnings` section of the project's CLAUDE.md.
 
 ## Code quality
 

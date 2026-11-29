@@ -13,7 +13,7 @@ To see what's actually installed right now: `/eos:status` (or `eos status` in a 
 
 ## Engineering OS commands
 
-`/eos:map <task>` which skill to use · `/eos:add <need>` grow the harness · `/eos:status` health · `/eos:setup` one-time setup (marketplace installs)
+`/eos:map <task>` which skill to use · `/eos:add <need>` grow the harness · `/eos:learn <tech>` add the best skill for a technology · `/eos:status` health · `/eos:setup` one-time setup (marketplace installs)
 Playbooks: `/eos:frontend` `/eos:backend` `/eos:ai` `/eos:evals` `/eos:deploy` `/eos:reverse` `/eos:gtm` `/eos:research`
 
 ## Process — how to work
@@ -60,6 +60,7 @@ Playbooks: `/eos:frontend` `/eos:backend` `/eos:ai` `/eos:evals` `/eos:deploy` `
 | When | Use |
 |---|---|
 | Find an existing community skill | `find-skills` (or `npx skills find <query>`) |
+| A technology with no skill (a hook says so) | `eos:learn <tech>`: find, vet, ask once, add, record in CLAUDE.md |
 | Write/evaluate a new skill | `skill-creator`, `superpowers:writing-skills` |
 | Add either to the Engineering OS | `eos:add` |
 | Hooks, settings, permissions | `update-config`, `plugin-dev:hook-development` |

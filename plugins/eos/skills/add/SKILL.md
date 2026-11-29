@@ -18,6 +18,8 @@ The harness lives in the `engineering-os` repo (`$EOS_HOME`, default `~/engineer
 
 ## Path A — adopt a community skill
 
+For a specific technology (framework, database, platform), use `/eos:learn <tech>`: it runs this path and records the decision in the project's CLAUDE.md.
+
 1. Search: `npx skills find <query>` with 2–3 phrasings; check https://skills.sh.
 2. Vet — the bar is "best available", not "first result":
    - Official vendor (anthropics, vercel-labs, supabase, shadcn-ui, stripe, fastapi, microsoft, google…) or well-known author.
