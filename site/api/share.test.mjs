@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 import { parseRedteam, parseScore } from "./_share.js";
-import og from "./og.js";
+import * as ogModule from "./og.js";
 import page from "./s.js";
 
 const RT = "51-51-0-35-11.11.9.9.5.5.5.5.6.6.6.6.9.9";
@@ -32,6 +32,11 @@ res = await get('/api/s?s=97-1.1.1.1"><script>alert(1)</script>');
 assert.equal(res.status, 302);
 
 // images
+// @vercel/og's edge build compiles WebAssembly at runtime, which Vercel's edge runtime forbids
+// ("Wasm code generation disallowed by embedder": 200 with an empty body). Keep it on Node.
+assert.equal(ogModule.config?.runtime, "nodejs", "api/og must run on the Node.js runtime");
+assert.equal(typeof ogModule.GET, "function", "api/og must export a GET(request) handler");
+const og = ogModule.GET;
 const out = process.env.OUT;
 for (const [name, q] of [["score-a", "s=97-100.100.90.100-51.51.0"], ["score-f", "s=19-29.0.0.33-0.51.0"],
   ["redteam-full", "r=" + RT], ["redteam-old", "r=38-51-4-35-10.11.6.9.5.5.3.5.0.6.5.6.9.9"], ["fallback", "s=nope"]]) {

@@ -6,6 +6,7 @@ site's own parser (site/api/_share.js) under node. Run: python3 tests/test_share
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -13,7 +14,9 @@ import tempfile
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SCORE = os.path.join(ROOT, "bin", "eos_score.py")
 PARSER = "file://" + os.path.abspath(os.path.join(ROOT, "site", "api", "_share.js"))
-SITE = "https://engineering-os-hazel.vercel.app"
+# The site's own base URL: CLI share links must point at the domain the site actually serves.
+with open(os.path.join(ROOT, "site", "api", "_share.js")) as f:
+    SITE = re.search(r'export const SITE = "([^"]+)"', f.read()).group(1)
 CATS = ["Guardrails", "Working rules", "Skills", "Feedback loops"]
 
 NODE = """

@@ -4,7 +4,9 @@ import {
   COLORS, REDTEAM_CMD, SCORE_CMD, parseRedteam, parseScore, plural, redteamColor,
 } from "./_share.js";
 
-export const config = { runtime: "edge" };
+// Node.js, not edge: @vercel/og's edge build compiles WebAssembly at runtime, which Vercel's edge
+// runtime forbids, so cards rendered as an empty 200. Its Node build loads the wasm from disk.
+export const config = { runtime: "nodejs" };
 
 const FONT = (w) => `https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono@5.2.8/latin-${w}-normal.ttf`;
 let fontsPromise;
@@ -76,7 +78,7 @@ function fallbackCard() {
     h({}), `score yours: ${SCORE_CMD}`);
 }
 
-export default async function handler(req) {
+export async function GET(req) {
   const q = new URL(req.url).searchParams;
   const s = parseScore(q.get("s"));
   const r = s ? null : parseRedteam(q.get("r"));
