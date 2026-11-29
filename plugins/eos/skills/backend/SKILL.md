@@ -33,7 +33,7 @@ Backend bugs are expensive because they corrupt data, leak data, or fail silentl
 | Firebase (auth, Firestore) | `firebase-basics`, `firebase-auth-basics` (on demand) |
 | Logging, metrics, tracing, alerts | `observability-and-instrumentation` |
 | Containers | `multi-stage-dockerfile` |
-| Convex, MongoDB, Redis, Cloudflare Workers, Hono, Clerk, Sentry, AWS, GitHub Actions | `eos enable backend` installs the official skills for these |
+| Convex, MongoDB, Redis, Cloudflare Workers, Clerk, Sentry, AWS, GitHub Actions | `eos enable backend` installs the official skills for these |
 | Building an MCP server | `mcp-builder` |
 | System/architecture decisions, ADRs | `engineering:system-design`, `engineering:architecture` |
 | Production incident | `engineering:incident-response`, then `superpowers:systematic-debugging` |
@@ -82,3 +82,16 @@ Backend bugs are expensive because they corrupt data, leak data, or fail silentl
 3. Run the migration up **and** down (or forward-fix plan) against a local DB.
 4. Hit the endpoint for real (curl/httpie) with: happy path, invalid input, unauthenticated, wrong-user (authz), and duplicate request (idempotency).
 5. State exactly what was verified. If something couldn't be run locally, say so.
+
+## Ready-made prompts
+
+Adapted from [Copybook](https://copybook.page) (CC BY 4.0); each file in `tips/` credits its source. When a row fits, read that file and use its prompt as written. Show the user before adding any of it to their CLAUDE.md or AGENTS.md.
+
+| When | Tip |
+|---|---|
+| The agent adds null checks and try/catch at every layer | [`tips/less-defensive-code.md`](tips/less-defensive-code.md) |
+| No users yet: stop writing compatibility code and migrations for old shapes | [`tips/no-compatibility-code-yet.md`](tips/no-compatibility-code-yet.md) |
+| A feature works; consolidate duplicated code into fewer, deeper modules | [`tips/fewer-deeper-modules.md`](tips/fewer-deeper-modules.md) |
+| Bugs between a feature's states (pending, paid, refunded…) | [`tips/state-machine-check.md`](tips/state-machine-check.md) |
+| Plan logging, then a daily fix list ranked by users affected | [`tips/logging-plan-and-daily-fix-list.md`](tips/logging-plan-and-daily-fix-list.md) |
+| "Make it faster": profile first, no reflexive caches | [`tips/perf-review-the-5-slowest-spots.md`](tips/perf-review-the-5-slowest-spots.md) |

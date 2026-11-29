@@ -54,3 +54,15 @@ Run the platform's CLI or pipeline. Watch the logs while it rolls out rather tha
 5. Report: URL, commit, what was verified, and the rollback command.
 
 If something is broken, roll back first, then debug (`superpowers:systematic-debugging`, `azure-diagnostics`, AWS logs).
+
+## Ready-made prompts
+
+Adapted from [Copybook](https://copybook.page) (CC BY 4.0); each file in `tips/` credits its source. When a row fits, read that file and use its prompt as written. Show the user before adding any of it to their CLAUDE.md or AGENTS.md.
+
+| When | Tip |
+|---|---|
+| A site is about to go live: pages, mobile, UI states, flows, metadata | [`tips/pre-launch-site-check-20-items.md`](tips/pre-launch-site-check-20-items.md) |
+| Before launch: secrets, auth, abuse, payments, monitoring (test mode only; report where a secret is, never its value) | [`tips/pre-launch-25-behind-page-items.md`](tips/pre-launch-25-behind-page-items.md) |
+| The site is slow: measure, fix, re-measure | [`tips/pre-launch-check-site-speed.md`](tips/pre-launch-check-site-speed.md) |
+| Does the app need a cache, queue or load balancer yet? | [`tips/scaling-check.md`](tips/scaling-check.md) |
+| PRs wait too long on CI | [`tips/ci-time-audit.md`](tips/ci-time-audit.md) |

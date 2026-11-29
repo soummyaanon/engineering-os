@@ -69,3 +69,16 @@ Define the funnel with one number per stage: visit → signup → activation (th
 ## 7. Output format
 
 For strategy requests produce a concise doc: **Positioning · ICP · Messaging · Pricing · Motion & channels (with metrics and kill criteria) · 30/60/90-day plan · Risks & assumptions to test**. Mark every assumption that isn't backed by data, and propose the cheapest test for it.
+
+## Ready-made prompts
+
+Adapted from [Copybook](https://copybook.page) (CC BY 4.0); each file in `tips/` credits its source. When a row fits, read that file and use its prompt as written. Show the user before adding any of it to their CLAUDE.md or AGENTS.md.
+
+| When | Tip |
+|---|---|
+| Before giving product advice: read competitors and real complaints | [`tips/market-read-before-you-build.md`](tips/market-read-before-you-build.md) |
+| A live site doesn't show up in Google | [`tips/google-search-check-12-items.md`](tips/google-search-check-12-items.md) |
+| A free tool page to bring in search traffic | [`tips/free-tool-page-for-google-search.md`](tips/free-tool-page-for-google-search.md) |
+| Pre-launch legal traps: privacy, email, renewals, uploads (not legal advice) | [`tips/pre-launch-check-6-legal-traps.md`](tips/pre-launch-check-6-legal-traps.md) |
+| A full README rewrite for newcomers (only when asked) | [`tips/readme-rewrite-and-polish.md`](tips/readme-rewrite-and-polish.md) |
+| Generated copy still reads like AI | [`tips/one-line-against-ai-prose.md`](tips/one-line-against-ai-prose.md) |

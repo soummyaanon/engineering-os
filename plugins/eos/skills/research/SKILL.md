@@ -19,6 +19,8 @@ Good research answers a decision, not a topic. Start from "what will the user do
 - Then depth: read primary sources (official docs, changelogs, pricing pages, GitHub repos — stars, last commit, open issues, releases, papers) via WebFetch / the web-fetch agent. Prefer primary over blog summaries; prefer recent over old.
 - For codebases/libraries: check the actual API in the installed version (node_modules, site-packages) or the repo, not just docs.
 - For heavy multi-angle research, fan out parallel subagents (one per option or angle) with a narrow brief each, or use `anthropic-skills:deep-research`.
+- To hand the reading to a background agent that writes one cited Markdown file into the repo (docs, API facts, "how does library X do Y"), use `research`.
+- Whole sites, bulk pages, JS-heavy pages or recurring change checks: `firecrawl` (on demand: `eos enable research`; needs the Firecrawl CLI and an account, so ask before setting it up). Plain WebSearch/WebFetch stays the default.
 - Specialist sources: papers → `huggingface-skills:huggingface-papers`; models → `huggingface-skills:huggingface-best`; competitors → `competitor-profiling` / `eos:reverse`; customers → `customer-research`.
 
 ## 3. Evaluate sources

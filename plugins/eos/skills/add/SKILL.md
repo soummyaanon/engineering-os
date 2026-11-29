@@ -47,3 +47,7 @@ Add an entry to `plugins/eos/hooks/hooks.json` plus a stdlib-only Python script 
 - `eos validate` must pass.
 - If shipping to others: bump `version` in `plugins/eos/.claude-plugin/plugin.json`.
 - Tell the user it's live in the next session as `/eos:<name>`. Offer to commit and push; don't do it unasked.
+
+## Before installing any third-party skill
+
+Run the three checks in [`tips/3-checks-before-a-skill-install.md`](tips/3-checks-before-a-skill-install.md) (source, code, permissions). Adapted from [Copybook](https://copybook.page), CC BY 4.0.
