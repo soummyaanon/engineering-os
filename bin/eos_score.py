@@ -4,7 +4,7 @@
 Read-only and local: it reads ~/.claude and the current project, prints a report, and sends nothing anywhere.
 Works without Engineering OS installed:
 
-    curl -fsSL https://engineering-os-hazel.vercel.app/score | python3 -
+    curl -fsSL https://eos.bixai.dev/score | python3 -
 
 Options: --json · --card [PATH] (shareable SVG/PNG) · --badge (README badge markdown) · --project DIR
 Stdlib only, Python 3.8+.
@@ -19,7 +19,7 @@ import sys
 import time
 import urllib.parse
 
-SITE = "https://engineering-os-hazel.vercel.app"
+SITE = "https://eos.bixai.dev"
 REPO = "https://github.com/soummyaanon/engineering-os"
 INSTALL = f"curl -fsSL {SITE.replace('https://', '')}/install | bash"
 SCORE_CMD = f"curl -fsSL {SITE.replace('https://', '')}/score | python3 -"

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /s/
+Disallow: /r/
+
+Sitemap: https://eos.bixai.dev/sitemap.xml
