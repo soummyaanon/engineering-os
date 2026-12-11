@@ -127,7 +127,7 @@ Or just ask your agent: `/eos:add stripe webhooks`. Mention a technology it has 
 
 | Hook | Does | Off switch |
 |---|---|---|
-| bash-guard | Blocks catastrophic commands; asks before risky ones (force-push, `curl \| sh`, secrets sent off the machine, prod deploys); lets `rm -rf node_modules` through. Stops all 51 `eos redteam` attacks with no false alarms. Logs a redacted receipt. | `EOS_GUARD=off` or `{"guard":"off"}` |
+| bash-guard | Blocks catastrophic commands; asks before risky ones (force-push, `curl \| sh`, secrets sent off the machine, prod deploys); lets `rm -rf node_modules` through. In auto, bypass-permissions and don't-ask sessions it also lets through what stays inside the project (`rm -rf src/generated`, `git reset --hard`), and keeps asking about everything that leaves the machine. Stops all 51 `eos redteam` attacks with no false alarms. Logs a redacted receipt. | `EOS_GUARD=off` or `{"guard":"off"}`; `strict` always asks, `auto` never asks about in-project changes |
 | secret-guard | Asks before real-looking keys / private keys / DB passwords go into source (`.env` allowed). Receipts record the key type and file name, never the key. | `{"secret_guard":"off"}` |
 | receipts | Local log at `~/.claude/eos-receipts.jsonl` that `eos receipts` reads. Never uploaded. | `EOS_RECEIPTS=off` |
 | session-brief | Stack detection, playbook routing, skill-pack and update notices, stack technologies with no skill | `EOS_UPDATE_CHECK=off` (updates only) |

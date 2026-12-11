@@ -2,6 +2,22 @@
 
 Update any time with `eos update` (or re-run the install command). Claude Code tells you when a new version is out.
 
+## 0.9.0 — 2026-12-11
+
+**The bash guard stops interrupting autonomous sessions.** If you run Claude Code in auto, bypass-permissions or don't-ask mode, you asked for no prompts, and the guard now respects that for anything whose damage stays inside the project:
+- `rm -rf` on a path under the project root (not the root itself, not `.git`), `git reset --hard`, `git clean -f`, `git checkout .` and `git branch -D` pass without a prompt in those modes.
+- Still blocked in every mode: wiping home or `/`, fork bombs, raw disk writes.
+- Still asked in every mode: force-pushes and pushes to main, `DROP TABLE` and database resets, `curl | sh`, secrets sent off the machine, cloud deletes, `sudo`, package publishes, prod deploys, and any `rm -rf` outside the project.
+- Default, plan and accept-edits modes behave as before.
+- New switches, in `<project>/.claude/eos.json` as `{"guard": "…"}` or `EOS_GUARD` in the env: `strict` always asks whatever the mode, `auto` treats every session as autonomous, `off` is unchanged.
+
+**Fewer false prompts in every mode.**
+- Each `rm -rf` in a compound command is judged on its own. `cd app; grep -n x src/a.ts; rm -rf .venv` used to ask because of the `;`; now it passes like the bare `rm -rf .venv` does.
+- Quoted paths, `2>/dev/null` and `|| true` no longer turn a routine cleanup into a prompt. `cd /tmp/x && rm -rf env` counts as a temp delete.
+- `.tox`, `.nox` and `htmlcov` join the routine cleanup list.
+
+**Guard fixes.** `rm -rf /tmp/../Users/you/code` slipped through the temp-path check and `rm -rf /tmp/*` passed; both ask now.
+
 ## 0.8.1 — 2026-11-29
 
 `/eos:learn` fixes from review:

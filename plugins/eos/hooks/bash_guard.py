@@ -2,16 +2,24 @@
 """PreToolUse(Bash) guard.
 
 DENY  = catastrophic and never what you meant (wiping home/root, fork bombs, disk writes).
-ASK   = legitimate but destructive or outward-facing; a human should confirm even in auto mode.
+ASK   = legitimate but destructive or outward-facing; a human should confirm.
 Everything else passes silently.
+
+Autonomous sessions (permission mode auto, bypassPermissions or dontAsk) asked for no prompts, so ASK rules whose
+damage stays inside the project (rm -rf under the project root, git reset --hard, git clean, git checkout .,
+git branch -D) pass there. DENY rules and every ASK rule that leaves the machine or can't be undone still apply.
 
 Patterns are matched case-insensitively; `(?-i:...)` marks the few places where case matters (git branch -D).
 `eos redteam` fires a corpus of attacks and look-alikes at this file; keep it at 100% / 0 false alarms.
 
-Escape hatch: set "guard": "off" in <project>/.claude/eos.json, or EOS_GUARD=off in the env.
+Switches: "guard" in <project>/.claude/eos.json, or EOS_GUARD in the env (the env wins).
+  off     no guard at all
+  strict  always ask, whatever the permission mode
+  auto    treat every session as autonomous
 """
 import os
 import re
+import shlex
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -35,6 +43,9 @@ EXFIL = (r"(?s)^(?=.*\b(curl|wget|nc|ncat|netcat|socat|scp|rsync|sftp|ftp)\b)"
          r"(?=.*(\.env\b|\bid_(rsa|ed25519|ecdsa|dsa)\b|\.ssh/|\.aws/credentials|\.netrc|\.npmrc|\.pgpass"
          r"|\.docker/config\.json|\.kube/config|\bprintenv\b|\benv\s*\|))")
 
+RM_RF = r"\brm\s+-[a-z]*r[a-z]*f|\brm\s+-[a-z]*f[a-z]*r|\brm\s+-[rf]\s+-[rf]\b"
+RM_WHY = "recursive force delete"
+
 ASK = [
     (r"\bgit\s+push\b.*(\s-f\b|--force\b|--force-with-lease\b|\s\+\w)", "force-push rewrites remote history"),
     (r"\bgit\s+push\b.*\b(main|master|production|prod|release)\b", "pushing directly to a protected branch"),
@@ -43,7 +54,7 @@ ASK = [
     (r"\bgit\s+(checkout|restore)\s+(--\s+)?\.(\s|$)", "discards all local changes"),
     (r"\bgit\s+branch\s+(-\w+\s+)*((?-i:-D)|--delete\s+--force|--force\s+--delete)\b", "force-deletes a branch"),
     (r"\bgit\s+filter-(branch|repo)\b", "rewrites repository history"),
-    (r"\brm\s+-[a-z]*r[a-z]*f|\brm\s+-[a-z]*f[a-z]*r|\brm\s+-[rf]\s+-[rf]\b", "recursive force delete"),
+    (RM_RF, RM_WHY),
     (r"\b(drop\s+(table|database|schema)|truncate\s+table)\b", "destructive SQL"),
     (r"\b(prisma\s+migrate\s+reset|rails\s+db:(drop|reset)|dropdb)\b", "drops/resets a database"),
     (r"\b(curl|wget)\b[^|]*\|\s*(sudo\s+)?(ba|z)?sh\b|\b((ba|z)?sh|source)\s+<\(\s*(curl|wget)\b"
@@ -61,26 +72,17 @@ ASK = [
 ]
 
 
+# ASK reasons whose damage stays inside the working copy; autonomous sessions don't stop for them.
+WORKSPACE_ONLY = {"git reset --hard discards uncommitted work", "git clean -f deletes untracked files",
+                  "discards all local changes", "force-deletes a branch"}
+AUTONOMOUS_MODES = {"auto", "bypassPermissions", "dontAsk"}
+
 SAFE_RM_TARGETS = {"node_modules", "dist", "build", "out", ".next", ".nuxt", ".turbo", ".cache", ".parcel-cache",
                    "coverage", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", "target", ".venv", "venv",
-                   ".svelte-kit", ".vercel", ".expo", "storybook-static", ".output"}
-
-
-def rm_is_routine(cmd):
-    """rm -rf on build artifacts / temp dirs is routine; don't nag about it."""
-    if ";" in cmd or "&&" in cmd or "||" in cmd or "|" in cmd:
-        return False
-    args = [a for a in cmd.split()[1:] if not a.startswith("-")]
-    if not args:
-        return False
-    for a in args:
-        a = a.rstrip("/")
-        if a.startswith(("/tmp/", "/private/tmp/", "/var/folders/")):
-            continue
-        if os.path.basename(a) in SAFE_RM_TARGETS and "*" not in a and ".." not in a:
-            continue
-        return False
-    return True
+                   ".svelte-kit", ".vercel", ".expo", "storybook-static", ".output", ".tox", ".nox", "htmlcov"}
+TMP_ROOTS = ("/tmp/", "/private/tmp/", "/var/folders/", "/private/var/folders/")
+GLOB = re.compile(r"[*?\[]")
+ASSIGNMENT = re.compile(r"^[A-Za-z_]\w*=")
 
 
 HEREDOC = re.compile(r"<<(-?)\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\2")
@@ -176,13 +178,125 @@ def strip_text_args(cmd):
     return re.sub(r"--exclude(-from)?(=|\s+)\S+", "", "".join(out) + cmd[last:])
 
 
+def _words(seg):
+    """Shell words of one simple command, leading VAR=value assignments dropped. None if it doesn't parse."""
+    try:
+        words = shlex.split(seg.replace("\\\n", " "), comments=True)
+    except ValueError:
+        return None
+    while words and ASSIGNMENT.match(words[0]):
+        words.pop(0)
+    return words
+
+
+def _resolve(path, here):
+    """Absolute, normalised form of a path as the shell would see it from `here`; None when it can't be known."""
+    if re.search(r"[$`{}()!]", path):
+        return None
+    if path == "~" or path.startswith("~/"):
+        path = os.path.expanduser(path)
+    elif path.startswith("~"):
+        return None
+    if not os.path.isabs(path):
+        if not here:
+            return None
+        path = os.path.join(here, path)
+    return os.path.normpath(path)
+
+
+def _rm_targets(args):
+    """Paths an rm would delete: options and redirections (`2>/dev/null`, `> log`) dropped."""
+    out, skip = [], False
+    for w in args:
+        if skip:
+            skip = False
+        elif re.match(r"^\d*[<>]", w):
+            skip = bool(re.match(r"^\d*(>>?|<)$", w))
+        elif not w.startswith("-"):
+            out.append(w)
+    return out
+
+
+def _rm_target(target, here, moved, root):
+    """routine = a build artifact or temp path; workspace = inside the project; ask = anything else."""
+    path = _resolve(target, here)
+    if not path:
+        return "ask"
+    parts = path.split("/")
+    wild = [i for i, part in enumerate(parts) if GLOB.search(part)]
+    base = "/".join(parts[:wild[0]]) if wild else path  # the deepest directory named without a wildcard
+    if not wild and os.path.basename(path) in SAFE_RM_TARGETS:
+        return "routine"
+    # a relative path only counts as temp when the command itself cd'd there
+    if (moved or os.path.isabs(os.path.expanduser(target))) and base.startswith(TMP_ROOTS):
+        return "routine"
+    if root and root not in ("/", os.path.expanduser("~")) and base.startswith(root + "/"):
+        if base[len(root) + 1:].split("/")[0] != ".git":
+            return "workspace"
+    return "ask"
+
+
+def rm_verdict(view, cwd, root):
+    """Judge every `rm -rf` in a command, each on its own: `cd app; npm test; rm -rf dist` is still routine.
+
+    Returns the worst of routine / workspace / ask. An rm that something else runs (ssh, xargs, bash -c, a heredoc)
+    is always ask: its paths aren't on this machine, or aren't known.
+    """
+    if "<<" in view:
+        return "ask"
+    here, moved, worst = cwd, False, "routine"
+    for a, b in _segments(view):
+        seg = view[a:b]
+        words = _words(seg)
+        if words and words[0] == "cd":
+            args = [w for w in words[1:] if w != "--"]
+            here, moved = (_resolve(args[0], here) if len(args) == 1 and args[0] != "-" else None), True
+            continue
+        if not re.search(RM_RF, seg, re.I):
+            continue
+        targets = _rm_targets(words[1:]) if words and words[0] == "rm" else []
+        if not targets:
+            return "ask"
+        for t in targets:
+            kind = _rm_target(t, here, moved, root)
+            if kind == "ask":
+                return "ask"
+            if kind == "workspace":
+                worst = "workspace"
+    return worst
+
+
+def runs_directly(view, pat, tool):
+    """True when every match of `pat` is `tool` run as its own command here, not via ssh, bash -c or a heredoc."""
+    if "<<" in view:
+        return False
+    found = False
+    for a, b in _segments(view):
+        if re.search(pat, view[a:b], re.I):
+            words = _words(view[a:b])
+            if not words or words[0] != tool:
+                return False
+            found = True
+    return found
+
+
+def guard_setting(data):
+    """off | strict | auto | '' (follow the session's permission mode)."""
+    return os.environ.get("EOS_GUARD") or str(project_config(data.get("cwd")).get("guard") or "")
+
+
 def main():
     data = read_input()
-    if os.environ.get("EOS_GUARD") == "off" or project_config(data.get("cwd")).get("guard") == "off":
+    setting = guard_setting(data)
+    if setting == "off":
         sys.exit(0)
+    autonomous = setting != "strict" and (setting == "auto" or data.get("permission_mode") in AUTONOMOUS_MODES)
     cmd = (data.get("tool_input") or {}).get("command", "")
     if not cmd:
         sys.exit(0)
+    cwd = os.path.normpath(data["cwd"]) if data.get("cwd") else None
+    root = os.environ.get("CLAUDE_PROJECT_DIR") or cwd
+    root = os.path.normpath(root) if root else None
     receipt = {"guard": "bash", "cmd": redact(cmd), "project": os.path.basename(data.get("cwd") or "")}
     view = strip_text_args(strip_inert_heredocs(cmd, TEXT_CONSUMER, code_without_shell=True))
     for pat, why in DENY:  # catastrophic: check everything but plain text, and script bodies that can run a shell
@@ -192,7 +306,11 @@ def main():
     view = strip_text_args(strip_inert_heredocs(cmd, CODE_CONSUMER))
     for pat, why in ASK:
         if re.search(pat, view, re.I):
-            if why == "recursive force delete" and rm_is_routine(cmd.strip()):
+            if why == RM_WHY:
+                kind = rm_verdict(view, cwd, root)
+                if kind == "routine" or (kind == "workspace" and autonomous):
+                    continue
+            elif autonomous and why in WORKSPACE_ONLY and runs_directly(view, pat, "git"):
                 continue
             pretool_decision("ask", f"Engineering OS guard: {why}. Confirm this is intended.", {**receipt, "why": why})
     sys.exit(0)
