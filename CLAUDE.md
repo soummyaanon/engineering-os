@@ -29,6 +29,7 @@ These apply in every project. A project's own CLAUDE.md wins where they conflict
 ## Git
 
 - Work on a branch, not main. Small, focused commits with conventional messages (`feat:`, `fix:`, `refactor:`…).
+- No AI attribution in commits or PRs: no `Co-Authored-By: Claude` trailer, no "Generated with Claude Code" line, no model or tool name.
 - Commit or push only when asked. Never force-push, rewrite shared history, or skip hooks (`--no-verify`) without explicit approval.
 
 ## Security
