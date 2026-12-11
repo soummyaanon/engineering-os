@@ -187,7 +187,7 @@
         "aws/agent-toolkit-for-aws@architect-for-startups",
         "microsoft/azure-skills@azure-diagnostics",
         "microsoft/azure-skills@azure-kubernetes",
-        "microsoft/azure-skills@python-appservice-deploy",
+        "microsoft/azure-skills@azure-appservice-deploy",
         "cloudflare/skills@workers-best-practices",
         "firebase/agent-skills@firebase-hosting-basics",
         "netlify/context-and-tools@netlify-deploy",

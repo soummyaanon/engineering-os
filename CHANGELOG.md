@@ -18,6 +18,8 @@ Update any time with `eos update` (or re-run the install command). Claude Code t
 
 **Guard fixes.** `rm -rf /tmp/../Users/you/code` slipped through the temp-path check and `rm -rf /tmp/*` passed; both ask now.
 
+**Registry.** Microsoft renamed `python-appservice-deploy` to `azure-appservice-deploy` and widened it to Node.js, .NET, Java and PHP; the registry and `/eos:deploy` follow.
+
 ## 0.8.1 — 2026-11-29
 
 `/eos:learn` fixes from review:

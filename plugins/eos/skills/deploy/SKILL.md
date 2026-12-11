@@ -18,7 +18,7 @@ Check first: `vercel.json`, `.vercel/`, `wrangler.toml`, `firebase.json`, `netli
 | Next.js / React / static frontend, fast previews | **Vercel** | `deploy-to-vercel`; `vercel-optimize` for cost/perf; `vercel-cli-with-tokens` for CI |
 | Edge APIs, global low latency, cheap | **Cloudflare Workers** | `workers-best-practices` |
 | Full control, enterprise, existing AWS account | **AWS** | `aws-cdk` (infrastructure as code), `aws-deployment` (CodePipeline/CodeBuild CI/CD); `aws-serverless`, `aws-containers`, `aws-iam`, `aws-amplify` on demand; `architect-for-startups` for a first design |
-| Microsoft shop, Entra ID, existing Azure subscription | **Azure** | `azure-prepare` → `azure-validate` → `azure-deploy` (Azure Developer CLI / azd workflow); `python-appservice-deploy` for code-only Python deploys; `azure-diagnostics` when it breaks |
+| Microsoft shop, Entra ID, existing Azure subscription | **Azure** | `azure-prepare` → `azure-validate` → `azure-deploy` (Azure Developer CLI / azd workflow); `azure-appservice-deploy` for code-only deploys to App Service (Python, Node.js, .NET, Java, PHP); `azure-diagnostics` when it breaks |
 | Simple container or long-running service, minimal ops | **Railway** / Render / Fly | `use-railway` |
 | Firebase / mobile backend | **Firebase** | `firebase-hosting-basics` |
 | Static site with forms/functions | **Netlify** | `netlify-deploy` |
