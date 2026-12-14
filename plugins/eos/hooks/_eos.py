@@ -23,6 +23,23 @@ def project_config(cwd):
         return {}
 
 
+AUTONOMOUS_MODES = {"auto", "bypassPermissions", "dontAsk"}
+
+
+def guard_setting(data):
+    """off | strict | auto | '' (follow the session's permission mode). EOS_GUARD in the env beats eos.json."""
+    return os.environ.get("EOS_GUARD") or str(project_config(data.get("cwd")).get("guard") or "")
+
+
+def autonomous(data):
+    """True when the session asked for no prompts, so the guards must not ask (a hook's "ask" overrides the mode).
+
+    Auto, bypass-permissions and don't-ask sessions, or {"guard": "auto"}; {"guard": "strict"} keeps the prompts.
+    """
+    setting = guard_setting(data)
+    return setting != "strict" and (setting == "auto" or data.get("permission_mode") in AUTONOMOUS_MODES)
+
+
 def eos_home():
     """Locate the engineering-os repo (for registry etc). Works when the plugin is symlinked from the repo."""
     env = os.environ.get("EOS_HOME")

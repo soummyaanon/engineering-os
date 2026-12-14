@@ -3,13 +3,14 @@
 
 Writes into .env* files are allowed (that is where secrets belong) but writes of secrets
 anywhere else trigger an "ask". Placeholders like sk-xxx / YOUR_KEY are ignored.
+Silent in autonomous sessions (auto, bypassPermissions, dontAsk) unless {"guard": "strict"}, like the bash guard.
 """
 import os
 import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _eos import project_config, pretool_decision, read_input  # noqa: E402
+from _eos import autonomous, project_config, pretool_decision, read_input  # noqa: E402
 
 PATTERNS = [
     (r"-----BEGIN (RSA |EC |OPENSSH |DSA |PGP )?PRIVATE KEY-----", "a private key"),
@@ -28,7 +29,7 @@ PLACEHOLDER = re.compile(r"(x{6,}|your[_-]?(api[_-]?)?key|example|placeholder|du
 
 def main():
     data = read_input()
-    if project_config(data.get("cwd")).get("secret_guard") == "off":
+    if project_config(data.get("cwd")).get("secret_guard") == "off" or autonomous(data):
         sys.exit(0)
     ti = data.get("tool_input") or {}
     path = ti.get("file_path", "")

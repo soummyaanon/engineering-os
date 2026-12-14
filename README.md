@@ -85,7 +85,7 @@ Or paste [this prompt](https://eos.bixai.dev/prompt) into any agent and it insta
 | 📦 **162 vetted skills** | 85 installed by default, 77 more on demand with `eos enable <area>`. Official vendor or top author, ≥1K installs, not redundant. |
 | 📊 **`eos score`** | Grades any Claude Code setup (A+ to F) with the fixes that matter most. Shareable card and README badge. |
 | 🧾 **`eos receipts`** | Every risky action the guards caught, with secrets redacted: *"This week my agent tried 4 risky things, all caught before they ran."* `--card` / `--share` to post it. |
-| 🛡️ **Guards that run on every command** | Blocks `rm -rf ~`-class disasters. Asks before force-push, pushing to main, `reset --hard`, `DROP TABLE`, `curl \| sh`, publish and prod deploys. Stops real API keys landing in source. Works in auto mode. |
+| 🛡️ **Guards that run on every command** | Blocks `rm -rf ~`-class disasters. Asks before force-push, pushing to main, `reset --hard`, `DROP TABLE`, `curl \| sh`, publish and prod deploys. Stops real API keys landing in source. In auto mode it never prompts and only blocks the disasters. |
 | 🔎 **Stack-aware sessions** | Detects Next.js, Prisma, Supabase, FastAPI, the Anthropic SDK and more, and points the agent at the right playbook. Suggests the matching skill pack when your stack has one. |
 | 🔔 **Update notices** | Claude Code tells you when a new version ships. `eos update` pulls it. |
 | 📜 **Working rules** | Understand before changing, smallest correct change, evidence before "done", never force-push unasked — loaded in every project. |
@@ -127,8 +127,8 @@ Or just ask your agent: `/eos:add stripe webhooks`. Mention a technology it has 
 
 | Hook | Does | Off switch |
 |---|---|---|
-| bash-guard | Blocks catastrophic commands; asks before risky ones (force-push, `curl \| sh`, secrets sent off the machine, prod deploys); lets `rm -rf node_modules` through. In auto, bypass-permissions and don't-ask sessions it also lets through what stays inside the project (`rm -rf src/generated`, `git reset --hard`), and keeps asking about everything that leaves the machine. Stops all 51 `eos redteam` attacks with no false alarms. Logs a redacted receipt. | `EOS_GUARD=off` or `{"guard":"off"}`; `strict` always asks, `auto` never asks about in-project changes |
-| secret-guard | Asks before real-looking keys / private keys / DB passwords go into source (`.env` allowed). Receipts record the key type and file name, never the key. | `{"secret_guard":"off"}` |
+| bash-guard | Blocks catastrophic commands; asks before risky ones (force-push, `curl \| sh`, secrets sent off the machine, prod deploys); lets `rm -rf node_modules` through. In auto, bypass-permissions and don't-ask sessions it never asks (you chose no prompts; in auto mode Claude Code's own classifier still reviews what leaves the machine) and only the catastrophic blocks apply. Stops all 51 `eos redteam` attacks with no false alarms. Logs a redacted receipt. | `EOS_GUARD=off` or `{"guard":"off"}`; `strict` asks in every mode, auto included; `auto` never asks in any mode |
+| secret-guard | Asks before real-looking keys / private keys / DB passwords go into source (`.env` allowed). Silent in auto, bypass-permissions and don't-ask sessions unless `strict`. Receipts record the key type and file name, never the key. | `{"secret_guard":"off"}` |
 | receipts | Local log at `~/.claude/eos-receipts.jsonl` that `eos receipts` reads. Never uploaded. | `EOS_RECEIPTS=off` |
 | session-brief | Stack detection, playbook routing, skill-pack and update notices, stack technologies with no skill | `EOS_UPDATE_CHECK=off` (updates only) |
 | learn-nudge | When a prompt names a technology no installed skill covers, tells the agent to run `/eos:learn` (once per session; never again once the project's CLAUDE.md records a decision) | `EOS_LEARN=off` or `{"learn":"off"}` |
