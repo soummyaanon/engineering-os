@@ -193,7 +193,7 @@ def install_community(pairs):
         return
     for repo, skills in by_repo.items():
         print(f"  fetching {repo}: {', '.join(skills)}")
-        r = run(["npx", "-y", "skills", "add", repo, "--skill", *skills, "-g", "-a", "claude-code", "-y"], quiet=True)
+        r = run(["npx", "-y", "skills", "add", repo, "--full-depth", "--skill", *skills, "-g", "-a", "claude-code", "-y"], quiet=True)
         for s in skills:
             (ok if skill_installed(s) else err)(f"{s} ({repo})")
         if r is not None and r.returncode != 0:
@@ -245,7 +245,7 @@ def install_for_agent(a, reg):
         repo, skill = parse_entry(e)
         by_repo[repo].append(skill)
     for repo, skills in by_repo.items():
-        r = run(["npx", "-y", "skills", "add", repo, "--skill", *skills, "-g", "-a", agent, "-y"], quiet=True)
+        r = run(["npx", "-y", "skills", "add", repo, "--full-depth", "--skill", *skills, "-g", "-a", agent, "-y"], quiet=True)
         (ok if r and r.returncode == 0 else warn)(f"{repo}: {', '.join(skills)}")
     head("3. Global rules")
     target = RULES_FILES.get(agent)
@@ -522,7 +522,7 @@ def cmd_verify(_a):
     ansi = re.compile(r"\x1b\[[0-9;?]*[a-zA-Z]")
     missing = []
     for repo, skills in sorted(by_repo.items()):
-        r = run(["npx", "-y", "skills", "add", repo, "-l"], quiet=True, timeout=180)
+        r = run(["npx", "-y", "skills", "add", repo, "-l", "--full-depth"], quiet=True, timeout=180)
         text = ansi.sub("", (r.stdout + r.stderr) if r else "")
         found = set(re.findall(r"^\W*\s{3,}([a-z0-9][a-z0-9._-]+)\s*$", text, re.M))
         gone = sorted(s for s in skills if s not in found)
