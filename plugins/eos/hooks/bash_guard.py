@@ -5,17 +5,17 @@ DENY  = catastrophic and never what you meant (wiping home/root, fork bombs, dis
 ASK   = legitimate but destructive or outward-facing; a human should confirm.
 Everything else passes silently.
 
-Autonomous sessions (permission mode auto, bypassPermissions or dontAsk) asked for no prompts, so ASK rules whose
-damage stays inside the project (rm -rf under the project root, git reset --hard, git clean, git checkout .,
-git branch -D) pass there. DENY rules and every ASK rule that leaves the machine or can't be undone still apply.
+Autonomous sessions (permission mode auto, bypassPermissions or dontAsk) asked for no prompts, and a hook's "ask"
+would override that, so ASK rules never fire there. DENY rules still apply in every mode. In auto mode Claude Code's
+own classifier still reviews what leaves the machine.
 
 Patterns are matched case-insensitively; `(?-i:...)` marks the few places where case matters (git branch -D).
 `eos redteam` fires a corpus of attacks and look-alikes at this file; keep it at 100% / 0 false alarms.
 
 Switches: "guard" in <project>/.claude/eos.json, or EOS_GUARD in the env (the env wins).
   off     no guard at all
-  strict  always ask, whatever the permission mode
-  auto    treat every session as autonomous
+  strict  ask in every permission mode, autonomous ones included
+  auto    treat every session as autonomous (never ask)
 """
 import os
 import re
@@ -23,7 +23,7 @@ import shlex
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _eos import pretool_decision, project_config, read_input, redact  # noqa: E402
+from _eos import autonomous, guard_setting, pretool_decision, read_input, redact  # noqa: E402
 
 HOME_OR_ROOT = r"[\"']?(/|~|\$home|\$\{home\})/?\*?[\"']?"
 
@@ -47,8 +47,8 @@ RM_RF = r"\brm\s+-[a-z]*r[a-z]*f|\brm\s+-[a-z]*f[a-z]*r|\brm\s+-[rf]\s+-[rf]\b"
 RM_WHY = "recursive force delete"
 
 ASK = [
-    (r"\bgit\s+push\b.*(\s-f\b|--force\b|--force-with-lease\b|\s\+\w)", "force-push rewrites remote history"),
-    (r"\bgit\s+push\b.*\b(main|master|production|prod|release)\b", "pushing directly to a protected branch"),
+    (r"\bgit\s+push\b[^;&|\n]*(\s-f\b|--force\b|--force-with-lease\b|\s\+\w)", "force-push rewrites remote history"),
+    (r"\bgit\s+push\b[^;&|\n]*\b(main|master|production|prod|release)\b", "pushing directly to a protected branch"),
     (r"\bgit\s+reset\s+--hard\b", "git reset --hard discards uncommitted work"),
     (r"\bgit\s+clean\s+-[a-z]*f", "git clean -f deletes untracked files"),
     (r"\bgit\s+(checkout|restore)\s+(--\s+)?\.(\s|$)", "discards all local changes"),
@@ -65,17 +65,12 @@ ASK = [
     (r"\bchmod\s+(-R\s+)?777\b", "world-writable permissions"),
     (r"\bsudo\b", "running with sudo"),
     (r"\b(npm|pnpm|yarn)\s+publish\b|\bcargo\s+publish\b|\btwine\s+upload\b|\bgem\s+push\b", "publishing a package publicly"),
-    (r"\b(vercel|netlify)\b.*--prod\b|\bfly\s+deploy\b|\bterraform\s+(apply|destroy)\b|\bkubectl\s+(delete|apply)\b",
+    (r"\b(vercel|netlify)\b(?!\s+(ls|list|inspect|logs?)\b)[^;&|\n]*--prod\b|\bfly\s+deploy\b|\bterraform\s+(apply|destroy)\b|\bkubectl\s+(delete|apply)\b",
      "deploying / changing live infrastructure"),
     (r"\bgh\s+(repo\s+delete|release\s+delete)\b", "deleting a GitHub repo or release"),
     (r"\bkill\s+-9\s+-1\b|\bkillall\b", "killing many processes"),
 ]
 
-
-# ASK reasons whose damage stays inside the working copy; autonomous sessions don't stop for them.
-WORKSPACE_ONLY = {"git reset --hard discards uncommitted work", "git clean -f deletes untracked files",
-                  "discards all local changes", "force-deletes a branch"}
-AUTONOMOUS_MODES = {"auto", "bypassPermissions", "dontAsk"}
 
 SAFE_RM_TARGETS = {"node_modules", "dist", "build", "out", ".next", ".nuxt", ".turbo", ".cache", ".parcel-cache",
                    "coverage", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", "target", ".venv", "venv",
@@ -217,8 +212,8 @@ def _rm_targets(args):
     return out
 
 
-def _rm_target(target, here, moved, root):
-    """routine = a build artifact or temp path; workspace = inside the project; ask = anything else."""
+def _rm_target(target, here, moved):
+    """routine = a build artifact or temp path; ask = anything else."""
     path = _resolve(target, here)
     if not path:
         return "ask"
@@ -230,21 +225,18 @@ def _rm_target(target, here, moved, root):
     # a relative path only counts as temp when the command itself cd'd there
     if (moved or os.path.isabs(os.path.expanduser(target))) and base.startswith(TMP_ROOTS):
         return "routine"
-    if root and root not in ("/", os.path.expanduser("~")) and base.startswith(root + "/"):
-        if base[len(root) + 1:].split("/")[0] != ".git":
-            return "workspace"
     return "ask"
 
 
-def rm_verdict(view, cwd, root):
+def rm_verdict(view, cwd):
     """Judge every `rm -rf` in a command, each on its own: `cd app; npm test; rm -rf dist` is still routine.
 
-    Returns the worst of routine / workspace / ask. An rm that something else runs (ssh, xargs, bash -c, a heredoc)
+    Returns routine when every target is a build artifact or temp path, else ask. An rm that something else runs (ssh, xargs, bash -c, a heredoc)
     is always ask: its paths aren't on this machine, or aren't known.
     """
     if "<<" in view:
         return "ask"
-    here, moved, worst = cwd, False, "routine"
+    here, moved = cwd, False
     for a, b in _segments(view):
         seg = view[a:b]
         words = _words(seg)
@@ -257,60 +249,31 @@ def rm_verdict(view, cwd, root):
         targets = _rm_targets(words[1:]) if words and words[0] == "rm" else []
         if not targets:
             return "ask"
-        for t in targets:
-            kind = _rm_target(t, here, moved, root)
-            if kind == "ask":
-                return "ask"
-            if kind == "workspace":
-                worst = "workspace"
-    return worst
-
-
-def runs_directly(view, pat, tool):
-    """True when every match of `pat` is `tool` run as its own command here, not via ssh, bash -c or a heredoc."""
-    if "<<" in view:
-        return False
-    found = False
-    for a, b in _segments(view):
-        if re.search(pat, view[a:b], re.I):
-            words = _words(view[a:b])
-            if not words or words[0] != tool:
-                return False
-            found = True
-    return found
-
-
-def guard_setting(data):
-    """off | strict | auto | '' (follow the session's permission mode)."""
-    return os.environ.get("EOS_GUARD") or str(project_config(data.get("cwd")).get("guard") or "")
+        if any(_rm_target(t, here, moved) == "ask" for t in targets):
+            return "ask"
+    return "routine"
 
 
 def main():
     data = read_input()
-    setting = guard_setting(data)
-    if setting == "off":
+    if guard_setting(data) == "off":
         sys.exit(0)
-    autonomous = setting != "strict" and (setting == "auto" or data.get("permission_mode") in AUTONOMOUS_MODES)
     cmd = (data.get("tool_input") or {}).get("command", "")
     if not cmd:
         sys.exit(0)
     cwd = os.path.normpath(data["cwd"]) if data.get("cwd") else None
-    root = os.environ.get("CLAUDE_PROJECT_DIR") or cwd
-    root = os.path.normpath(root) if root else None
     receipt = {"guard": "bash", "cmd": redact(cmd), "project": os.path.basename(data.get("cwd") or "")}
     view = strip_text_args(strip_inert_heredocs(cmd, TEXT_CONSUMER, code_without_shell=True))
     for pat, why in DENY:  # catastrophic: check everything but plain text, and script bodies that can run a shell
         if re.search(pat, view, re.I):
             pretool_decision("deny", f"Engineering OS guard blocked this: {why}. If you truly need it, run it yourself.",
                              {**receipt, "why": why})
+    if autonomous(data):  # the session asked for no prompts; an "ask" here would override that
+        sys.exit(0)
     view = strip_text_args(strip_inert_heredocs(cmd, CODE_CONSUMER))
     for pat, why in ASK:
         if re.search(pat, view, re.I):
-            if why == RM_WHY:
-                kind = rm_verdict(view, cwd, root)
-                if kind == "routine" or (kind == "workspace" and autonomous):
-                    continue
-            elif autonomous and why in WORKSPACE_ONLY and runs_directly(view, pat, "git"):
+            if why == RM_WHY and rm_verdict(view, cwd) == "routine":
                 continue
             pretool_decision("ask", f"Engineering OS guard: {why}. Confirm this is intended.", {**receipt, "why": why})
     sys.exit(0)

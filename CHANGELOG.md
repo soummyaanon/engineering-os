@@ -2,6 +2,20 @@
 
 Update any time with `eos update` (or re-run the install command). Claude Code tells you when a new version is out.
 
+## 0.10.0 — 2026-12-15
+
+**Auto mode means no prompts.** In auto, bypass-permissions and don't-ask sessions the guards no longer ask about anything. 0.9.0 still asked about pushes to main, ssh and scp, `sudo`, deploys, publishes and `rm -rf` outside the project, and a hook's "ask" overrides the session's mode, so auto sessions kept stopping for approval.
+- In those modes the bash guard and the secret guard now stay silent. In auto mode Claude Code's own classifier still reviews actions that leave the machine.
+- Still blocked in every mode: wiping home or `/`, fork bombs, raw disk writes.
+- Default, plan and accept-edits modes still ask, as before.
+- `{"guard": "strict"}` (or `EOS_GUARD=strict`) keeps the prompts in every mode, the secret guard's included. `auto` now means "never ask", whatever the mode.
+
+**Fewer false prompts in every mode.**
+- The push-to-main and force-push rules look only at the command that pushes. `git checkout main && git pull && git push origin my-branch` and `git log origin/main..HEAD; git push` no longer count as pushing to main. `git push origin main 2>&1 | tail` still asks.
+- `vercel ls --prod` (and `list`, `inspect`, `logs`) is read-only and no longer counts as a prod deploy.
+
+**Registry.** `skills` CLI 1.11 lists only the skills a repo's own manifest names, which hid three Better Auth skills (email and password, organization, two-factor) from `eos install` and `eos verify`. eos now passes `--full-depth`, so every registry skill is found again.
+
 ## 0.9.0 — 2026-12-11
 
 **The bash guard stops interrupting autonomous sessions.** If you run Claude Code in auto, bypass-permissions or don't-ask mode, you asked for no prompts, and the guard now respects that for anything whose damage stays inside the project:
