@@ -14,6 +14,8 @@ Update any time with `eos update` (or re-run the install command). Claude Code t
 - The push-to-main and force-push rules look only at the command that pushes. `git checkout main && git pull && git push origin my-branch` and `git log origin/main..HEAD; git push` no longer count as pushing to main. `git push origin main 2>&1 | tail` still asks.
 - `vercel ls --prod` (and `list`, `inspect`, `logs`) is read-only and no longer counts as a prod deploy.
 
+**Registry.** `skills` CLI 1.11 lists only the skills a repo's own manifest names, which hid three Better Auth skills (email and password, organization, two-factor) from `eos install` and `eos verify`. eos now passes `--full-depth`, so every registry skill is found again.
+
 ## 0.9.0 — 2026-12-11
 
 **The bash guard stops interrupting autonomous sessions.** If you run Claude Code in auto, bypass-permissions or don't-ask mode, you asked for no prompts, and the guard now respects that for anything whose damage stays inside the project:
