@@ -81,7 +81,7 @@ Or paste [this prompt](https://eos.bixai.dev/prompt) into any agent and it insta
 
 | | |
 |---|---|
-| 🧭 **11 playbooks** | `/eos:frontend` `/eos:backend` `/eos:ai` `/eos:evals` `/eos:deploy` `/eos:reverse` `/eos:research` `/eos:gtm`, plus `/eos:map` (which skill for this task?), `/eos:add` (grow the harness) and `/eos:learn` (mention a stack it doesn't know: it finds, vets and adds the best skill, then remembers the choice in your CLAUDE.md). Each one knows the best specialist skills and the bar for "done". |
+| 🧭 **12 playbooks** | `/eos:frontend` `/eos:backend` `/eos:ai` `/eos:evals` `/eos:deploy` `/eos:reverse` `/eos:research` `/eos:gtm`, plus `/eos:map` (which skill for this task?), `/eos:add` (grow the harness), `/eos:security` (review, diff, fix, threat model, dependency, tests and AI agents; runs only when you type it) and `/eos:learn` (mention a stack it doesn't know: it finds, vets and adds the best skill, then remembers the choice in your CLAUDE.md). Each one knows the best specialist skills and the bar for "done". |
 | 📦 **162 vetted skills** | 85 installed by default, 77 more on demand with `eos enable <area>`. Official vendor or top author, ≥1K installs, not redundant. |
 | 📊 **`eos score`** | Grades any Claude Code setup (A+ to F) with the fixes that matter most. Shareable card and README badge. |
 | 🧾 **`eos receipts`** | Every risky action the guards caught, with secrets redacted: *"This week my agent tried 4 risky things, all caught before they ran."* `--card` / `--share` to post it. |
