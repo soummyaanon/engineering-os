@@ -13,7 +13,7 @@ To see what's actually installed right now: `/eos:status` (or `eos status` in a 
 
 ## Engineering OS commands
 
-`/eos:map <task>` which skill to use · `/eos:add <need>` grow the harness · `/eos:learn <tech>` add the best skill for a technology · `/eos:status` health · `/eos:setup` one-time setup (marketplace installs)
+`/eos:map <task>` which skill to use · `/eos:add <need>` grow the harness · `/eos:learn <tech>` add the best skill for a technology · `/eos:security <task>` security review, diff, fix, threat model, dependency, tests, AI agents (you type it; it never auto-loads) · `/eos:status` health · `/eos:setup` one-time setup (marketplace installs)
 Playbooks: `/eos:frontend` `/eos:backend` `/eos:ai` `/eos:evals` `/eos:deploy` `/eos:reverse` `/eos:gtm` `/eos:research`
 
 ## Process — how to work
@@ -28,6 +28,7 @@ Playbooks: `/eos:frontend` `/eos:backend` `/eos:ai` `/eos:evals` `/eos:deploy` `
 | Reviewing a diff / PR | `code-review`, `superpowers:requesting-code-review`, `engineering:code-review` |
 | Cleaning up code you just wrote | `simplify` |
 | Security review of changes | `security-review`, `security-and-hardening` |
+| Repo-wide security review, threat model, dependency advisory, security tests, security of AI agents / MCP servers / agent config | suggest the user type `/eos:security <task>` (user-invoked only) |
 | Guided feature in unfamiliar codebase | `feature-dev:feature-dev` |
 | Parallel independent work | `superpowers:dispatching-parallel-agents`, `superpowers:using-git-worktrees` |
 | Finishing a branch | `superpowers:finishing-a-development-branch` |

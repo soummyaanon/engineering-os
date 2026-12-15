@@ -2,6 +2,14 @@
 
 Update any time with `eos update` (or re-run the install command). Claude Code tells you when a new version is out.
 
+## 0.11.0 — 2026-12-16
+
+**New: `/eos:security <task>`.** Seven security workflows for the repo you're in: `review` (whole repo), `diff` (current branch against a base), `fix` (one reviewed finding, with a regression test), `threat-model`, `dependency` (is this advisory reachable here?) `tests` (strengthen the security tests) and `agents` (every AI agent in the repo: coding-agent config, MCP servers, LLM app agents, multi-agent code, browser and shell agents, agents in CI; for agents built on any SDK it traces each tool, such as a shell tool, for ways to leak secrets or data), or `all` to run them in order.
+- It runs only when you type it. The agent never loads it on its own.
+- Findings are tested before they are called confirmed: each review runs the repo's local tests, labels findings confirmed, likely or hypothesis, and ends with the checks it ran.
+- Works in any coding agent, not only Claude Code.
+- Only `fix` and `tests` change files. Nothing is committed, pushed, deployed or posted, and nothing outside the repo is scanned.
+
 ## 0.10.0 — 2026-12-15
 
 **Auto mode means no prompts.** In auto, bypass-permissions and don't-ask sessions the guards no longer ask about anything. 0.9.0 still asked about pushes to main, ssh and scp, `sudo`, deploys, publishes and `rm -rf` outside the project, and a hook's "ask" overrides the session's mode, so auto sessions kept stopping for approval.
