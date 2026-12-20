@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Notification hook: macOS desktop notification when Claude needs you. Disable with EOS_NOTIFY=off."""
+"""Notification hook: macOS desktop notification when Claude needs you. OPT-IN: set EOS_NOTIFY=on.
+
+Off by default: Claude Code already signals when it needs you, and a second ping on every
+permission prompt and idle wait was noise.
+"""
 import os
 import subprocess
 import sys
@@ -9,7 +13,7 @@ from _eos import read_input  # noqa: E402
 
 
 def main():
-    if os.environ.get("EOS_NOTIFY") == "off" or sys.platform != "darwin":
+    if os.environ.get("EOS_NOTIFY", "").lower() != "on" or sys.platform != "darwin":
         sys.exit(0)
     data = read_input()
     msg = (data.get("message") or "Claude needs your attention").replace('"', "'")[:180]

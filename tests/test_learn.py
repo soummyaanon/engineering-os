@@ -235,6 +235,14 @@ def test_brief_skips_recorded_and_off():
     assert "/eos:learn" not in brief(proj, home)
 
 
+def test_brief_puts_claude_codes_own_skills_first():
+    proj, home = tmpdir(), tmpdir()
+    assert "`security-review` first" in brief(proj, home)
+    assert "frontend-design" not in brief(proj, home)
+    write(os.path.join(proj, "package.json"), json.dumps({"dependencies": {"react": "19"}}))
+    assert "load `frontend-design` first" in brief(proj, home), brief(proj, home)
+
+
 # ---------- Deferred minors from the final review ----------
 
 def test_hook_names_every_command():

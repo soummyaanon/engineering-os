@@ -29,7 +29,7 @@ Backend bugs are expensive because they corrupt data, leak data, or fail silentl
 | FastAPI | `fastapi` |
 | Auth (sessions, OAuth, 2FA, orgs/teams, email+password) | `better-auth-best-practices`, `better-auth-security-best-practices`, `create-auth`, `two-factor-authentication-best-practices`, `organization-best-practices`, `email-and-password-best-practices` |
 | Payments, subscriptions, webhooks | `stripe-best-practices` (Stripe's own) |
-| Hardening, OWASP, dependency risk | `security-and-hardening`, then `security-review` on the diff; `api-security-testing` on demand |
+| Hardening, OWASP, dependency risk | `security-review` (Claude Code's own) on the diff, always first; then on demand: `security-and-hardening`, `api-security-testing` |
 | Firebase (auth, Firestore) | `firebase-basics`, `firebase-auth-basics` (on demand) |
 | Logging, metrics, tracing, alerts | `observability-and-instrumentation` |
 | Containers | `multi-stage-dockerfile` |

@@ -144,10 +144,13 @@ def main():
         books = [PLAYBOOKS[d] for d in ("frontend", "backend", "ai", "deploy", "gtm", "research") if d in domains]
         if books:
             lines.append("Relevant playbooks (load before domain work): " + ", ".join(books) + ".")
+        if "frontend" in domains:
+            lines.append("UI work: load `frontend-design` first, every time; other design skills on demand.")
     else:
         lines.append("No project stack detected (not a code repo, or a new one).")
     lines.append("Route any task through the `eos:map` skill map when unsure which skill fits. "
-                 "Shipping: eos:deploy. Non-code domains: eos:gtm, eos:research, eos:reverse.")
+                 "Shipping: eos:deploy. Non-code domains: eos:gtm, eos:research, eos:reverse. "
+                 "Security checks: `security-review` first; other security skills on demand.")
     home = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude")
     try:
         rules_on = "engineering-os" in open(os.path.join(home, "CLAUDE.md")).read()

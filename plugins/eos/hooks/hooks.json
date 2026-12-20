@@ -1,5 +1,5 @@
 {
-  "description": "Engineering OS core hooks: session briefing, eos learn nudges, destructive-command guard, secret guard, opt-in autoformat, desktop notifications.",
+  "description": "Engineering OS core hooks: session briefing, eos learn nudges, destructive-command guard, secret guard, opt-in autoformat, opt-in desktop notifications.",
   "hooks": {
     "SessionStart": [
       {

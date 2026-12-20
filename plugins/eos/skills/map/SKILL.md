@@ -27,7 +27,7 @@ Playbooks: `/eos:frontend` `/eos:backend` `/eos:ai` `/eos:evals` `/eos:deploy` `
 | About to say "done" | `superpowers:verification-before-completion` |
 | Reviewing a diff / PR | `code-review`, `superpowers:requesting-code-review`, `engineering:code-review` |
 | Cleaning up code you just wrote | `simplify` |
-| Security review of changes | `security-review`, `security-and-hardening` |
+| Security review of changes | `security-review` (Claude Code's own) always first; then on demand: `security-and-hardening` |
 | Repo-wide security review, threat model, dependency advisory, security tests, security of AI agents / MCP servers / agent config | suggest the user type `/eos:security <task>` (user-invoked only) |
 | Guided feature in unfamiliar codebase | `feature-dev:feature-dev` |
 | Parallel independent work | `superpowers:dispatching-parallel-agents`, `superpowers:using-git-worktrees` |
@@ -37,7 +37,7 @@ Playbooks: `/eos:frontend` `/eos:backend` `/eos:ai` `/eos:evals` `/eos:deploy` `
 
 | Domain | Playbook | Notable specialists |
 |---|---|---|
-| Frontend / UI / design | `eos:frontend` | `frontend-design:frontend-design`, `vercel-react-best-practices`, `nextjs-app-router-patterns`, `shadcn`, `tailwind-design-system`, `web-design-guidelines`, `accessibility`, `impeccable` (critique, audit, polish, typeset, animate…), `ui-ux-pro-max`, `design-system`, `design-taste-frontend`, `gsap-core`, `animation-vocabulary`, `vitest`, `e2e-testing-patterns`, `anatomy`, `dataviz` |
+| Frontend / UI / design | `eos:frontend` | `frontend-design:frontend-design` (always first); on demand: `vercel-react-best-practices`, `nextjs-app-router-patterns`, `shadcn`, `tailwind-design-system`, `web-design-guidelines`, `accessibility`, `impeccable` (critique, audit, polish, typeset, animate…), `ui-ux-pro-max`, `design-system`, `design-taste-frontend`, `gsap-core`, `animation-vocabulary`, `vitest`, `e2e-testing-patterns`, `anatomy`, `dataviz` |
 | Backend / data / infra | `eos:backend` | `prisma-client-api`, `supabase`, `supabase-postgres-best-practices`, `neon-postgres`, `upstash-redis-js`, `api-and-interface-design`, `fastapi`, `multi-stage-dockerfile`, better-auth set, `stripe:stripe-best-practices`, `engineering:system-design`, `engineering:deploy-checklist`, `observability-and-instrumentation` |
 | AI / agents / automation | `eos:ai` | `claude-api`, `ai-sdk`, `eos:evals`, `mcp-builder`, `prompt-engineering-patterns`, `context-engineering`, `agent-sdk-dev:new-sdk-app`, `ai:building-pydantic-ai-agents`, `using-coding-agents-as-llm`, `typesafe:typesafe-ai`, huggingface-skills, `loop`, `schedule` |
 | Reverse engineering | `eos:reverse` | `protocol-reverse-engineering`, `reverse-engineer-marketing`, `audit-context-building` (Trail of Bits plugin), `feature-dev:code-explorer` agent, `playwright` plugin (network capture) |

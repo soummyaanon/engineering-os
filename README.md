@@ -133,7 +133,7 @@ Or just ask your agent: `/eos:add stripe webhooks`. Mention a technology it has 
 | session-brief | Stack detection, playbook routing, skill-pack and update notices, stack technologies with no skill | `EOS_UPDATE_CHECK=off` (updates only) |
 | learn-nudge | When a prompt names a technology no installed skill covers, tells the agent to run `/eos:learn` (once per session; never again once the project's CLAUDE.md records a decision) | `EOS_LEARN=off` or `{"learn":"off"}` |
 | autoformat | Formats edits with the project's own Prettier / Biome / Ruff / gofmt / rustfmt | opt-in `{"autoformat":true}` |
-| notify | macOS notification when the agent needs you | `EOS_NOTIFY=off` |
+| notify | macOS notification when the agent needs you. Off by default. | opt-in `EOS_NOTIFY=on` |
 
 Per-project switches go in `<project>/.claude/eos.json`.
 
