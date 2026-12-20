@@ -428,6 +428,7 @@
       <div class="cell"><code>/eos:gtm</code><p>Positioning, pricing, launch, and product videos as code with Remotion.</p></div>
       <div class="cell"><code>/eos:evals</code><p>Real test sets for prompts, agents and RAG, with regression checks in CI.</p></div>
       <div class="cell"><code>/eos:learn</code><p>Mention a stack it doesn't know. It finds the best skill, vets it, asks once, and remembers the choice in CLAUDE.md.</p></div>
+      <div class="cell" style="grid-column: 1 / -1"><code>/eos:security</code><p>Security review, branch-diff review, fix, threat model, dependency check, security tests and AI agent review. Findings are tested before they're called confirmed. Runs only when you type it.</p></div>
     </div>
   </section>
 
@@ -507,6 +508,7 @@
     "skills/backend.md": pb("/eos:backend", "APIs, databases, auth, payments and reliability.", ["Prisma, Supabase, Neon, Upstash, FastAPI, Better Auth, Stripe", "Authz on every resource, idempotent webhooks, safe migrations", "Hits the endpoint for real: happy path, bad input, wrong user"]),
     "skills/ai.md": pb("/eos:ai", "LLM features, agents, MCP servers and RAG.", ["Evals first, prompts second, architecture third", "Claude API, Agent SDK, MCP builder, prompt patterns", "Bounded loops, structured output, cost per call"]),
     "skills/evals.md": pb("/eos:evals", "Test sets for prompts, agents and RAG.", ["20–50 real cases, code checks before LLM judges", "Compares versions and catches regressions in CI"]),
+    "skills/security.md": pb("/eos:security <task>", "Seven security workflows for the repo you're in. Runs only when you type it.", ["review, diff, fix, threat-model, dependency, tests, agents, or all", "Runs local tests; findings are confirmed, likely or hypothesis", "Traces every tool of an SDK-built agent for ways to leak data"]),
     "skills/reverse.md": pb("/eos:reverse", "Understand systems you didn't build.", ["Codebase archaeology into an ARCHITECTURE.md", "Undocumented APIs into an OpenAPI spec", "Protocols, binaries (authorized) and product teardowns"]),
     "skills/deploy.md": pb("/eos:deploy", "Ship to Vercel, AWS, Azure, Cloudflare and friends.", ["Picks the platform, or keeps the one you already use", "Official Vercel, AWS (deployment, CDK) and Azure skills", "Pre-deploy checklist, CI/CD, rollback, post-deploy verification"]),
     "skills/research.md": pb("/eos:research", "Decision-ready research with dated citations.", ["Frames the decision before searching", "Primary sources, parallel researcher agents, Firecrawl on demand", "Brief: recommendation, options table, evidence, risks"]),
