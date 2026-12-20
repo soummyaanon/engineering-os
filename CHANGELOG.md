@@ -2,6 +2,15 @@
 
 Update any time with `eos update` (or re-run the install command). Claude Code tells you when a new version is out.
 
+## 0.12.0 — 2026-12-20
+
+**Desktop notifications are off by default.** The `notify` hook pinged on every permission prompt and idle wait, on top of what Claude Code already shows. It now stays silent unless you set `EOS_NOTIFY=on`.
+
+**Claude Code's own skills load first.**
+- `/eos:frontend` always loads `frontend-design` before anything else, on every frontend task. Every other design, motion and performance skill is loaded on demand, when the task reaches it. In a project with a house style, that style still wins.
+- Security checks start with Claude Code's built-in `security-review`; `security-and-hardening` and the rest are on demand. `/eos:security diff` starts from it too when you run it in Claude Code, and validates what it reports like any other finding.
+- The session briefing says both, so the order holds before any playbook is loaded.
+
 ## 0.11.0 — 2026-12-16
 
 **New: `/eos:security <task>`.** Seven security workflows for the repo you're in: `review` (whole repo), `diff` (current branch against a base), `fix` (one reviewed finding, with a regression test), `threat-model`, `dependency` (is this advisory reachable here?) `tests` (strengthen the security tests) and `agents` (every AI agent in the repo: coding-agent config, MCP servers, LLM app agents, multi-agent code, browser and shell agents, agents in CI; for agents built on any SDK it traces each tool, such as a shell tool, for ways to leak secrets or data), or `all` to run them in order.

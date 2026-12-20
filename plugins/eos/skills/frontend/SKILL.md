@@ -1,6 +1,6 @@
 ---
 name: frontend
-description: "Engineering OS frontend playbook — how to build, change, and verify web UI (React, Next.js, Vue, Svelte, Astro, Tailwind, landing pages, dashboards, design systems, animations). Use whenever the task touches components, pages, styling, layout, client state, forms, accessibility, Core Web Vitals, or \"make it look better\", even if the user never says \"frontend\". Routes to the right specialist design/perf skills and defines the verification bar (run it, look at it, screenshot it) before calling UI work done."
+description: "Engineering OS frontend playbook — how to build, change, and verify web UI (React, Next.js, Vue, Svelte, Astro, Tailwind, landing pages, dashboards, design systems, animations). Use whenever the task touches components, pages, styling, layout, client state, forms, accessibility, Core Web Vitals, or \"make it look better\", even if the user never says \"frontend\". Always loads Claude Code's own `frontend-design` skill first, then routes to the right specialist design/perf skills on demand, and defines the verification bar (run it, look at it, screenshot it) before calling UI work done."
 ---
 
 # Frontend Playbook
@@ -14,11 +14,15 @@ Frontend work fails in two ways: it doesn't work (state bugs, hydration errors, 
 - If the project has a design system / component library (shadcn/ui, Radix, MUI, internal), compose from it rather than rebuilding primitives.
 - If the user said to keep existing visuals, keep them. Add; don't replace.
 
-## 2. Pick the specialist skill
+## 2. Load `frontend-design` first, then one specialist on demand
 
-| Situation | Skill |
+**Always first.** Before any other skill and before writing UI code, load Claude Code's own frontend design skill: `frontend-design:frontend-design` (the official plugin), or `frontend-design` where it is installed as a standalone skill. Do this on every frontend task, small ones in an established codebase included. Where the project already has a house style, section 1 wins and `frontend-design` guides only the choices that style leaves open. If neither form is installed, tell the user `/eos:setup` installs it and carry on.
+
+**Then on demand.** Load a skill from the table only when the task reaches that row. Nothing here is loaded up front.
+
+| Situation | Skill (on demand) |
 |---|---|
-| New UI with no strong existing style; "make it distinctive / premium" | `frontend-design` (Anthropic), `design-taste-frontend`, then `ui-ux-pro-max` (+ its `design-system`) for palette, type and layout systems |
+| New UI with no strong existing style; "make it distinctive / premium" | `design-taste-frontend`, then `ui-ux-pro-max` (+ its `design-system`) for palette, type and layout systems |
 | Design-engineering polish: the details that make UI feel crafted | `emil-design-eng`, `apple-design`; on demand: `review-animations`, `improve-animations`, `find-animation-opportunities`, `prototype`, `pick-ui-library` |
 | Posters, hero art, visual assets, OG images | `canvas-design`, `anatomy` (isometric technical figures); `theme-factory` on demand |
 | Design system / tokens / component library | `design-system`, `tailwind-design-system`, `shadcn`, `vercel-composition-patterns` |
@@ -40,7 +44,7 @@ Frontend work fails in two ways: it doesn't work (state bugs, hydration errors, 
 | Shopify themes | `liquid-skills:shopify-liquid-themes` |
 | SEO for marketing pages | `seo-audit`, `ai-seo` |
 
-Load only what the task needs. One or two skills, read fully, beats skimming six.
+Beyond `frontend-design`, load only what the task needs. One or two skills, read fully, beats skimming six.
 
 ## 3. Build rules
 
@@ -58,7 +62,7 @@ Load only what the task needs. One or two skills, read fully, beats skimming six
 
 **Performance budget** — LCP < 2.5s, INP < 200ms, CLS < 0.1. Reserve space for images/embeds (width/height or aspect-ratio). Lazy-load below-the-fold media. Code-split heavy client-only libs with dynamic import. Don't ship a 300KB library for one function.
 
-**Security** — Never `dangerouslySetInnerHTML` with unsanitized input. No secrets in client bundles (`NEXT_PUBLIC_*` is public). Validate on the server even if the client validates.
+**Security** — Never `dangerouslySetInnerHTML` with unsanitized input. No secrets in client bundles (`NEXT_PUBLIC_*` is public). Validate on the server even if the client validates. When the change handles auth, user input or secrets, run Claude Code's own `security-review` on the diff first; `security-and-hardening` on demand.
 
 ## 4. Verify (required before saying "done")
 
