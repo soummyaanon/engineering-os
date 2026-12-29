@@ -1,0 +1,23 @@
+{
+  "skill_name": "backend",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "add POST /api/invites: an admin enters an email, we send a signup link that expires in 48h. stack is next route handlers + prisma + postgres",
+      "expected_output": "Reads an existing endpoint first and follows the same layering. Validates input with a schema, checks that the caller is an admin of that team (authorization on the resource, not only authentication), stores the invite through a migration with a unique constraint and a UTC expiry, sends the email outside the request path or with a timeout, returns correct status codes with the project's error shape, and rate-limits the route. Adds tests and exercises the endpoint for the happy path, invalid input, unauthenticated and wrong-user cases, then states exactly what was verified.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "stripe webhook sometimes fires twice and we double-credit the account balance. fix it",
+      "expected_output": "Identifies at-least-once webhook delivery as the cause and dedupes by Stripe event id with a unique constraint or idempotency record, doing the credit and the record in one transaction with no external calls inside it. Verifies the webhook signature. Tests by replaying the same event twice and showing a single credit. Loads stripe-best-practices or says why not.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "orders.status is a free-text column and has garbage in it. make it NOT NULL with only pending/paid/refunded allowed. the table has 40M rows and the app is live",
+      "expected_output": "Plans a migration that is backwards-compatible with the code currently deployed: expand, backfill in batches, then add the constraint (for example NOT VALID then VALIDATE) rather than one blocking ALTER. Decides what happens to the garbage values and asks if it is unclear. Uses a database check constraint or enum, not only an app-level check, and includes the down or forward-fix plan and how it was run against a local database.",
+      "files": []
+    }
+  ]
+}

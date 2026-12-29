@@ -1,0 +1,23 @@
+{
+  "skill_name": "frontend",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "the signup form at src/app/signup/page.tsx needs inline validation and a loading state on the submit button. next 15, tailwind, shadcn",
+      "expected_output": "Loads the frontend-design skill first, then reads the existing form and composes from the project's shadcn components and tokens instead of new primitives. Uses schema validation shared with the server, links errors to inputs for screen readers, and covers the loading, error and success states. Before saying done it runs typecheck and lint, loads the page, looks at screenshots at mobile and desktop widths, checks the console, and submits the form once. Says plainly if any of that could not be run.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "make the dashboard look better. it feels like a 2015 bootstrap admin template",
+      "expected_output": "Loads frontend-design first and reads the existing styling system and tokens before changing anything. Critiques the current screen (hierarchy, spacing, type, colour, density) and proposes a direction rather than swapping in a generic template, keeping the house patterns that exist. Shows before and after screenshots at more than one width, and checks contrast and that nothing overflows at 360px.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "LCP on our marketing home page is 4.8s on mobile. the hero is a 2.1MB png and we load three font families. fix it",
+      "expected_output": "Measures before changing anything, then fixes the named causes: a properly sized, modern-format, prioritised hero image with reserved space, and fonts loaded through next/font or with fewer families. Loads a performance specialist skill (core-web-vitals or vercel-react-best-practices). Measures again and reports the before and after LCP against the 2.5s budget, plus CLS, without claiming a number it did not measure.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "query": "I rewrote the system prompt for the support bot. is this better than the old one?",
+    "should_trigger": true
+  },
+  {
+    "query": "write jest tests for the cart reducer",
+    "should_trigger": false
+  },
+  {
+    "query": "how do I test my chatbot before we ship it? right now I just try 5 questions by hand",
+    "should_trigger": true
+  },
+  {
+    "query": "eval() in this old js file is a security hole, replace it",
+    "should_trigger": false
+  },
+  {
+    "query": "we're switching the drafting feature to a cheaper model to save money, I need to know what breaks",
+    "should_trigger": true
+  },
+  {
+    "query": "evaluate whether we should use Clerk or Auth0, compare them",
+    "should_trigger": false
+  },
+  {
+    "query": "the summarizer sometimes makes up numbers that aren't in the doc. maybe 1 in 20",
+    "should_trigger": true
+  },
+  {
+    "query": "write the system prompt for a support bot that answers from our FAQ",
+    "should_trigger": false
+  },
+  {
+    "query": "build a golden dataset from last month's tickets and grade the classifier against it",
+    "should_trigger": true
+  },
+  {
+    "query": "our e2e playwright suite is flaky in CI, 1 in 10 runs fails on login",
+    "should_trigger": false
+  },
+  {
+    "query": "add a CI check that fails the PR if a prompt change drops accuracy",
+    "should_trigger": true
+  },
+  {
+    "query": "give me a performance review template for my direct report",
+    "should_trigger": false
+  },
+  {
+    "query": "need an llm judge for tone on our reply drafts, with a rubric",
+    "should_trigger": true
+  },
+  {
+    "query": "A/B test the pricing page headline, set up the experiment in posthog",
+    "should_trigger": false
+  },
+  {
+    "query": "our RAG answers feel worse since we changed the chunk size, can we measure it",
+    "should_trigger": true
+  },
+  {
+    "query": "benchmark this sorting function against the stdlib one",
+    "should_trigger": false
+  },
+  {
+    "query": "did my edit to the frontend skill actually help or am I fooling myself",
+    "should_trigger": true
+  },
+  {
+    "query": "add retry with backoff to the anthropic client calls",
+    "should_trigger": false
+  },
+  {
+    "query": "the agent picks the wrong tool about a third of the time. I want a number for that so I can track it",
+    "should_trigger": true
+  },
+  {
+    "query": "grade these 30 student essays against the rubric in rubric.md",
+    "should_trigger": false
+  }
+]

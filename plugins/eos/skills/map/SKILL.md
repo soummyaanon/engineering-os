@@ -55,6 +55,7 @@ Playbooks: `/eos:frontend` `/eos:backend` `/eos:ai` `/eos:evals` `/eos:deploy` `
 | Page, explainer, dashboard, deck to share | Artifact tool (`artifact-design`, `dataviz`) |
 | Technical docs, ADRs, READMEs | `engineering:documentation`, `writing-guidelines` |
 | Charts | `dataviz` |
+| Clean copy of an image (remove a watermark, logo, caption text, stamp) | `eos:unmark` |
 
 ## Harness & meta
 

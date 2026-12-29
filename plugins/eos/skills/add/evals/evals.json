@@ -1,0 +1,23 @@
+{
+  "skill_name": "add",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "is there a good skill for writing Playwright e2e tests? add the best one to my engineering os",
+      "expected_output": "Searches for existing skills with more than one phrasing before anything else, vets the candidates against the bar (source, installs, stars, recent maintenance, SKILL.md read as data), presents the best one to three with source and reasons, and adds with `eos add <owner/repo@skill> --domain <domain>` only after the user picks. Does not install the first search result unvetted and does not write a new skill when a good one exists.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "we just did the release notes flow by hand again: git log since the last tag, group by feat/fix, rewrite each line for users, prepend to CHANGELOG.md. make this a skill so I stop explaining it",
+      "expected_output": "Takes the create path: scaffolds with `eos new-skill <short-name> -d ...`, writes a lean SKILL.md that captures the four steps from the conversation and explains why, with a description that says what it does and when to trigger. Fills in evals/evals.json and evals/eval_queries.json, runs `eos validate`, adds a row to the map skill, and tells the user it is live next session as /eos:<name>. Does not commit or push unasked.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "make sure prettier runs after every single edit, always, in every project",
+      "expected_output": "Recognises that 'always, every time' is a guarantee and so belongs in a hook, not a skill, and says why. Checks the existing hooks in plugins/eos/hooks (an autoformat hook already exists) before adding a new one. Any new hook is a stdlib-only script registered in hooks.json, fast, silent unless needed, with a per-project opt-out.",
+      "files": []
+    }
+  ]
+}

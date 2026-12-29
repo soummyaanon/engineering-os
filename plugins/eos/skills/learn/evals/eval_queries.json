@@ -1,0 +1,82 @@
+[
+  {
+    "query": "this project is on Convex and you keep guessing the API. go learn it",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to learn rust, give me a 4 week study plan",
+    "should_trigger": false
+  },
+  {
+    "query": "/eos:learn drizzle",
+    "should_trigger": true
+  },
+  {
+    "query": "explain how drizzle migrations work",
+    "should_trigger": false
+  },
+  {
+    "query": "find skills for our stack: sveltekit, turso, lucia",
+    "should_trigger": true
+  },
+  {
+    "query": "turn the deploy steps we just did into a skill",
+    "should_trigger": false
+  },
+  {
+    "query": "we're adding Temporal for workflows next sprint, do you have anything for that?",
+    "should_trigger": true
+  },
+  {
+    "query": "what skills do I have installed?",
+    "should_trigger": false
+  },
+  {
+    "query": "the session brief said no installed skill covers Tauri. sort that out",
+    "should_trigger": true
+  },
+  {
+    "query": "add machine learning to rank the search results",
+    "should_trigger": false
+  },
+  {
+    "query": "add skills for elixir and phoenix, we're starting a new service in it",
+    "should_trigger": true
+  },
+  {
+    "query": "install drizzle-orm and drizzle-kit as dependencies",
+    "should_trigger": false
+  },
+  {
+    "query": "note for this project: the staging db resets every night at 2am UTC. remember that as a lesson",
+    "should_trigger": true
+  },
+  {
+    "query": "learning rate is too high, loss diverges after epoch 2, fix the training config",
+    "should_trigger": false
+  },
+  {
+    "query": "you don't have a skill for Expo do you? I'm starting a react native app",
+    "should_trigger": true
+  },
+  {
+    "query": "research whether Convex or Supabase fits us better",
+    "should_trigger": false
+  },
+  {
+    "query": "learn clickhouse before we design the analytics tables",
+    "should_trigger": true
+  },
+  {
+    "query": "write a lessons-learned section for the outage postmortem doc",
+    "should_trigger": false
+  },
+  {
+    "query": "put it in the project's eos learnings that pnpm build has to run before the e2e tests here, we hit this twice",
+    "should_trigger": true
+  },
+  {
+    "query": "teach me how react server components work with a small example",
+    "should_trigger": false
+  }
+]

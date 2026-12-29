@@ -1,6 +1,7 @@
 ---
 name: security
 description: "Security workflows for this repository. Tasks are review, diff, fix, threat-model, dependency, tests, agents (AI agents, MCP servers, prompts, tools, agent config), or all. Findings are validated with local tests before they are called confirmed. Run as /eos:security <task> [details]."
+compatibility: "Written for Claude Code: argument-hint, disable-model-invocation, $ARGUMENTS and the inline git commands are Claude Code extensions. Other agents ignore them, and the body says what to do then. Needs git."
 argument-hint: "[review|diff|fix|threat-model|dependency|tests|agents|all] [details]"
 disable-model-invocation: true
 allowed-tools: Read Grep Glob Bash(git status *) Bash(git branch *) Bash(git diff *) Bash(git log *) Bash(git show *) Bash(git merge-base *)

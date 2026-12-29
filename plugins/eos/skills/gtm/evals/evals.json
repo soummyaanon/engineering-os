@@ -1,0 +1,23 @@
+{
+  "skill_name": "gtm",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "we launch in 3 weeks. it's a scheduling tool for small physio clinics. I have a landing page and zero plan",
+      "expected_output": "Starts from who it is for and what painful problem it solves before tactics: a narrow ICP, the current alternative, positioning and a one-line value proposition. Picks one or two channels where clinic owners already are, each with a hypothesis, a weekly metric and a kill date. Gives a dated plan for the three weeks and after, marks every assumption not backed by data with the cheapest test for it, and routes to the launch skill for the launch itself.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "should we charge $19/month flat or go usage based? it's an AI transcription API, customers are small teams",
+      "expected_output": "Chooses the value metric first (what scales with the value the customer gets), then tiers with a clear upgrade trigger, then numbers anchored to what the current alternative costs. Raises gross margin per unit of usage, since model cost can eat a flat price on an AI product. Gives one recommendation with the reasoning and the assumptions to test, and points to the pricing skill for the detailed method.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I'm demoing to a hospital CIO on Friday, 20 minutes. help me structure it",
+      "expected_output": "Opens with the customer's pain in their words, reaches the aha moment within about two minutes, and follows one rehearsed golden path with seeded realistic data and no login or settings screens. Shows a before and after metric and ends with a single clear ask. Includes the pre-flight list (fresh browser profile, notifications off, backup recording) and asks what the CIO's main pain is if it was not given.",
+      "files": []
+    }
+  ]
+}

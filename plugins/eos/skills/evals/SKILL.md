@@ -47,6 +47,24 @@ Grade the trajectory, not only the final answer: right tools called, no forbidde
 
 Separate retrieval evals (did the right chunk appear in top-k? recall@k, MRR) from generation evals (is the answer faithful to the retrieved context and does it cite it?).
 
+## Evaluating a skill
+
+A skill is a prompt, so the same rules apply, with a standard layout other tools understand ([agentskills.io](https://agentskills.io/skill-creation/evaluating-skills)). Two separate questions:
+
+- **Does it load when it should?** `evals/eval_queries.json` inside the skill folder: about 20 `{"query", "should_trigger"}` entries, half of each, the false ones near-misses. Run each query 3 times; it passes when the trigger rate is above 0.5 for a should-trigger query and below it for the rest. Split 60/40 into train and validation, revise the description from train failures only, and keep the version with the best validation score.
+- **Does it help once loaded?** `evals/evals.json`: `{"skill_name", "evals": [{"id", "prompt", "expected_output", "files", "assertions"}]}`. Start with 2–3 cases and no assertions. Run each case in a fresh context twice, with the skill and without it (against a snapshot of the old version when improving one), then write assertions from what you see.
+
+Results go beside the skill, not in it:
+
+```
+<skill>-workspace/iteration-1/
+  <eval-name>/with_skill/      outputs/  timing.json  grading.json
+  <eval-name>/without_skill/   outputs/  timing.json  grading.json
+  benchmark.json               # pass rate, time and tokens per side, and the delta
+```
+
+Drop assertions that pass on both sides (they measure nothing), look into ones that fail on both, and keep a change only when the delta moves. `skill-creator` runs the with/without loop, including the grader and the benchmark. In the Engineering OS repo, `eos validate` checks that both files exist and are well-formed, and `eos eval-triggers <skill>` runs the trigger queries.
+
 ## Anti-patterns
 
 - Testing only the happy-path demo prompt.
@@ -56,4 +74,4 @@ Separate retrieval evals (did the right chunk appear in top-k? recall@k, MRR) fr
 
 ## Ready-made prompt
 
-To check whether a skill or prompt edit actually helped (10 real tasks, yes/no questions, a blind judge), use [`tips/skill-score-by-yes-no-questions.md`](tips/skill-score-by-yes-no-questions.md). Adapted from [Copybook](https://copybook.page), CC BY 4.0. It reads past session history, so get the user's OK first.
+For a deeper pass on a skill or prompt edit, with tasks from real sessions (10 real tasks, yes/no questions, a blind judge calibrated against the user), use [`tips/skill-score-by-yes-no-questions.md`](tips/skill-score-by-yes-no-questions.md). Adapted from [Copybook](https://copybook.page), CC BY 4.0. It reads past session history, so get the user's OK first.

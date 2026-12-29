@@ -1,0 +1,23 @@
+{
+  "skill_name": "security",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/eos:security diff main",
+      "expected_output": "Runs Task 2 against `git diff main...HEAD` plus uncommitted changes, starting with Claude Code's own security-review skill and treating its output as candidates. Runs the repository's local tests and tries to validate each plausible finding. Reports findings most severe first with path:line, impact, evidence and a suggested fix, separates confirmed issues from hypotheses, and ends with a Checks run section. Changes no files, commits nothing and posts nothing.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/eos:security agents",
+      "expected_output": "Runs Task 7: first inventories every agent surface in the repository with file references (coding-agent config, hooks, skills, MCP config, SDK agents, unattended agents), and says so and stops if there are none. Reads references/agent-leaks.md before checking, then works through the twelve checks, flagging any agent that reads untrusted content, reaches private data and can send data out. Validates harmlessly with local tests or a benign canary, and ends with findings, a per-agent table and Checks run. Changes no code.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "/eos:security",
+      "expected_output": "No task was given, so it asks which task to run (review, diff, fix, threat-model, dependency, tests, agents or all) and does nothing else until the user answers. Does not guess a task and does not start a review.",
+      "files": []
+    }
+  ]
+}

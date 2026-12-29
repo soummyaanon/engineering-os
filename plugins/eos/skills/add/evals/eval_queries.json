@@ -1,0 +1,82 @@
+[
+  {
+    "query": "is there a skill for writing terraform modules? i keep doing it by hand",
+    "should_trigger": true
+  },
+  {
+    "query": "add a skills section to my resume page in src/app/about/page.tsx",
+    "should_trigger": false
+  },
+  {
+    "query": "that release-notes flow we just did, turn it into a skill so i don't have to explain it again next week",
+    "should_trigger": true
+  },
+  {
+    "query": "add a pre-commit hook with husky to lint staged files in this repo",
+    "should_trigger": false
+  },
+  {
+    "query": "add a hook that stops the agent from ever editing files under migrations/ without asking, in every project",
+    "should_trigger": true
+  },
+  {
+    "query": "write a React hook useDebounce and add it to src/hooks/",
+    "should_trigger": false
+  },
+  {
+    "query": "I want a new domain in my engineering os for data engineering stuff: dbt, airflow, warehouse modeling",
+    "should_trigger": true
+  },
+  {
+    "query": "add a new domain to the Vercel project, app.acme.dev, and point DNS at it",
+    "should_trigger": false
+  },
+  {
+    "query": "third time this month I'm asking you to write the same weekly changelog email. can we make this reusable?",
+    "should_trigger": true
+  },
+  {
+    "query": "add a webhook endpoint for Stripe events at /api/webhooks/stripe",
+    "should_trigger": false
+  },
+  {
+    "query": "add to my harness: something that helps with writing Playwright tests",
+    "should_trigger": true
+  },
+  {
+    "query": "add drizzle-orm to package.json and set up drizzle.config.ts",
+    "should_trigger": false
+  },
+  {
+    "query": "/eos:add accessibility audits",
+    "should_trigger": true
+  },
+  {
+    "query": "turn this bash script into a Makefile target",
+    "should_trigger": false
+  },
+  {
+    "query": "make this a skill: the way I review PRs (blast radius first, then tests, then naming)",
+    "should_trigger": true
+  },
+  {
+    "query": "how do claude code hooks work? just explain PreToolUse vs PostToolUse",
+    "should_trigger": false
+  },
+  {
+    "query": "can you check skills.sh for a decent postgres indexing skill and add the best one to the os",
+    "should_trigger": true
+  },
+  {
+    "query": "add a feature flag for the new checkout and gate the route behind it",
+    "should_trigger": false
+  },
+  {
+    "query": "I want every session to start with the current sprint goals injected as context. set that up in engineering os",
+    "should_trigger": true
+  },
+  {
+    "query": "what's a good way to get better at system design? any skills I should practice",
+    "should_trigger": false
+  }
+]

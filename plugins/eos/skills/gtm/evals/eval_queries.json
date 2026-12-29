@@ -1,0 +1,82 @@
+[
+  {
+    "query": "we launch in 3 weeks and I have zero plan for it",
+    "should_trigger": true
+  },
+  {
+    "query": "build the pricing page component with a monthly/yearly toggle",
+    "should_trigger": false
+  },
+  {
+    "query": "how do I get the first 100 users for a dev tool",
+    "should_trigger": true
+  },
+  {
+    "query": "integrate stripe checkout for the pro plan",
+    "should_trigger": false
+  },
+  {
+    "query": "should this be $19/mo flat or usage based? b2b, small teams",
+    "should_trigger": true
+  },
+  {
+    "query": "launch the dev server on port 4000 instead of 3000",
+    "should_trigger": false
+  },
+  {
+    "query": "write the landing page for the product: headline, sections, cta. audience is clinic managers",
+    "should_trigger": true
+  },
+  {
+    "query": "research the top 5 vector databases and compare benchmarks",
+    "should_trigger": false
+  },
+  {
+    "query": "I have a demo with a hospital CIO on friday, help me structure the 20 minutes",
+    "should_trigger": true
+  },
+  {
+    "query": "fix the cold start on our lambda, first request takes 6s",
+    "should_trigger": false
+  },
+  {
+    "query": "who is even our ideal customer? we have 40 signups across totally different industries",
+    "should_trigger": true
+  },
+  {
+    "query": "set up the sales table and a monthly revenue SQL view",
+    "should_trigger": false
+  },
+  {
+    "query": "plg or hire a sales person first?",
+    "should_trigger": true
+  },
+  {
+    "query": "pitch shift this audio file down two semitones with ffmpeg",
+    "should_trigger": false
+  },
+  {
+    "query": "need a one page pitch for investors",
+    "should_trigger": true
+  },
+  {
+    "query": "fix the funnel chart component, the bars overflow on mobile",
+    "should_trigger": false
+  },
+  {
+    "query": "which channels should we try first: seo, cold email, linkedin, or communities?",
+    "should_trigger": true
+  },
+  {
+    "query": "translate the onboarding emails to Spanish",
+    "should_trigger": false
+  },
+  {
+    "query": "signups are fine but nobody converts to paid, where do I look",
+    "should_trigger": true
+  },
+  {
+    "query": "customer reported a bug in the invoice export, repro and fix",
+    "should_trigger": false
+  }
+]

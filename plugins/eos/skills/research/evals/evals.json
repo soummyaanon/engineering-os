@@ -1,0 +1,23 @@
+{
+  "skill_name": "research",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "compare Clerk, Auth0 and better-auth for a B2B app that needs SSO and orgs. I have to decide this week",
+      "expected_output": "Frames the decision and the criteria that matter for this user (SSO and org support, price at their scale, lock-in, maturity) and checks pricing and features live from primary sources instead of memory. Delivers the brief format: a one-sentence recommendation with a confidence level, a comparison table, key evidence with dated citations, risks or what would change the answer, and open questions. Facts are cited and judgment is labelled as judgment.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "look into whether bun is ready to replace node for our express api. I know it changed a lot recently",
+      "expected_output": "Treats this as freshness-sensitive: runs several searches with different phrasings, then reads primary sources (release notes, the compatibility docs, the issue tracker) and prefers recent ones. Notes conflicts between sources, and vendor incentive on benchmarks, instead of averaging them away. Leads with the recommendation and confidence, and suggests checking the project's own dependencies against the compatibility list as the deciding test.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "what should we use for feature flags",
+      "expected_output": "Does not stall on questions: infers likely criteria from the project context, asks at most one question only if it would change the answer, and proceeds. Compares a small set of real options including the simple one (env or config flags) against current sources, and gives one recommendation with a confidence level, dated citations, and what would change it.",
+      "files": []
+    }
+  ]
+}

@@ -41,7 +41,9 @@ Run what CI runs:
 python3 -m py_compile plugins/eos/hooks/*.py bin/eos bin/eos_score.py tests/*.py
 python3 tests/test_bash_guard.py      # guard decision table
 python3 bin/eos_score.py redteam      # every attack stopped, no false alarms, against your installed guards
-python3 bin/eos validate              # plugin, marketplace and skill frontmatter
+python3 tests/test_validate.py        # the skill validator itself
+python3 bin/eos validate              # every skill: frontmatter, size, links, eval files; plus the plugin and marketplace
+python3 bin/eos eval-triggers <skill> # only if you changed a skill's description: uses your own Claude usage
 python3 bin/eos verify                # every registry skill still exists upstream (needs network)
 ```
 

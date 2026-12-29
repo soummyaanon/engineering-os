@@ -17,6 +17,7 @@ Run an eval on [skill name], then improve it:
 ## How to use
 - Fill in `[skill name]` from what the user said, or ask.
 - Step 1 reads the user's private session history in `~/.claude/projects`; tell the user which paths will be read and get their OK first. Review the saved inputs in `evals/` for secrets or personal data before committing them.
+- For a skill, keep to the standard layout so other tools can read the result: the saved inputs become cases in the skill's `evals/evals.json`, the yes/no questions become each case's `assertions`, and the runs and grades go in `<skill>-workspace/iteration-N/` beside the skill.
 - The user grades the 10 outputs themselves before the judge takes over; do not skip that check.
 - The user gets before-and-after scores, the improved skill saved as a new file, and the lines that changed.
 
@@ -24,4 +25,4 @@ Run an eval on [skill name], then improve it:
 Binary yes/no questions are easier to grade consistently than scales, and calibrating a blind judge against the user's own grades (90% agreement) makes the automated score trustworthy. Rerunning the same tasks after each change shows whether an edit really helped. The method is credited to Mike Taylor, per the original post.
 
 ---
-Adapted from Copybook, "Skill score with yes/no questions" (https://copybook.page/t/score-a-skill-with-yes-no-questions-and-improve-it), originally posted by @Voxyz_ai (https://x.com/Voxyz_ai/status/2110354944482046278). Licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: removed Copybook's routing text, condensed the background, added usage notes.
+Adapted from Copybook, "Skill score with yes/no questions" (https://copybook.page/t/score-a-skill-with-yes-no-questions-and-improve-it), originally posted by @Voxyz_ai (https://x.com/Voxyz_ai/status/2110354944482046278). Licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: removed Copybook's routing text, condensed the background, added usage notes, including where the results go for a skill.

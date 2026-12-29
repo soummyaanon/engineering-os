@@ -1,0 +1,82 @@
+[
+  {
+    "query": "add a 'summarize this ticket' button to the support dashboard, it should call claude and stream the answer",
+    "should_trigger": true
+  },
+  {
+    "query": "train a random forest on churn.csv and report feature importance",
+    "should_trigger": false
+  },
+  {
+    "query": "which model should we use for classifying 2M invoices a month? cost matters more than quality",
+    "should_trigger": true
+  },
+  {
+    "query": "fix the CORS error on POST /api/chat, the preflight returns 405",
+    "should_trigger": false
+  },
+  {
+    "query": "build me a chatbot over our docs folder (about 400 markdown files), answers must cite the page",
+    "should_trigger": true
+  },
+  {
+    "query": "write a cron job that emails the weekly sales report from postgres",
+    "should_trigger": false
+  },
+  {
+    "query": "our agent keeps calling the search tool 9 times in a row before answering. how do I fix the loop?",
+    "should_trigger": true
+  },
+  {
+    "query": "make the chat page bubbles look nicer and fix the scroll jump on mobile",
+    "should_trigger": false
+  },
+  {
+    "query": "need an MCP server that exposes our internal issue tracker to claude",
+    "should_trigger": true
+  },
+  {
+    "query": "rename the ai/ folder to lib/llm and fix the imports",
+    "should_trigger": false
+  },
+  {
+    "query": "extract vendor, total and due date from uploaded PDFs into JSON. it has to match our zod schema every time, the PDFs are messy scans",
+    "should_trigger": true
+  },
+  {
+    "query": "generate a hero image for the landing page, something abstract in blue",
+    "should_trigger": false
+  },
+  {
+    "query": "we want a copilot inside the editor that suggests the next paragraph, latency has to be under 1s",
+    "should_trigger": true
+  },
+  {
+    "query": "explain what softmax(QK^T / sqrt(d)) means in the attention paper",
+    "should_trigger": false
+  },
+  {
+    "query": "when an email hits support@, decide which queue it goes to and draft a reply for a human to approve. automate that",
+    "should_trigger": true
+  },
+  {
+    "query": "github action that builds the docker image and pushes it to ECR on merge. automate the deploy",
+    "should_trigger": false
+  },
+  {
+    "query": "llm bill went from $400 to $3k last month on the same traffic, help me find out why and cut it",
+    "should_trigger": true
+  },
+  {
+    "query": "write the launch tweet thread for our AI note-taker",
+    "should_trigger": false
+  },
+  {
+    "query": "wire up vercel ai sdk useChat in app/chat/page.tsx with tool calling for order lookup",
+    "should_trigger": true
+  },
+  {
+    "query": "add rate limiting with upstash to the /api/search route, 20 req/min per IP",
+    "should_trigger": false
+  }
+]

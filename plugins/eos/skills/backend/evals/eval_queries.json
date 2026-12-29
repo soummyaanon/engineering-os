@@ -1,0 +1,82 @@
+[
+  {
+    "query": "add an endpoint POST /api/invites that emails a signup link, expires in 48h",
+    "should_trigger": true
+  },
+  {
+    "query": "the save button stays disabled after the form validates, fix the react state",
+    "should_trigger": false
+  },
+  {
+    "query": "users table needs a nullable team_id plus a backfill, write the migration (prisma, postgres 15)",
+    "should_trigger": true
+  },
+  {
+    "query": "center the pricing cards and make them stack on mobile",
+    "should_trigger": false
+  },
+  {
+    "query": "stripe webhook sometimes fires twice and we double-credit accounts. fix it",
+    "should_trigger": true
+  },
+  {
+    "query": "write a python script to rename all the jpgs in ~/Pictures/trip by exif date",
+    "should_trigger": false
+  },
+  {
+    "query": "GET /orders takes 4 seconds now that we have 200k rows, find out why",
+    "should_trigger": true
+  },
+  {
+    "query": "explain what a B-tree index is",
+    "should_trigger": false
+  },
+  {
+    "query": "let users export their data as csv. the export can take minutes so it can't block the request",
+    "should_trigger": true
+  },
+  {
+    "query": "draft the pricing page copy for the API product",
+    "should_trigger": false
+  },
+  {
+    "query": "add role based permissions: admins can delete projects, members can only edit their own",
+    "should_trigger": true
+  },
+  {
+    "query": "I inherited this billing module and nobody knows how it works. map it out for me before anyone touches it",
+    "should_trigger": false
+  },
+  {
+    "query": "add a 'save for later' feature to the cart, it should follow the user across devices",
+    "should_trigger": true
+  },
+  {
+    "query": "add a dark mode toggle that persists in localStorage",
+    "should_trigger": false
+  },
+  {
+    "query": "set up a FastAPI service with a health check, settings from env and a dockerfile",
+    "should_trigger": true
+  },
+  {
+    "query": "write unit tests for the date formatting util in src/lib/format.ts",
+    "should_trigger": false
+  },
+  {
+    "query": "we need a queue for sending notification emails, redis is already there",
+    "should_trigger": true
+  },
+  {
+    "query": "update the README with the new env var table",
+    "should_trigger": false
+  },
+  {
+    "query": "supabase RLS: make sure a user can only read rows from their own org",
+    "should_trigger": true
+  },
+  {
+    "query": "who are the main competitors to our invoicing API and what do they charge",
+    "should_trigger": false
+  }
+]

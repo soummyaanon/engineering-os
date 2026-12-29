@@ -1,0 +1,82 @@
+[
+  {
+    "query": "remove the watermark from evals/files/dunes-watermarked.jpg",
+    "should_trigger": true
+  },
+  {
+    "query": "add a watermark with our logo to evals/files/dunes-watermarked.jpg",
+    "should_trigger": false
+  },
+  {
+    "query": "can you get rid of that text in the bottom right of this photo? evals/files/dunes-watermarked.jpg",
+    "should_trigger": true
+  },
+  {
+    "query": "remove the background from this product photo",
+    "should_trigger": false
+  },
+  {
+    "query": "there's a studio credit line stamped on the sand in evals/files/dunes-watermarked.jpg, it's my own shot from the studio session. clean it off",
+    "should_trigger": true
+  },
+  {
+    "query": "remove the text-shadow from the h1 in globals.css",
+    "should_trigger": false
+  },
+  {
+    "query": "I want evals/files/dunes-watermarked.jpg as a wallpaper but it has a logo in the corner",
+    "should_trigger": true
+  },
+  {
+    "query": "compress these pngs, they're 4MB each",
+    "should_trigger": false
+  },
+  {
+    "query": "erase the caption from evals/files/dunes-watermarked.jpg",
+    "should_trigger": true
+  },
+  {
+    "query": "remove the logo component from the navbar on mobile",
+    "should_trigger": false
+  },
+  {
+    "query": "remove that text from evals/files/dunes-watermarked.jpg",
+    "should_trigger": true
+  },
+  {
+    "query": "upscale evals/files/dunes-watermarked.jpg to 4k",
+    "should_trigger": false
+  },
+  {
+    "query": "there's a small round badge in the sky of this shot, can you take it out? evals/files/dunes-watermarked.jpg",
+    "should_trigger": true
+  },
+  {
+    "query": "crop evals/files/dunes-watermarked.jpg to 16:10 and convert it to webp",
+    "should_trigger": false
+  },
+  {
+    "query": "clean copy of evals/files/dunes-watermarked.jpg without the line at the bottom pls",
+    "should_trigger": true
+  },
+  {
+    "query": "strip the exif data from photos before upload",
+    "should_trigger": false
+  },
+  {
+    "query": "I bought the license but lost the original file. the preview has a logo in one corner, clean up evals/files/dunes-watermarked.jpg",
+    "should_trigger": true
+  },
+  {
+    "query": "remove the DRAFT watermark from this PDF contract",
+    "should_trigger": false
+  },
+  {
+    "query": "this image has a stamp in the corner and I need it gone before I set it as my desktop: evals/files/dunes-watermarked.jpg",
+    "should_trigger": true
+  },
+  {
+    "query": "delete the date column from this csv",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "query": "I inherited this repo last week, 300 files, no docs. how does it work?",
+    "should_trigger": true
+  },
+  {
+    "query": "reverse the order of items in the list component",
+    "should_trigger": false
+  },
+  {
+    "query": "document the API our own mobile app talks to. there's no spec, I can give you a HAR file",
+    "should_trigger": true
+  },
+  {
+    "query": "reverse a linked list in python",
+    "should_trigger": false
+  },
+  {
+    "query": "tear down Linear's onboarding: steps, copy, where they ask for payment",
+    "should_trigger": true
+  },
+  {
+    "query": "revert the last commit",
+    "should_trigger": false
+  },
+  {
+    "query": "what's inside this .sav file format? I want to write a converter for my own saves",
+    "should_trigger": true
+  },
+  {
+    "query": "write API docs for the endpoints I just added in routes/invoices.ts",
+    "should_trigger": false
+  },
+  {
+    "query": "figure out how the legacy invoicing module computes tax, nobody here remembers",
+    "should_trigger": true
+  },
+  {
+    "query": "research which invoicing vendors exist and what they cost",
+    "should_trigger": false
+  },
+  {
+    "query": "recreate the hover effect from this site, I only have the URL",
+    "should_trigger": true
+  },
+  {
+    "query": "set up a reverse proxy with nginx in front of the api",
+    "should_trigger": false
+  },
+  {
+    "query": "CTF binary, I need to find the flag check. where do I start",
+    "should_trigger": true
+  },
+  {
+    "query": "add a tax calculation function for EU VAT",
+    "should_trigger": false
+  },
+  {
+    "query": "our device speaks some serial protocol the vendor never documented, I have captures",
+    "should_trigger": true
+  },
+  {
+    "query": "design a new onboarding flow for our app",
+    "should_trigger": false
+  },
+  {
+    "query": "where is the pricing logic in this codebase and what calls it? I've never opened this project before",
+    "should_trigger": true
+  },
+  {
+    "query": "decode this base64 string",
+    "should_trigger": false
+  },
+  {
+    "query": "this vibe-coded project is a tangle. untangle it and tell me what can be deleted",
+    "should_trigger": true
+  },
+  {
+    "query": "build an engineering wiki page template",
+    "should_trigger": false
+  }
+]
