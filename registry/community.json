@@ -59,7 +59,6 @@
         "emilkowalski/skills@apple-design"
       ],
       "optional": [
-        "emilkowalski/skills@animation-performance",
         "vercel-labs/agent-skills@vercel-react-view-transitions",
         "greensock/gsap-skills@gsap-performance",
         "cloudai-x/threejs-skills@threejs-fundamentals",
@@ -67,9 +66,7 @@
         "cloudai-x/threejs-skills@threejs-shaders",
         "arvindrk/extract-design-system@extract-design-system",
         "anthropics/skills@theme-factory",
-        "emilkowalski/skills@review-animations",
         "emilkowalski/skills@improve-animations",
-        "emilkowalski/skills@find-animation-opportunities",
         "emilkowalski/skills@prototype",
         "emilkowalski/skills@pick-ui-library",
         "wshobson/agents@web-component-design"

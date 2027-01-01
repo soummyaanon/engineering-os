@@ -1,0 +1,82 @@
+[
+  {
+    "query": "get this next app live on vercel with the env vars from .env.local",
+    "should_trigger": true
+  },
+  {
+    "query": "docker compose for local dev: postgres, redis and the api with hot reload",
+    "should_trigger": false
+  },
+  {
+    "query": "where should I host a fastapi app + postgres + a worker? small budget",
+    "should_trigger": true
+  },
+  {
+    "query": "write the launch plan for product hunt next tuesday",
+    "should_trigger": false
+  },
+  {
+    "query": "github action: run tests on PR, deploy to staging on merge to main",
+    "should_trigger": true
+  },
+  {
+    "query": "ship the dark mode toggle component, it's half done in src/components/ThemeToggle.tsx",
+    "should_trigger": false
+  },
+  {
+    "query": "the production deploy failed at the migrate step and now half the pods are on the old schema",
+    "should_trigger": true
+  },
+  {
+    "query": "why is my useEffect running twice in dev",
+    "should_trigger": false
+  },
+  {
+    "query": "connect app.acme.dev to the project and force https",
+    "should_trigger": true
+  },
+  {
+    "query": "add an env var check with zod at startup so missing vars fail fast",
+    "should_trigger": false
+  },
+  {
+    "query": "we want to move off heroku to aws, what's the plan",
+    "should_trigger": true
+  },
+  {
+    "query": "explain the difference between blue-green and canary in two lines",
+    "should_trigger": false
+  },
+  {
+    "query": "need preview environments per pull request with their own database",
+    "should_trigger": true
+  },
+  {
+    "query": "I'm hosting a two day team offsite, draft the agenda",
+    "should_trigger": false
+  },
+  {
+    "query": "put this express api in a container and run it on cloud run or fargate, whichever is simpler",
+    "should_trigger": true
+  },
+  {
+    "query": "set up eslint and prettier for this repo",
+    "should_trigger": false
+  },
+  {
+    "query": "last release broke checkout. how do I roll back, and make that a one-click thing",
+    "should_trigger": true
+  },
+  {
+    "query": "roll back my last three commits but keep the changes staged",
+    "should_trigger": false
+  },
+  {
+    "query": "ok the app works on my laptop. how do other people use it?",
+    "should_trigger": true
+  },
+  {
+    "query": "add an index on orders(user_id, created_at), the list query is slow",
+    "should_trigger": false
+  }
+]

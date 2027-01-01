@@ -1,0 +1,82 @@
+[
+  {
+    "query": "look into whether we should use Temporal or just BullMQ for the billing jobs",
+    "should_trigger": true
+  },
+  {
+    "query": "search the codebase for where we set the session cookie",
+    "should_trigger": false
+  },
+  {
+    "query": "what's the best way to do realtime sync these days? crdts, or something simpler",
+    "should_trigger": true
+  },
+  {
+    "query": "how does this repo's auth flow work? walk me through the files",
+    "should_trigger": false
+  },
+  {
+    "query": "competitor research: who else does AI scribing for clinics and what do they charge",
+    "should_trigger": true
+  },
+  {
+    "query": "write the comparison table component for the pricing page",
+    "should_trigger": false
+  },
+  {
+    "query": "compare Clerk, Auth0 and better-auth for a b2b app with SSO, I need to decide this week",
+    "should_trigger": true
+  },
+  {
+    "query": "look into why the test suite hangs on CI",
+    "should_trigger": false
+  },
+  {
+    "query": "is anyone actually running postgres as a queue at scale? find real reports",
+    "should_trigger": true
+  },
+  {
+    "query": "what does Promise.allSettled return",
+    "should_trigger": false
+  },
+  {
+    "query": "how big is the market for dental practice software in India",
+    "should_trigger": true
+  },
+  {
+    "query": "implement feature flags with a simple env based check",
+    "should_trigger": false
+  },
+  {
+    "query": "check the state of the art on long-context retrieval, papers from the last year",
+    "should_trigger": true
+  },
+  {
+    "query": "grep the logs for 502s from last night and count them by route",
+    "should_trigger": false
+  },
+  {
+    "query": "what should we use for feature flags",
+    "should_trigger": true
+  },
+  {
+    "query": "write a research-paper style abstract for my blog post",
+    "should_trigger": false
+  },
+  {
+    "query": "has bun's node compatibility gotten good enough to switch our api? it changed a lot recently",
+    "should_trigger": true
+  },
+  {
+    "query": "compare these two json files and list the differences",
+    "should_trigger": false
+  },
+  {
+    "query": "evaluate three vendors for transactional email and give me a recommendation with sources",
+    "should_trigger": true
+  },
+  {
+    "query": "sign up for Linear and tear down their onboarding screen by screen",
+    "should_trigger": false
+  }
+]

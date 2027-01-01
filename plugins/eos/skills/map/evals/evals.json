@@ -1,0 +1,23 @@
+{
+  "skill_name": "map",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "what skills do I have and what can this setup actually do?",
+      "expected_output": "Gives a short, organised overview by area (process, the domain playbooks, documents, harness) with the eos commands, and points to /eos:status or `eos status` for what is installed right now. Does not dump every skill name and does not load skills just in case.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "big one. take this prototype to something we can sell: clean up the code, add tests, get it hosted, set a price, and put up a website",
+      "expected_output": "Breaks the request into its domains and names the one or two skills for each (process skills such as brainstorming and writing-plans first, then the reverse or backend playbooks for cleanup and tests, eos:deploy for hosting, eos:gtm for pricing and the site, eos:frontend for the build), with one line each on why. Proposes an order and starts with the first step instead of loading everything at once.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I keep having to correct you on the same thing: you add try/catch around everything. what do we do about that",
+      "expected_output": "Routes to the matching ready-made prompts instead of a generic apology: the repeat-mistakes tip (turn the correction into a rule or lint check) and the tip on over-guarding or less defensive code. Reads the tip file and uses its prompt as written, and shows the user the proposed rule before adding anything to their CLAUDE.md or AGENTS.md.",
+      "files": []
+    }
+  ]
+}

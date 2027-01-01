@@ -23,7 +23,7 @@ Frontend work fails in two ways: it doesn't work (state bugs, hydration errors, 
 | Situation | Skill (on demand) |
 |---|---|
 | New UI with no strong existing style; "make it distinctive / premium" | `design-taste-frontend`, then `ui-ux-pro-max` (+ its `design-system`) for palette, type and layout systems |
-| Design-engineering polish: the details that make UI feel crafted | `emil-design-eng`, `apple-design`; on demand: `review-animations`, `improve-animations`, `find-animation-opportunities`, `prototype`, `pick-ui-library` |
+| Design-engineering polish: the details that make UI feel crafted | `emil-design-eng`, `apple-design`; on demand: `improve-animations`, `prototype`, `pick-ui-library` |
 | Posters, hero art, visual assets, OG images | `canvas-design`, `anatomy` (isometric technical figures); `theme-factory` on demand |
 | Design system / tokens / component library | `design-system`, `tailwind-design-system`, `shadcn`, `vercel-composition-patterns` |
 | React/Next.js performance, data fetching, bundle size, re-renders | `vercel-react-best-practices`, `core-web-vitals`, `performance` |

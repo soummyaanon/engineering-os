@@ -1,0 +1,82 @@
+[
+  {
+    "query": "what skills do I have?",
+    "should_trigger": true
+  },
+  {
+    "query": "use Array.map instead of the for loop in utils/transform.ts",
+    "should_trigger": false
+  },
+  {
+    "query": "what can this harness actually do",
+    "should_trigger": true
+  },
+  {
+    "query": "add a sitemap.xml to the next app",
+    "should_trigger": false
+  },
+  {
+    "query": "I need to rebuild onboarding: new screens, new API, emails, and a launch post. where do we start",
+    "should_trigger": true
+  },
+  {
+    "query": "show a map of store locations with mapbox on the contact page",
+    "should_trigger": false
+  },
+  {
+    "query": "not sure how to approach this: the customer wants SSO, audit logs and a SOC2 answer by next month",
+    "should_trigger": true
+  },
+  {
+    "query": "source maps aren't uploading to sentry in the prod build",
+    "should_trigger": false
+  },
+  {
+    "query": "which skill should I use for writing a postmortem?",
+    "should_trigger": true
+  },
+  {
+    "query": "fix the typo in the README title",
+    "should_trigger": false
+  },
+  {
+    "query": "is there something installed for making slide decks or do I do it by hand",
+    "should_trigger": true
+  },
+  {
+    "query": "add a nullable team_id column to users",
+    "should_trigger": false
+  },
+  {
+    "query": "big one: take this prototype to something we can sell. code cleanup, tests, hosting, pricing, website",
+    "should_trigger": true
+  },
+  {
+    "query": "map the columns from the legacy csv to the new schema and write the import script",
+    "should_trigger": false
+  },
+  {
+    "query": "list the eos commands",
+    "should_trigger": true
+  },
+  {
+    "query": "find a community skill for terraform and add it",
+    "should_trigger": false
+  },
+  {
+    "query": "I keep correcting you on the same thing every session, what's the right process for that",
+    "should_trigger": true
+  },
+  {
+    "query": "remove the logo from the corner of this photo",
+    "should_trigger": false
+  },
+  {
+    "query": "we need to pause this and hand it to another agent tomorrow, what's the right way to do that here",
+    "should_trigger": true
+  },
+  {
+    "query": "what are the must-have skills for a staff engineer? I'm writing a career ladder",
+    "should_trigger": false
+  }
+]

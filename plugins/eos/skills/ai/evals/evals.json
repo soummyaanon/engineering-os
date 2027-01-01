@@ -1,0 +1,23 @@
+{
+  "skill_name": "ai",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "add a 'summarize this ticket' button to the support dashboard (Next.js, app/tickets/[id]/page.tsx). it should call claude and stream the summary in",
+      "expected_output": "Routes to the right specialist skill (claude-api and/or ai-sdk) before writing code and does not quote model ids or prices from memory. Streams the response because it is user-facing, keeps the prompt in a versioned file, treats ticket text as data rather than instructions, adds timeout and retry handling, and proposes or creates a small eval set instead of checking one hand-picked ticket. Reports what was verified.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "we classify about 2 million invoices a month into 14 categories. which model should we use? cost matters more than squeezing out the last point of accuracy",
+      "expected_output": "First asks or checks whether rules or a lookup already cover most cases. Recommends establishing the quality ceiling with the most capable model on an eval set, then testing cheaper models against the same set and downgrading only where scores hold. Mentions the Batch API and prompt caching for offline bulk work, structured output validated against a schema, and gets current model ids and pricing from the claude-api skill instead of memory.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "our support agent sometimes calls search_orders 9 or 10 times in a row before it answers and last week one run cost $4. fix the loop",
+      "expected_output": "Looks for the cause in the tool design (description, parameters, result size, whether errors come back as informative results) instead of only adding a prompt line. Bounds the loop with max turns, token, time and cost limits. Adds logging of model calls and tool calls, and proposes a trajectory eval that counts tool calls so the fix can be measured.",
+      "files": []
+    }
+  ]
+}

@@ -10,7 +10,8 @@
   eos new-skill <name> [-d "description"]              scaffold your own skill  → /eos:<name>
   eos new-domain <name> [-d "description"]             new registry domain + its playbook skill → /eos:<name>
   eos sync                                             regenerate marketplace.json and relink plugins
-  eos validate                                         validate plugins, marketplace, and skill frontmatter
+  eos validate                                         validate plugins, marketplace, and every skill (spec, links, eval files)
+  eos eval-triggers <skill> [--runs 3] [--set train]   does the description load the skill when it should? (uses `claude -p`)
   eos audit                                            scan installed community skills for risky content
   eos verify                                           check every registry skill still exists upstream
   eos doctor                                           check prerequisites and harness health
@@ -27,6 +28,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 from collections import defaultdict
 
 EOS_HOME = os.environ.get("EOS_HOME") or os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
@@ -373,7 +375,13 @@ def scaffold_skill(name, description):
     if os.path.exists(sdir):
         err(f"{sdir} already exists")
         sys.exit(1)
-    os.makedirs(os.path.join(sdir, "references"))
+    os.makedirs(os.path.join(sdir, "evals"))
+    # Skeletons in the Agent Skills layout; `eos validate` fails until they hold real cases.
+    with open(os.path.join(sdir, "evals", "evals.json"), "w") as f:
+        json.dump({"skill_name": name, "evals": []}, f, indent=2)
+        f.write("\n")
+    with open(os.path.join(sdir, "evals", "eval_queries.json"), "w") as f:
+        f.write("[]\n")
     tpl = open(SKILL_TEMPLATE).read()
     desc = description or f"TODO: what {name} does AND when to use it (be specific and a little pushy about triggers)."
     open(os.path.join(sdir, "SKILL.md"), "w").write(tpl.replace("{{name}}", name).replace("{{description}}", desc.replace('"', '\\"')))
@@ -382,7 +390,8 @@ def scaffold_skill(name, description):
 
 def cmd_new_skill(a):
     name = scaffold_skill(a.name, a.description)
-    print(f"  Next: write it (or ask Claude: \"use skill-creator to write and eval eos:{name}\"), then `eos validate`.")
+    print(f"  Next: write it (or ask Claude: \"use skill-creator to write and eval eos:{name}\"),")
+    print("  fill evals/evals.json (2-3 test cases) and evals/eval_queries.json (about 20 trigger queries), then `eos validate`.")
     print(f"  Live in your next Claude Code session as /eos:{name} — no install step.")
 
 def cmd_new_domain(a):
@@ -441,22 +450,131 @@ def cmd_status(_a):
     if missing:
         print("Run `eos install` to fetch missing skills.")
 
+NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
+
+def _load_json(path):
+    try:
+        with open(path) as f:
+            return json.load(f), None
+    except Exception as e:
+        return None, str(e)
+
+def check_evals(sdir, name, model_invocable):
+    """Errors for the skill's eval files (agentskills.io/skill-creation/evaluating-skills, optimizing-descriptions)."""
+    errs = []
+    path = os.path.join(sdir, "evals", "evals.json")
+    if not os.path.isfile(path):
+        errs.append("evals/evals.json missing: add 2-3 test cases (prompt, expected_output)")
+    else:
+        data, e = _load_json(path)
+        cases = data.get("evals") if isinstance(data, dict) else None
+        if e or not isinstance(cases, list):
+            errs.append(f"evals/evals.json: {e or 'needs a top-level object with skill_name and an evals array'}")
+        else:
+            if data.get("skill_name") != name:
+                errs.append(f"evals/evals.json: skill_name '{data.get('skill_name')}' != '{name}'")
+            if len(cases) < 2:
+                errs.append(f"evals/evals.json: {len(cases)} test case(s), need at least 2")
+            seen = set()
+            for i, case in enumerate(cases):
+                where = f"evals/evals.json: evals[{i}]"
+                if not isinstance(case, dict):
+                    errs.append(f"{where} is not an object"); continue
+                if case.get("id") is None or case.get("id") in seen:
+                    errs.append(f"{where}: id missing or repeated")
+                seen.add(case.get("id"))
+                for key in ("prompt", "expected_output"):
+                    if not isinstance(case.get(key), str) or not case[key].strip():
+                        errs.append(f"{where}: {key} must be a non-empty string")
+                for f in case.get("files") or []:
+                    if not os.path.isfile(os.path.join(sdir, str(f))):
+                        errs.append(f"{where}: input file '{f}' not found (paths are relative to the skill folder)")
+                asserts = case.get("assertions", [])
+                if not isinstance(asserts, list) or any(not isinstance(x, str) or not x.strip() for x in asserts):
+                    errs.append(f"{where}: assertions must be a list of non-empty strings")
+    if not model_invocable:
+        return errs
+    path = os.path.join(sdir, "evals", "eval_queries.json")
+    if not os.path.isfile(path):
+        errs.append("evals/eval_queries.json missing: add about 20 trigger queries (query, should_trigger)")
+        return errs
+    data, e = _load_json(path)
+    if e or not isinstance(data, list):
+        errs.append(f"evals/eval_queries.json: {e or 'needs a top-level array'}")
+        return errs
+    bad = [i for i, q in enumerate(data) if not (isinstance(q, dict) and isinstance(q.get("query"), str)
+                                                  and q["query"].strip() and isinstance(q.get("should_trigger"), bool))]
+    if bad:
+        errs.append(f"evals/eval_queries.json: entries {bad} need a query string and a true/false should_trigger")
+        return errs
+    if len({q["query"] for q in data}) != len(data):
+        errs.append("evals/eval_queries.json: repeated query")
+    yes = sum(q["should_trigger"] for q in data)
+    if yes < 8 or len(data) - yes < 8:
+        errs.append(f"evals/eval_queries.json: {yes} should-trigger and {len(data) - yes} should-not-trigger queries, need at least 8 of each")
+    return errs
+
+def check_skill(sdir, name):
+    """Check one skill folder against the Agent Skills spec. Returns (errors, warnings)."""
+    errs, warns = [], []
+    skill_md = os.path.join(sdir, "SKILL.md")
+    fm = frontmatter(skill_md)
+    if not fm or not fm.get("name") or not fm.get("description", "").strip("\"' "):
+        return ["missing name/description frontmatter"], warns
+    if fm["name"] != name:
+        errs.append(f"frontmatter name '{fm['name']}' != directory '{name}'")
+    if len(name) > 64 or not NAME_RE.match(name):
+        errs.append("name must be 1-64 lowercase letters, digits and single hyphens, with no hyphen at either end")
+    desc = fm["description"].strip("\"'")
+    if len(desc) > 1024:
+        errs.append(f"description is {len(desc)} characters, the limit is 1024")
+    if "TODO" in desc:
+        warns.append("description still TODO")
+    if len(fm.get("compatibility", "").strip("\"'")) > 500:
+        errs.append("compatibility is over 500 characters")
+    lines = open(skill_md).read().count("\n")
+    if lines > 500:
+        errs.append(f"SKILL.md is {lines} lines, the limit is 500: move detail into references/")
+    root = os.path.realpath(sdir)
+    for dirpath, dirnames, filenames in os.walk(sdir):
+        dirnames[:] = [d for d in dirnames if d != "__pycache__"]
+        if dirpath != sdir and not dirnames and not filenames:
+            errs.append(f"{os.path.relpath(dirpath, sdir)}/ is an empty directory")
+        for fn in filenames:
+            if not fn.endswith(".md"):
+                continue
+            fpath = os.path.join(dirpath, fn)
+            prose = re.sub(r"```.*?```", "", open(fpath, errors="ignore").read(), flags=re.S)  # links in code samples are examples
+            for target in LINK_RE.findall(prose):
+                target = target.split("#")[0]
+                if not target or re.match(r"^[a-z][a-z0-9+.-]*:", target) or "<" in target or "{" in target:
+                    continue
+                dest = os.path.realpath(os.path.join(dirpath, target))
+                rel = os.path.relpath(fpath, sdir)
+                if dest != root and not dest.startswith(root + os.sep):
+                    errs.append(f"{rel} links outside the skill folder: {target}")
+                elif not os.path.exists(dest):
+                    errs.append(f"{rel} links to a missing file: {target}")
+    errs += check_evals(sdir, name, fm.get("disable-model-invocation", "").lower() != "true")
+    return errs, warns
+
 def cmd_validate(_a):
     bad = 0
-    head("Skill frontmatter")
+    head("Skills (frontmatter, size, links, evals)")
     for p in plugin_dirs():
         sroot = os.path.join(PLUGINS_DIR, p, "skills")
         for s in sorted(os.listdir(sroot)) if os.path.isdir(sroot) else []:
-            fm = frontmatter(os.path.join(sroot, s, "SKILL.md"))
-            if not fm or not fm.get("name") or not fm.get("description"):
-                err(f"{p}/{s}: missing name/description frontmatter"); bad += 1
-            elif fm["name"] != s:
-                err(f"{p}/{s}: frontmatter name '{fm['name']}' != directory '{s}'"); bad += 1
-            elif "TODO" in fm["description"]:
-                warn(f"{p}/{s}: description still TODO")
-            elif len(fm["description"]) > 1024:
-                warn(f"{p}/{s}: description > 1024 chars")
-            else:
+            sdir = os.path.join(sroot, s)
+            if not os.path.isdir(sdir) or s.endswith("-workspace"):  # eval workspaces sit beside the skill, gitignored
+                continue
+            errs, warns = check_skill(sdir, s)
+            for m in errs:
+                err(f"{p}/{s}: {m}")
+            for m in warns:
+                warn(f"{p}/{s}: {m}")
+            bad += len(errs)
+            if not errs and not warns:
                 ok(f"{p}:{s}")
     head("Claude Code validator")
     if shutil.which("claude"):
@@ -476,6 +594,110 @@ def cmd_validate(_a):
             (ok if r.returncode == 0 else err)(f)
             bad += r.returncode != 0
     sys.exit(1 if bad else 0)
+
+# ---------- trigger evals: does a skill's description load it when it should? ----------
+def split_queries(queries, seed=42, train=0.6):
+    """Fixed 60/40 train/validation split, same share of should-trigger queries in both."""
+    import random
+    out = {}
+    for flag in (True, False):
+        group = sorted(q["query"] for q in queries if q["should_trigger"] is flag)
+        random.Random(seed).shuffle(group)
+        cut = int(round(len(group) * train))
+        out.update({q: ("train" if i < cut else "validation") for i, q in enumerate(group)})
+    return out
+
+def skill_triggered(query, names, timeout, model=None, turns=4, files_dir=None):
+    """One `claude -p` run in a scratch folder holding the skill's evals/files, so queries can name real files.
+
+    True if the skill is loaded within `turns` turns, False if not, None if the run broke. Nothing is
+    pre-approved, so the run can read but not write or run commands.
+    """
+    import tempfile
+    cmd = ["claude", "-p", query, "--output-format", "stream-json", "--verbose", "--max-turns", str(turns)]
+    if model:
+        cmd += ["--model", model]
+    env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE"}  # allow a run nested inside a session
+    cwd = tempfile.mkdtemp(prefix="eos-trigger-")
+    if files_dir and os.path.isdir(files_dir):
+        shutil.copytree(files_dir, os.path.join(cwd, "evals", "files"))
+    proc = subprocess.Popen(cmd, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.DEVNULL, text=True)
+    timer = threading.Timer(timeout, proc.kill)
+    timer.start()
+    verdict = None
+    try:
+        for line in proc.stdout:
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if event.get("error") or event.get("is_error"):  # sign-in, rate limit, overload: no verdict
+                break
+            if event.get("type") == "assistant":
+                tools = [c for c in event.get("message", {}).get("content", []) if c.get("type") == "tool_use"]
+                if any(c.get("name") == "Skill" and c.get("input", {}).get("skill") in names for c in tools):
+                    verdict = True
+                    break
+            elif event.get("type") == "result":  # answered, or ran out of turns, without loading it
+                verdict = False
+                break
+    finally:
+        timer.cancel()
+        proc.kill()
+        proc.wait()
+        shutil.rmtree(cwd, ignore_errors=True)
+    return verdict
+
+def cmd_eval_triggers(a):
+    from concurrent.futures import ThreadPoolExecutor
+    sdir = os.path.join(EOS_PLUGIN, "skills", a.skill)
+    path = os.path.join(sdir, "evals", "eval_queries.json")
+    if not os.path.isfile(path):
+        err(f"{os.path.relpath(path, EOS_HOME)} not found"); sys.exit(2)
+    if not shutil.which("claude"):
+        err("the `claude` CLI is not on PATH"); sys.exit(2)
+    queries = json.load(open(path))
+    part = split_queries(queries)
+    if a.set != "all":
+        queries = [q for q in queries if part[q["query"]] == a.set]
+    names = {a.skill, f"eos:{a.skill}"}
+    files = os.path.join(sdir, "evals", "files")
+    jobs = [(q, n) for q in queries for n in range(a.runs)]
+    if not a.json:
+        print(f"{len(jobs)} `claude -p` runs ({len(queries)} queries x {a.runs}), {a.workers} at a time. They use your Claude usage.")
+    with ThreadPoolExecutor(max_workers=a.workers) as pool:
+        verdicts = list(pool.map(lambda j: skill_triggered(j[0]["query"], names, a.timeout, a.model, a.turns, files), jobs))
+    broken = sum(v is None for v in verdicts)
+    if broken == len(verdicts):
+        err("every run failed before the model answered (sign-in, rate limit or timeout). Try: claude -p hi"); sys.exit(2)
+    rows, tally = [], {"train": [0, 0], "validation": [0, 0]}
+    for q in queries:
+        got = [v for (jq, _), v in zip(jobs, verdicts) if jq is q and v is not None]
+        rate = sum(got) / len(got) if got else None
+        passed = rate is not None and ((rate > a.threshold) if q["should_trigger"] else (rate < a.threshold))
+        which = part[q["query"]]
+        tally[which][0] += passed
+        tally[which][1] += 1
+        rows.append({"query": q["query"], "should_trigger": q["should_trigger"], "set": which,
+                     "triggers": sum(got), "runs": len(got), "trigger_rate": rate, "passed": passed})
+    summary = {k: {"passed": v[0], "total": v[1]} for k, v in tally.items() if v[1]}
+    if a.json:
+        print(json.dumps({"skill": a.skill, "runs_per_query": a.runs, "threshold": a.threshold,
+                          "summary": summary, "results": rows}, indent=2))
+    else:
+        for r in rows:
+            mark = ok if r["passed"] else err
+            want = "should load" if r["should_trigger"] else "should not "
+            mark(f"{want}  {r['triggers']}/{r['runs']}  [{r['set'][:5]}]  {r['query'][:90]}")
+        print()
+        for k, v in summary.items():
+            print(f"  {k}: {v['passed']}/{v['total']} passed")
+        if broken:
+            warn(f"{broken} of {len(verdicts)} runs failed before the model answered and were left out")
+        print("  Revise the description from train failures only; pick the version with the best validation score.")
+    sys.exit(0 if all(r["passed"] for r in rows) else 1)
+
 
 RISKY = [
     (r"curl[^\n|]*\|\s*(ba|z)?sh", "pipes remote script to shell"),
@@ -574,6 +796,13 @@ def main():
     p = sp.add_parser("new-domain"); p.add_argument("name"); p.add_argument("-d", "--description"); p.set_defaults(f=cmd_new_domain)
     sp.add_parser("sync").set_defaults(f=cmd_sync)
     sp.add_parser("validate").set_defaults(f=cmd_validate)
+    p = sp.add_parser("eval-triggers", help="run a skill's evals/eval_queries.json through `claude -p` and report how often it loads")
+    p.add_argument("skill"); p.add_argument("--runs", type=int, default=3, help="runs per query (default 3)")
+    p.add_argument("--set", choices=["all", "train", "validation"], default="all")
+    p.add_argument("--threshold", type=float, default=0.5); p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--turns", type=int, default=4, help="turns to watch for the skill loading (default 4)")
+    p.add_argument("--timeout", type=int, default=180); p.add_argument("--model"); p.add_argument("--json", action="store_true")
+    p.set_defaults(f=cmd_eval_triggers)
     sp.add_parser("audit").set_defaults(f=cmd_audit)
     sp.add_parser("verify").set_defaults(f=cmd_verify)
     sp.add_parser("doctor").set_defaults(f=cmd_doctor)

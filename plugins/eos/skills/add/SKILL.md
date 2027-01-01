@@ -32,9 +32,13 @@ For a specific technology (framework, database, platform), use `/eos:learn <tech
 ## Path B — create a custom skill
 
 1. `eos new-skill <short-name> -d "<what it does + when to trigger>"` → `plugins/eos/skills/<short-name>/SKILL.md`. Keep the name short: it becomes `/eos:<short-name>`.
-2. Write it with the `skill-creator` process: capture intent (from this conversation if the user just did the workflow), lean SKILL.md (< 500 lines, explain *why*, `references/` for depth, `scripts/` for repeated deterministic work), test 2–3 realistic prompts with-skill vs without, iterate.
-3. The description is the only thing Claude sees before loading — specific and a little pushy about triggers.
-4. `eos validate`, then add a row to the map skill.
+2. Write it with the `skill-creator` process: capture intent (from this conversation if the user just did the workflow), lean SKILL.md (< 500 lines, explain *why*, `references/` for depth, `scripts/` for repeated deterministic work). Keep every link inside the skill's own folder so it works when installed alone.
+3. The description is the only thing Claude sees before loading — specific and a little pushy about triggers, 1024 characters at most.
+4. Write the evals, in the [Agent Skills layout](https://agentskills.io/skill-creation/evaluating-skills) that `eos new-skill` scaffolds:
+   - `evals/evals.json`: 2–3 realistic test cases (`prompt`, `expected_output`, optional `files`), one of them an edge case. Leave `assertions` out until the first outputs exist; then add checks that are specific and verifiable.
+   - `evals/eval_queries.json`: about 20 `{query, should_trigger}` entries, half true and half false. Make the false ones near-misses that share keywords but need a different skill. Not needed for a skill with `disable-model-invocation: true`.
+5. Run them with `skill-creator`: each case with the skill and without it (or against the old version when improving one), graded into `grading.json` and summed in `benchmark.json`, under `plugins/eos/skills/<name>-workspace/iteration-N/` (gitignored). For the description, `eos eval-triggers <name>` runs each query 3 times against the installed skill and reports the train and validation splits; revise from train failures only, and keep the version that scores best on validation. These runs use the user's Claude usage, so say roughly how many there will be before starting.
+6. `eos validate` (it fails while either eval file is missing or empty), then add a row to the map skill.
 
 ## Path C — new domain
 

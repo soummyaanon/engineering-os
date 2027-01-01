@@ -1,0 +1,23 @@
+{
+  "skill_name": "deploy",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "get this next.js app live on vercel. env vars are in .env.local",
+      "expected_output": "Checks the repo for existing deploy config first, confirms the build passes with production settings, and diffs the variables the app reads against the target environment, putting secrets in the platform's store rather than the repo. Deploys a preview and smoke-tests it before production, and confirms the target with the user before the first production deploy. Ends with the URL, the commit that is live, what was verified, and the rollback command.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "where should I host this? fastapi api, postgres, one background worker. I'm solo and want to keep it under ~$30 a month",
+      "expected_output": "Looks for an existing platform choice in the repo before recommending. Picks one default (a simple container host such as Railway, Render or Fly fits a small long-running service with a worker) with a short reason and a rough monthly cost, and mentions alternatives briefly instead of listing every cloud. Covers where the migrations run, the health check, and the rollback path.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "prod deploy just failed halfway. the migrate step ran, then the new containers crashed on boot, and now the old ones are throwing 500s on /checkout",
+      "expected_output": "Rolls back or restores service first and debugs second. Works out whether the migration was backwards-compatible with the old code, since the old containers are now failing against the new schema, and proposes the smallest safe way back (forward-fix or a compatible patch) instead of a blind down-migration that could lose data. Asks before running anything against production, then gives the follow-up: expand then contract migrations and a single place where migrations run.",
+      "files": []
+    }
+  ]
+}

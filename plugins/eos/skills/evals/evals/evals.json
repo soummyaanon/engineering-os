@@ -1,0 +1,23 @@
+{
+  "skill_name": "evals",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I rewrote the system prompt for our support reply drafter (prompts/support_v2.md, old one is support_v1.md). is the new one better?",
+      "expected_output": "Does not answer from reading the two prompts. Builds or asks for a set of real inputs (20 to 50, including edge cases and past bugs), defines the expected behaviour per case, grades with code checks first and an LLM judge with a rubric only for fuzzy criteria, and runs both prompt versions on the same cases with the same model settings. Reports the pass-rate delta and lists the cases that flipped pass to fail separately from fail to pass.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "the summarizer makes up a number that isn't in the source doc maybe 1 time in 20. I want to catch that before we ship changes",
+      "expected_output": "Turns the failure into a measurable check: a faithfulness check that every figure in the summary appears in the source, done in code where possible. Collects real cases including the known bad ones, runs each case more than once because the failure is intermittent, saves results with input, output and per-check pass or fail, and proposes a CI gate with a threshold. Warns that a small move on a few cases is not signal.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "did my edit to the frontend skill's description actually help, or am I fooling myself?",
+      "expected_output": "Recognises this is a skill eval rather than a product feature eval and uses the standard layout: trigger queries in evals/eval_queries.json run several times each for the description, and with-skill against the old version on the cases in evals/evals.json for output quality. Keeps the old version as the baseline, changes one thing at a time, and uses the validation split to pick the winner. Points to skill-creator to run the loop.",
+      "files": []
+    }
+  ]
+}

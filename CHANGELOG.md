@@ -2,6 +2,17 @@
 
 Update any time with `eos update` (or re-run the install command). Claude Code tells you when a new version is out.
 
+## 0.13.0 — 2026-12-30
+
+**Every skill now ships with tests, in the Agent Skills format.** Each of the 13 skills has `evals/evals.json` (three test cases) and, where the agent can load it on its own, `evals/eval_queries.json` (10 requests that should load it and 10 near-misses that should not). The layout follows [agentskills.io](https://agentskills.io/skill-creation/evaluating-skills), so `skill-creator` and other tools can run them.
+- `eos validate` is stricter and now runs in CI. It fails on a description over 1024 characters, a bad name, a `SKILL.md` over 500 lines, a broken link or one that leaves the skill folder, an empty folder, and missing or malformed eval files.
+- New: `eos eval-triggers <skill>` runs a skill's trigger queries against the installed skill with `claude -p` and reports which ones loaded it. It uses your own Claude usage.
+- `eos new-skill` scaffolds the two eval files. `/eos:add`, `/eos:evals` and the skill template teach the same layout.
+
+**New: `eos:unmark`.** Removes a small watermark, logo, date stamp or caption from an image you may use and saves a clean full-resolution copy. Runs with `uv run`, no setup.
+
+**Registry.** Removed three `emilkowalski/skills` entries that no longer exist upstream (`animation-performance`, `review-animations`, `find-animation-opportunities`). The weekly upstream check was failing on them.
+
 ## 0.12.0 — 2026-12-20
 
 **Desktop notifications are off by default.** The `notify` hook pinged on every permission prompt and idle wait, on top of what Claude Code already shows. It now stays silent unless you set `EOS_NOTIFY=on`.

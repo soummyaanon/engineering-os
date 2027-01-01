@@ -1,0 +1,82 @@
+[
+  {
+    "query": "make the dashboard look better, it feels like a 2015 bootstrap admin",
+    "should_trigger": true
+  },
+  {
+    "query": "the /api/users route returns 500 when email is missing, add validation",
+    "should_trigger": false
+  },
+  {
+    "query": "build a landing page for our scheduling app, next + tailwind",
+    "should_trigger": true
+  },
+  {
+    "query": "write the copy for the hero section, we sell payroll software",
+    "should_trigger": false
+  },
+  {
+    "query": "the signup form needs inline validation and a loading state on submit",
+    "should_trigger": true
+  },
+  {
+    "query": "design the database schema for a multi-tenant todo app",
+    "should_trigger": false
+  },
+  {
+    "query": "LCP on the home page is 4.8s on mobile, fix it",
+    "should_trigger": true
+  },
+  {
+    "query": "make a slide deck for the board meeting",
+    "should_trigger": false
+  },
+  {
+    "query": "add a sidebar that collapses on small screens, src/components/Layout.tsx",
+    "should_trigger": true
+  },
+  {
+    "query": "why does the vercel build fail with out of memory",
+    "should_trigger": false
+  },
+  {
+    "query": "the modal can't be closed with the keyboard and the screen reader skips it",
+    "should_trigger": true
+  },
+  {
+    "query": "remove the watermark from this screenshot",
+    "should_trigger": false
+  },
+  {
+    "query": "add a settings page where users change their display name and avatar",
+    "should_trigger": true
+  },
+  {
+    "query": "write a puppeteer script that scrapes prices from this page into a csv",
+    "should_trigger": false
+  },
+  {
+    "query": "this table should sort and paginate client side, about 5k rows",
+    "should_trigger": true
+  },
+  {
+    "query": "write a job description for a senior frontend developer",
+    "should_trigger": false
+  },
+  {
+    "query": "animate the cards in when they scroll into view, keep it subtle",
+    "should_trigger": true
+  },
+  {
+    "query": "draw an isometric diagram explaining how our job queue works",
+    "should_trigger": false
+  },
+  {
+    "query": "turn these figma tokens into a tailwind theme and a Button + Input component",
+    "should_trigger": true
+  },
+  {
+    "query": "add a cron that clears expired sessions nightly",
+    "should_trigger": false
+  }
+]

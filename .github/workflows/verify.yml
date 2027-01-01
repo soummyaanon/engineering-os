@@ -50,6 +50,10 @@ jobs:
         run: python tests/test_learn.py
       - name: Notify hook is opt-in
         run: python tests/test_notify.py
+      - name: Skill validator catches spec and eval-file mistakes
+        run: python tests/test_validate.py
+      - name: Every skill meets the Agent Skills spec and has evals
+        run: python bin/eos validate
       - name: Guards write redacted receipts
         run: |
           export CLAUDE_CONFIG_DIR=$(mktemp -d)
