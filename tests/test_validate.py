@@ -111,6 +111,40 @@ def test_user_invoked_skill_needs_no_trigger_queries():
     assert errors(make(fm=fm, queries=None)) == []
 
 
+def test_trigger_runs_cannot_act_and_read_the_verdict():
+    """A fake `claude` records its arguments and prints one event, so no model is called."""
+    bindir = tempfile.mkdtemp(prefix="eos-fake-claude-")
+    log = os.path.join(bindir, "args.json")
+    fake = os.path.join(bindir, "claude")
+    with open(fake, "w") as f:
+        f.write("#!/usr/bin/env python3\nimport json, os, sys\n"
+                "json.dump(sys.argv[1:], open(%r, 'w'))\nprint(os.environ['FAKE_EVENT'])\n" % log)
+    os.chmod(fake, 0o755)
+
+    def verdict(event):
+        os.environ["FAKE_EVENT"] = json.dumps(event)
+        return eos.skill_triggered("q", {"demo", "eos:demo"}, timeout=20)
+
+    def loads(skill):
+        return {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Skill", "input": {"skill": skill}}]}}
+
+    old = os.environ["PATH"]
+    os.environ["PATH"] = bindir + os.pathsep + old
+    try:
+        assert verdict(loads("eos:demo")) is True
+        assert verdict({"type": "result", "subtype": "success"}) is False
+        assert verdict({"type": "result", "subtype": "error_max_turns", "is_error": True}) is False
+        assert verdict({"type": "result", "subtype": "success", "is_error": True}) is None
+    finally:
+        os.environ["PATH"] = old
+        del os.environ["FAKE_EVENT"]
+    with open(log) as f:
+        args = json.load(f)
+    assert "--strict-mcp-config" in args, args
+    assert args[args.index("--permission-mode") + 1] == "dontAsk", args
+    assert args[args.index("--disallowedTools") + 1] == "Bash,Write,Edit,NotebookEdit", args
+
+
 def test_shipped_skills_pass():
     sroot = os.path.join(ROOT, "plugins", "eos", "skills")
     for s in sorted(os.listdir(sroot)):

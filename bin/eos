@@ -610,14 +610,19 @@ def split_queries(queries, seed=42, train=0.6):
 def skill_triggered(query, names, timeout, model=None, turns=4, files_dir=None):
     """One `claude -p` run in a scratch folder holding the skill's evals/files, so queries can name real files.
 
-    True if the skill is loaded within `turns` turns, False if not, None if the run broke. Nothing is
-    pre-approved, so the run can read but not write or run commands.
+    True if the skill is loaded within `turns` turns, False if not, None if the run broke. The queries are
+    real requests ("add a hook in every project") and the run inherits the user's settings, auto mode and
+    connectors included, so everything that could act on them is switched off here.
     """
     import tempfile
-    cmd = ["claude", "-p", query, "--output-format", "stream-json", "--verbose", "--max-turns", str(turns)]
+    cmd = ["claude", "-p", query, "--output-format", "stream-json", "--verbose", "--max-turns", str(turns),
+           "--permission-mode", "dontAsk", "--strict-mcp-config", "--disallowedTools", "Bash,Write,Edit,NotebookEdit"]
     if model:
         cmd += ["--model", model]
     env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE"}  # allow a run nested inside a session
+    # With many skills installed Claude Code lists some by name only. Raise the listing budget so the
+    # run tests the description itself; set the variable yourself to test what your own setup shows.
+    env.setdefault("SLASH_COMMAND_TOOL_CHAR_BUDGET", "200000")
     cwd = tempfile.mkdtemp(prefix="eos-trigger-")
     if files_dir and os.path.isdir(files_dir):
         shutil.copytree(files_dir, os.path.join(cwd, "evals", "files"))
@@ -632,6 +637,9 @@ def skill_triggered(query, names, timeout, model=None, turns=4, files_dir=None):
                 event = json.loads(line)
             except ValueError:
                 continue
+            if event.get("type") == "result" and event.get("subtype") == "error_max_turns":
+                verdict = False  # still working at the turn limit, without having loaded it
+                break
             if event.get("error") or event.get("is_error"):  # sign-in, rate limit, overload: no verdict
                 break
             if event.get("type") == "assistant":

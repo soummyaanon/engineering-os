@@ -2,6 +2,16 @@
 
 Update any time with `eos update` (or re-run the install command). Claude Code tells you when a new version is out.
 
+## 0.13.1 — 2027-01-02
+
+**`eos eval-triggers` no longer acts on your machine or accounts.** In 0.13.0 each test run inherited your own settings, so in auto mode a test request such as "add a hook in every project" could be carried out for real, and connectors such as Gmail or Claude Docs could be used. Runs now have no shell, no file edits and no MCP servers. If you ran it on 0.13.0, check `~/.claude/settings.json` and `~/.claude/hooks/` for a `guard-migrations` hook, and your connected apps for stray documents.
+
+**More accurate trigger results.** A run that reaches its turn limit now counts as "did not load" instead of broken. Runs also raise Claude Code's skill-listing budget, because with many skills installed some are listed by name only and their descriptions are never seen.
+
+**Skills load when they should.** `eos:map`, `eos:unmark`, `eos:backend` and `eos:frontend` have clearer descriptions, for example for "which skill should I use for X", "remove that text" and "the modal ignores the keyboard".
+
+**Skill count corrected to 159** in the README, site and share image, after the three upstream removals in 0.13.0.
+
 ## 0.13.0 — 2026-12-30
 
 **Every skill now ships with tests, in the Agent Skills format.** Each of the 13 skills has `evals/evals.json` (three test cases) and, where the agent can load it on its own, `evals/eval_queries.json` (10 requests that should load it and 10 near-misses that should not). The layout follows [agentskills.io](https://agentskills.io/skill-creation/evaluating-skills), so `skill-creator` and other tools can run them.

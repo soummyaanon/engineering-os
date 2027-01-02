@@ -1,6 +1,6 @@
 ---
 name: backend
-description: "Engineering OS backend playbook — designing and changing APIs, services, databases, auth, background jobs, payments, and infrastructure (Node/TypeScript, Python/FastAPI/Django, Go, Postgres, Prisma/Drizzle, Supabase, Redis, queues, Docker, serverless). Use for any server-side task, schema change, migration, endpoint, webhook, auth/permissions work, performance problem, or deploy — even when the user only says \"add a feature\" and the feature needs a server. Defines the correctness, security, and verification bar."
+description: "Engineering OS backend playbook — designing and changing APIs, services, databases, auth, background jobs, payments, and infrastructure (Node/TypeScript, Python/FastAPI/Django, Go, Postgres, Prisma/Drizzle, Supabase, Redis, queues, Docker, serverless). Use for any server-side task, schema change, migration, endpoint, webhook, auth/permissions work, performance problem, or deploy — even when the user only says \"add a feature\" and the feature needs a server, such as anything that must be saved to an account or follow the user across devices. Load it alongside a process skill such as brainstorming or debugging, not instead of one. Defines the correctness, security, and verification bar."
 ---
 
 # Backend Playbook

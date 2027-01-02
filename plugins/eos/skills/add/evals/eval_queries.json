@@ -1,6 +1,6 @@
 [
   {
-    "query": "is there a skill for writing terraform modules? i keep doing it by hand",
+    "query": "is there a skill for writing grant proposals? i keep doing it by hand",
     "should_trigger": true
   },
   {
@@ -48,7 +48,7 @@
     "should_trigger": false
   },
   {
-    "query": "/eos:add accessibility audits",
+    "query": "the os has nothing for accessibility audits of PDFs, get me a skill for that",
     "should_trigger": true
   },
   {
