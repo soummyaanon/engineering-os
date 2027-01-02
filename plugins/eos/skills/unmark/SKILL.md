@@ -1,6 +1,6 @@
 ---
 name: unmark
-description: "Remove a watermark, logo, signature, date stamp or caption text from an image and save a clean full-resolution copy, by blending nearby texture over the mark. Use whenever the user shares or names an image and asks to remove, erase, clean or get rid of a watermark, logo, text, stamp or small unwanted object, or wants a clean copy for a wallpaper, even if they only say 'remove that text'."
+description: "Take a small unwanted mark out of a photo or image file and save a clean full-resolution copy: a watermark, corner logo, badge, signature, credit or caption line, date stamp, stray text or small object. Use whenever the user names or shares an image (jpg, png, webp, heic) and wants something on it removed, erased, cleaned off, taken out or gone, or wants a clean copy for a wallpaper or print, even if they never say 'watermark' and only say 'remove that text' or 'the thing in the corner'. Load it before you open the image or write your own inpainting code, and before deciding whether a credit line may be removed: the skill has the method and that rule. Not for adding watermarks, background removal, resizing, cropping, compression, or marks in PDFs, CSS or code."
 compatibility: "Needs Python 3.9+ and either uv or pip, with network access on the first run to fetch opencv-python-headless and numpy. The size check uses sips on macOS."
 ---
 

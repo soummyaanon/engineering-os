@@ -1,6 +1,6 @@
 ---
 name: map
-description: "Engineering OS skill map — the router that says which installed skill, agent, or plugin to use for any task across engineering (frontend, backend, AI, testing, debugging, review, deploy, security), reverse engineering, research, marketing, GTM, docs, and design. Load this whenever you're unsure which skill fits a task, when a task spans several domains, at the start of a large or ambiguous request, or when the user asks \"what skills do I have\" / \"what can the harness do\"."
+description: "Engineering OS skill map — the router that says which installed skill, agent, or plugin to use for any task across engineering (frontend, backend, AI, testing, debugging, review, deploy, security), reverse engineering, research, marketing, GTM, docs, and design. Load this whenever you're unsure which skill fits a task, when a task spans several domains, at the start of a large or ambiguous request, or when the user asks \"what skills do I have\", \"which skill should I use for X\", \"is there something installed for X\", \"list the eos commands\" or \"what can the harness do\". Load it before answering those, even when your own skill list seems to hold the answer: the map has the recommended pick where several overlap, and the full command list. Also load it when work is being paused or handed to another agent, or when the user keeps repeating the same correction: it holds the house method for both."
 ---
 
 # Engineering OS — Skill Map
